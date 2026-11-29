@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>blizz.gg - Red Galaxy Arcade</title>
+    <title>blizz.gg - Crimson Browser Arcade</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -12,7 +12,7 @@
             theme: {
                 extend: {
                     colors: {
-                        galaxy: {
+                        crimson: {
                             900: '#0a0103',
                             800: '#150308',
                             700: '#26060f',
@@ -57,8 +57,8 @@
             background: radial-gradient(circle at 50% 25%, #24050e 0%, #0a0103 75%);
         }
 
-        /* Static Nebula Glow (No expensive animations or blur recalculations) */
-        .nebula-glow {
+        /* Static Ambient Glow (No expensive animations or blur recalculations) */
+        .ambient-glow {
             position: fixed;
             width: 550px;
             height: 550px;
@@ -68,7 +68,7 @@
             pointer-events: none;
         }
 
-        /* High-Opacity Crimson/Obsidian Surfaces (Replaces costly backdrop-filter blurs) */
+        /* High-Opacity Crimson/Obsidian Surfaces */
         .surface-panel {
             background: rgba(18, 4, 8, 0.96);
             border: 1px solid rgba(184, 29, 69, 0.25);
@@ -89,7 +89,7 @@
 
         /* Performance Mode Overrides */
         body.perf-mode #starfieldCanvas,
-        body.perf-mode .nebula-glow {
+        body.perf-mode .ambient-glow {
             display: none !important;
         }
 
@@ -121,49 +121,49 @@
         }
     </style>
 </head>
-<body class="relative min-h-screen flex flex-col selection:bg-galaxy-400 selection:text-white">
+<body class="relative min-h-screen flex flex-col selection:bg-crimson-400 selection:text-white">
 
     <!-- Lightweight Capped-DPR Starfield Canvas -->
     <canvas id="starfieldCanvas"></canvas>
-    <div class="nebula-glow" style="top: -120px; left: -120px;"></div>
-    <div class="nebula-glow" style="bottom: 5%; right: -150px; background: radial-gradient(circle, rgba(230, 57, 101, 0.14) 0%, transparent 70%);"></div>
+    <div class="ambient-glow" style="top: -120px; left: -120px;"></div>
+    <div class="ambient-glow" style="bottom: 5%; right: -150px; background: radial-gradient(circle, rgba(230, 57, 101, 0.14) 0%, transparent 70%);"></div>
 
     <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 w-full surface-panel border-b border-galaxy-600/40 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+    <header class="sticky top-0 z-40 w-full surface-panel border-b border-crimson-600/40 px-4 lg:px-8 py-3.5 flex items-center justify-between">
         <!-- Logo & Brand -->
         <div class="flex items-center space-x-3 cursor-pointer" onclick="resetFilter()">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-galaxy-500 to-neonRed flex items-center justify-center shadow-md border border-galaxy-300/20">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-crimson-500 to-neonRed flex items-center justify-center shadow-md border border-crimson-300/20">
                 <i class="fa-solid fa-meteor text-white text-lg"></i>
             </div>
             <div>
                 <span class="text-xl font-black tracking-wider text-white custom-glow">blizz<span class="text-neonRed">.gg</span></span>
-                <span class="block text-[10px] uppercase tracking-widest text-galaxy-200 opacity-80 font-semibold">Red Nebula Arcade</span>
+                <span class="block text-[10px] uppercase tracking-widest text-crimson-200 opacity-80 font-semibold">Crimson Arcade</span>
             </div>
         </div>
 
         <!-- Search Bar -->
         <div class="hidden md:flex items-center relative w-1/3 max-w-md">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-galaxy-200 opacity-60 text-sm"></i>
-            <input type="text" id="searchInput" oninput="filterGames()" placeholder="Search unblocked games..." 
-                class="w-full bg-galaxy-800 text-white placeholder-galaxy-200/50 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-galaxy-600/50 focus:outline-none focus:border-neonRed transition-colors">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-crimson-200 opacity-60 text-sm"></i>
+            <input type="text" id="searchInput" oninput="filterGames()" placeholder="Search games..." 
+                class="w-full bg-crimson-800 text-white placeholder-crimson-200/50 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-crimson-600/50 focus:outline-none focus:border-neonRed transition-colors">
         </div>
 
         <!-- Action Buttons & Links -->
         <div class="flex items-center space-x-2.5">
             <!-- Performance Mode Toggle -->
-            <button id="perfToggleBtn" onclick="togglePerformanceMode()" class="px-3.5 py-2 bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-200 text-xs md:text-sm font-semibold rounded-xl border border-galaxy-600/50 transition-colors flex items-center space-x-2" title="Disable background animations for lower-end devices">
+            <button id="perfToggleBtn" onclick="togglePerformanceMode()" class="px-3.5 py-2 bg-crimson-800 hover:bg-crimson-700 text-crimson-200 text-xs md:text-sm font-semibold rounded-xl border border-crimson-600/50 transition-colors flex items-center space-x-2" title="Disable background animations for lower-end devices">
                 <i class="fa-solid fa-gauge-high text-neonRed"></i>
                 <span class="hidden lg:inline">Performance: <span id="perfStatusText">Off</span></span>
             </button>
 
             <!-- Open in about:blank Cloak -->
-            <button onclick="openAboutBlank()" class="px-4 py-2 bg-gradient-to-r from-galaxy-600 to-galaxy-500 hover:from-galaxy-500 hover:to-neonRed text-white text-xs md:text-sm font-semibold rounded-xl border border-galaxy-400/30 transition-colors flex items-center space-x-2 group">
-                <i class="fa-solid fa-user-secret text-galaxy-200 group-hover:text-white transition-colors"></i>
+            <button onclick="openAboutBlank()" class="px-4 py-2 bg-gradient-to-r from-crimson-600 to-crimson-500 hover:from-crimson-500 hover:to-neonRed text-white text-xs md:text-sm font-semibold rounded-xl border border-crimson-400/30 transition-colors flex items-center space-x-2 group">
+                <i class="fa-solid fa-user-secret text-crimson-200 group-hover:text-white transition-colors"></i>
                 <span class="hidden sm:inline">Open in about:blank</span>
                 <span class="sm:hidden">Cloak</span>
             </button>
 
-            <a href="https://github.com/blizzgg/blizzgg.github.io" target="_blank" rel="noopener noreferrer" class="p-2.5 surface-card hover:border-neonRed text-galaxy-200 hover:text-white rounded-xl transition-colors" title="GitHub Source">
+            <a href="https://github.com/blizzgg/blizzgg.github.io" target="_blank" rel="noopener noreferrer" class="p-2.5 surface-card hover:border-neonRed text-crimson-200 hover:text-white rounded-xl transition-colors" title="GitHub Source">
                 <i class="fa-brands fa-github text-lg"></i>
             </a>
         </div>
@@ -172,9 +172,9 @@
     <!-- Mobile Search Bar -->
     <div class="md:hidden px-4 pt-4 z-20">
         <div class="relative w-full">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-galaxy-200 opacity-60 text-sm"></i>
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-crimson-200 opacity-60 text-sm"></i>
             <input type="text" id="mobileSearchInput" oninput="filterGamesMobile()" placeholder="Search games..." 
-                class="w-full bg-galaxy-800 text-white placeholder-galaxy-200/50 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-galaxy-600/50 focus:outline-none focus:border-neonRed">
+                class="w-full bg-crimson-800 text-white placeholder-crimson-200/50 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-crimson-600/50 focus:outline-none focus:border-neonRed">
         </div>
     </div>
 
@@ -182,24 +182,24 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 z-10">
 
         <!-- Hero Banner Section -->
-        <div class="relative rounded-3xl overflow-hidden surface-panel p-6 md:p-10 mb-8 border border-galaxy-500/30">
+        <div class="relative rounded-3xl overflow-hidden surface-panel p-6 md:p-10 mb-8 border border-crimson-500/30">
             <div class="relative z-10 max-w-2xl">
-                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-galaxy-700 border border-galaxy-400/30 text-galaxy-200 text-xs font-semibold mb-4">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-crimson-700 border border-crimson-400/30 text-crimson-200 text-xs font-semibold mb-4">
                     <span class="w-2 h-2 rounded-full bg-neonRed"></span>
-                    <span>100% Unblocked • Zero Lag Engine • Tab Cloaking</span>
+                    <span>INSTANT BROWSER ARCADE • ZERO DOWNLOADS</span>
                 </div>
                 <h1 class="text-3xl md:text-5xl font-black text-white tracking-tight mb-3">
-                    Explore the <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonRed via-galaxy-200 to-galaxy-300 custom-glow">Nebula Arcade</span>
+                    Play fast, right in your <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonRed via-crimson-200 to-crimson-300 custom-glow">browser.</span>
                 </h1>
-                <p class="text-galaxy-200/80 text-sm md:text-base leading-relaxed mb-6">
-                    Welcome to blizz.gg! Enjoy smooth, high-FPS web games unblocked anywhere with automatic GPU optimization and instant tab cloaking.
+                <p class="text-crimson-200/80 text-sm md:text-base leading-relaxed mb-6">
+                    Welcome to blizz.gg—a lightweight collection of snappy HTML5 arcade classics built for smooth 60 FPS sessions anywhere.
                 </p>
                 <div class="flex flex-wrap gap-2" id="categoryButtons">
                     <button onclick="setCategory('All')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-neonRed text-white" data-cat="All">All Games</button>
-                    <button onclick="setCategory('Action')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-200 border border-galaxy-600/50" data-cat="Action">Action</button>
-                    <button onclick="setCategory('Arcade')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-200 border border-galaxy-600/50" data-cat="Arcade">Arcade</button>
-                    <button onclick="setCategory('Puzzle')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-200 border border-galaxy-600/50" data-cat="Puzzle">Puzzle</button>
-                    <button onclick="setCategory('Classic')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-200 border border-galaxy-600/50" data-cat="Classic">Classic</button>
+                    <button onclick="setCategory('Action')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-crimson-800 hover:bg-crimson-700 text-crimson-200 border border-crimson-600/50" data-cat="Action">Action</button>
+                    <button onclick="setCategory('Arcade')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-crimson-800 hover:bg-crimson-700 text-crimson-200 border border-crimson-600/50" data-cat="Arcade">Arcade</button>
+                    <button onclick="setCategory('Puzzle')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-crimson-800 hover:bg-crimson-700 text-crimson-200 border border-crimson-600/50" data-cat="Puzzle">Puzzle</button>
+                    <button onclick="setCategory('Classic')" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-crimson-800 hover:bg-crimson-700 text-crimson-200 border border-crimson-600/50" data-cat="Classic">Classic</button>
                 </div>
             </div>
         </div>
@@ -210,7 +210,7 @@
                 <i class="fa-solid fa-gamepad text-neonRed"></i>
                 <span id="sectionTitle">Featured Games</span>
             </h2>
-            <span class="text-xs text-galaxy-200/60 font-medium" id="gameCount">Showing 6 games</span>
+            <span class="text-xs text-crimson-200/60 font-medium" id="gameCount">Showing 7 games</span>
         </div>
 
         <!-- Games Grid -->
@@ -220,40 +220,40 @@
 
         <!-- No Results State -->
         <div id="noResults" class="hidden text-center py-16">
-            <i class="fa-solid fa-ghost text-4xl text-galaxy-400 mb-3"></i>
+            <i class="fa-solid fa-ghost text-4xl text-crimson-400 mb-3"></i>
             <h3 class="text-lg font-bold text-white">No games found</h3>
-            <p class="text-galaxy-200/60 text-sm mt-1">Try searching for something else or reset filters.</p>
-            <button onclick="resetFilter()" class="mt-4 px-4 py-2 bg-galaxy-600 hover:bg-neonRed text-white text-xs font-semibold rounded-xl transition-colors">Reset Search</button>
+            <p class="text-crimson-200/60 text-sm mt-1">Try searching for something else or reset filters.</p>
+            <button onclick="resetFilter()" class="mt-4 px-4 py-2 bg-crimson-600 hover:bg-neonRed text-white text-xs font-semibold rounded-xl transition-colors">Reset Search</button>
         </div>
 
     </main>
 
-    <!-- Game Player Modal / Overlay (High-opacity solid background for maximum FPS) -->
+    <!-- Game Player Modal / Overlay -->
     <div id="gameModal" class="fixed inset-0 z-50 bg-[#080103]/98 hidden flex flex-col">
         <!-- Modal Top Control Bar -->
-        <div class="w-full surface-panel border-b border-galaxy-600/40 px-4 py-3 flex items-center justify-between z-10">
+        <div class="w-full surface-panel border-b border-crimson-600/40 px-4 py-3 flex items-center justify-between z-10">
             <div class="flex items-center space-x-3">
-                <div id="modalGameIcon" class="w-9 h-9 rounded-lg bg-galaxy-700 flex items-center justify-center text-neonRed text-base font-bold">
+                <div id="modalGameIcon" class="w-9 h-9 rounded-lg bg-crimson-700 flex items-center justify-center text-neonRed text-base font-bold">
                     <i class="fa-solid fa-gamepad"></i>
                 </div>
                 <div>
                     <h3 id="modalGameTitle" class="text-white font-bold text-sm md:text-base">Game Title</h3>
-                    <span id="modalGameCategory" class="text-[10px] uppercase tracking-wider text-galaxy-200 opacity-70">Action</span>
+                    <span id="modalGameCategory" class="text-[10px] uppercase tracking-wider text-crimson-200 opacity-70">Action</span>
                 </div>
             </div>
 
             <!-- In-Game Action Buttons -->
             <div class="flex items-center space-x-2 md:space-x-3">
-                <button onclick="restartGame()" class="px-3 py-1.5 md:px-4 md:py-2 bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-100 text-xs font-semibold rounded-xl border border-galaxy-600/60 transition-colors flex items-center space-x-1.5" title="Restart Game">
+                <button onclick="restartGame()" class="px-3 py-1.5 md:px-4 md:py-2 bg-crimson-800 hover:bg-crimson-700 text-crimson-100 text-xs font-semibold rounded-xl border border-crimson-600/60 transition-colors flex items-center space-x-1.5" title="Restart Game">
                     <i class="fa-solid fa-rotate-right text-neonRed"></i>
                     <span class="hidden sm:inline">Restart</span>
                 </button>
-                <button onclick="toggleFullscreen()" class="px-3 py-1.5 md:px-4 md:py-2 bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-100 text-xs font-semibold rounded-xl border border-galaxy-600/60 transition-colors flex items-center space-x-1.5" title="Fullscreen">
+                <button onclick="toggleFullscreen()" class="px-3 py-1.5 md:px-4 md:py-2 bg-crimson-800 hover:bg-crimson-700 text-crimson-100 text-xs font-semibold rounded-xl border border-crimson-600/60 transition-colors flex items-center space-x-1.5" title="Fullscreen">
                     <i class="fa-solid fa-expand text-neonRed"></i>
                     <span class="hidden sm:inline">Fullscreen</span>
                 </button>
-                <div class="h-5 w-[1px] bg-galaxy-600/60 mx-1"></div>
-                <button onclick="closeGameModal()" class="w-9 h-9 rounded-xl bg-galaxy-800 hover:bg-neonRed text-white flex items-center justify-center transition-colors" title="Exit Game">
+                <div class="h-5 w-[1px] bg-crimson-600/60 mx-1"></div>
+                <button onclick="closeGameModal()" class="w-9 h-9 rounded-xl bg-crimson-800 hover:bg-neonRed text-white flex items-center justify-center transition-colors" title="Exit Game">
                     <i class="fa-solid fa-xmark text-base"></i>
                 </button>
             </div>
@@ -261,10 +261,10 @@
 
         <!-- Game Canvas / Iframe Container -->
         <div class="flex-1 relative w-full h-full flex items-center justify-center p-2 md:p-6" id="gameContainerWrapper">
-            <div id="gameFrameContainer" class="w-full max-w-5xl h-[78vh] rounded-2xl overflow-hidden surface-panel border border-galaxy-600/50 relative flex items-center justify-center bg-galaxy-900">
-                <div id="gameLoading" class="absolute inset-0 flex flex-col items-center justify-center bg-galaxy-900 z-10">
-                    <div class="w-10 h-10 rounded-full border-4 border-galaxy-600 border-t-neonRed animate-spin mb-3"></div>
-                    <p class="text-galaxy-200 text-xs font-medium tracking-wide">Initializing Game Engine...</p>
+            <div id="gameFrameContainer" class="w-full max-w-5xl h-[78vh] rounded-2xl overflow-hidden surface-panel border border-crimson-600/50 relative flex items-center justify-center bg-crimson-900">
+                <div id="gameLoading" class="absolute inset-0 flex flex-col items-center justify-center bg-crimson-900 z-10">
+                    <div class="w-10 h-10 rounded-full border-4 border-crimson-600 border-t-neonRed animate-spin mb-3"></div>
+                    <p class="text-crimson-200 text-xs font-medium tracking-wide">Loading Game...</p>
                 </div>
                 <!-- Dynamic iframe mount point -->
                 <div id="iframeMount" class="w-full h-full"></div>
@@ -279,9 +279,9 @@
     </div>
 
     <!-- Footer -->
-    <footer class="w-full border-t border-galaxy-600/30 surface-panel py-6 px-4 text-center text-xs text-galaxy-200/60 z-10 mt-auto">
-        <p class="mb-2">blizz.gg is an open independent game portal. Not affiliated with school districts.</p>
-        <p>© 2026 blizz.gg • Red Galaxy Nebula Theme</p>
+    <footer class="w-full border-t border-crimson-600/30 surface-panel py-6 px-4 text-center text-xs text-crimson-200/60 z-10 mt-auto">
+        <p class="mb-2">DISCLAIMER: This site is not made with the purpose of bypassing school systems.</p>
+        <p>© 2026 blizz.gg • Built for smooth browser gaming</p>
     </footer>
 
     <!-- JavaScript Application Logic -->
@@ -303,7 +303,7 @@
             starCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
             stars = [];
-            const starCount = 45; // Low particle count for zero lag
+            const starCount = 45;
             for (let i = 0; i < starCount; i++) {
                 stars.push({
                     x: Math.random() * window.innerWidth,
@@ -316,7 +316,6 @@
         }
 
         function animateStars() {
-            // Immediately stop loop if game modal is open or Performance Mode is enabled
             if (isGameActive || isPerformanceMode) {
                 starAnimId = null;
                 return;
@@ -379,23 +378,150 @@
         }
 
         /* =========================================================
-           2. BUILT-IN PLAYABLE MINI-GAMES (Inline Blob HTML5 Games)
+           2. BUILT-IN PLAYABLE MINI-GAMES (Self-Contained srcdoc HTML5)
            ========================================================= */
-        function createInlineGameUrl(htmlContent) {
-            const blob = new Blob([htmlContent], { type: 'text/html' });
-            return URL.createObjectURL(blob);
-        }
 
-        // Playable Game 1: Nebula Runner (Subway Surfers / Lane Dodger style)
-        const nebulaRunnerHTML = `<!DOCTYPE html><html><head><style>
+        // Game 1: Crimson Flap (Flappy Bird)
+        const crimsonFlapHTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
+            body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
+            canvas{background:radial-gradient(circle at 50% 30%,#24050e,#0d0105);border:2px solid #b81d45;border-radius:12px;box-shadow:0 0 24px rgba(255,23,68,0.25);cursor:pointer}
+            .hud{position:absolute;top:16px;display:flex;gap:24px;font-size:16px;font-weight:bold;letter-spacing:1px;pointer-events:none}
+            .hint{position:absolute;bottom:14px;font-size:12px;color:#f5789a;pointer-events:none}
+        </style></head><body>
+        <div class="hud"><span>SCORE: <span id="sc">0</span></span><span>BEST: <span id="hi">0</span></span></div>
+        <canvas id="c" width="380" height="500"></canvas>
+        <div class="hint">Click, Tap, or Press SPACE / UP to Flap</div>
+        <script>
+            const c=document.getElementById('c'),ctx=c.getContext('2d');
+            const scEl=document.getElementById('sc'),hiEl=document.getElementById('hi');
+            let bird={x:95,y:230,vy:0,r:14},pipes=[],score=0,best=Number(localStorage.getItem('blizz_flap_hi')||0),frame=0,state='ready';
+            hiEl.textContent=best;
+            const grav=0.42,flap=-7.2,gap=132,pw=54,spd=2.7;
+
+            function reset(){
+                bird={x:95,y:230,vy:0,r:14};
+                pipes=[];score=0;frame=0;state='play';
+                scEl.textContent=0;
+            }
+
+            function action(){
+                if(state==='ready'){state='play';bird.vy=flap;}
+                else if(state==='play'){bird.vy=flap;}
+                else if(state==='over'){reset();bird.vy=flap;}
+            }
+
+            window.addEventListener('keydown',e=>{
+                if(e.code==='Space'||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();action();}
+            });
+            c.addEventListener('pointerdown',e=>{e.preventDefault();action();});
+
+            function loop(){
+                ctx.clearRect(0,0,c.width,c.height);
+
+                ctx.strokeStyle='rgba(184,29,69,0.12)';ctx.lineWidth=1;
+                for(let gx=(frame*-1)%40;gx<c.width;gx+=40){ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,c.height);ctx.stroke();}
+
+                if(state==='ready'){
+                    frame++;
+                    bird.y=230+Math.sin(frame*0.08)*8;
+                }else if(state==='play'){
+                    frame++;
+                    bird.vy+=grav;
+                    bird.y+=bird.vy;
+
+                    if(frame%92===0){
+                        const topH=Math.floor(Math.random()*(c.height-gap-130))+55;
+                        pipes.push({x:c.width,top:topH,passed:false});
+                    }
+
+                    for(let i=pipes.length-1;i>=0;i--){
+                        const p=pipes[i];
+                        p.x-=spd;
+
+                        if(!p.passed&&p.x+pw<bird.x){
+                            p.passed=true;
+                            score++;
+                            scEl.textContent=score;
+                            if(score>best){best=score;hiEl.textContent=best;localStorage.setItem('blizz_flap_hi',best);}
+                        }
+
+                        if(bird.x+bird.r-2>p.x&&bird.x-bird.r+2<p.x+pw){
+                            if(bird.y-bird.r+2<p.top||bird.y+bird.r-2>p.top+gap){
+                                state='over';
+                            }
+                        }
+
+                        if(p.x+pw<0)pipes.splice(i,1);
+                    }
+
+                    if(bird.y+bird.r>c.height||bird.y-bird.r<0){
+                        state='over';
+                    }
+                }
+
+                pipes.forEach(p=>{
+                    ctx.fillStyle='#400a1a';
+                    ctx.strokeStyle='#ff1744';
+                    ctx.lineWidth=2;
+                    ctx.fillRect(p.x,0,pw,p.top);
+                    ctx.strokeRect(p.x,-2,pw,p.top+2);
+                    ctx.fillStyle='#73122c';
+                    ctx.fillRect(p.x-3,p.top-16,pw+6,16);
+                    ctx.strokeRect(p.x-3,p.top-16,pw+6,16);
+
+                    const botY=p.top+gap;
+                    ctx.fillStyle='#400a1a';
+                    ctx.fillRect(p.x,botY,pw,c.height-botY);
+                    ctx.strokeRect(p.x,botY,pw,c.height-botY+2);
+                    ctx.fillStyle='#73122c';
+                    ctx.fillRect(p.x-3,botY,pw+6,16);
+                    ctx.strokeRect(p.x-3,botY,pw+6,16);
+                });
+
+                ctx.save();
+                ctx.translate(bird.x,bird.y);
+                const tilt=Math.max(-0.45,Math.min(0.65,bird.vy*0.07));
+                ctx.rotate(tilt);
+                ctx.fillStyle='#ff1744';
+                ctx.beginPath();ctx.arc(0,0,bird.r,0,Math.PI*2);ctx.fill();
+                ctx.fillStyle='#fae1e8';
+                ctx.beginPath();ctx.ellipse(-3,2,7,4,-0.3,0,Math.PI*2);ctx.fill();
+                ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(5,-4,3.5,0,Math.PI*2);ctx.fill();
+                ctx.fillStyle='#0a0103';ctx.beginPath();ctx.arc(6,-4,1.6,0,Math.PI*2);ctx.fill();
+                ctx.fillStyle='#f5789a';ctx.beginPath();ctx.moveTo(12,-1);ctx.lineTo(20,2);ctx.lineTo(12,5);ctx.closePath();ctx.fill();
+                ctx.restore();
+
+                if(state==='ready'){
+                    ctx.fillStyle='rgba(10,1,3,0.45)';ctx.fillRect(0,0,c.width,c.height);
+                    ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.textAlign='center';
+                    ctx.fillText('CRIMSON FLAP',c.width/2,175);
+                    ctx.fillStyle='#f5789a';ctx.font='14px sans-serif';
+                    ctx.fillText('Click or Press Space to Launch',c.width/2,205);
+                }else if(state==='over'){
+                    ctx.fillStyle='rgba(10,1,3,0.78)';ctx.fillRect(0,0,c.width,c.height);
+                    ctx.fillStyle='#ff1744';ctx.font='bold 28px sans-serif';ctx.textAlign='center';
+                    ctx.fillText('SIGNAL LOST!',c.width/2,225);
+                    ctx.fillStyle='#fae1e8';ctx.font='16px sans-serif';
+                    ctx.fillText('Score: '+score+'  •  Best: '+best,c.width/2,258);
+                    ctx.fillStyle='#fff';ctx.font='13px sans-serif';
+                    ctx.fillText('Click or Press SPACE to Retry',c.width/2,292);
+                }
+
+                requestAnimationFrame(loop);
+            }
+            loop();
+        <\/script></body></html>`;
+
+        // Game 2: Solar Dash (3-Lane Endless Runner)
+        const solarDashHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px;box-shadow:0 0 25px rgba(255,23,68,0.25)}
             .hud{position:absolute;top:18px;font-size:18px;font-weight:bold;letter-spacing:1px}
             .hint{position:absolute;bottom:14px;font-size:12px;color:#f5789a}
         </style></head><body>
-        <div class="hud">SCORE: <span id="sc">0</span></div>
+        <div class="hud">SOLAR DASH • SCORE: <span id="sc">0</span></div>
         <canvas id="c" width="360" height="520"></canvas>
-        <div class="hint">Use Left/Right Arrows or A/D to switch lanes • Space to restart</div>
+        <div class="hint">Left/Right Arrows or A/D to switch lanes • Space to restart</div>
         <script>
             const c=document.getElementById('c'),ctx=c.getContext('2d'),scEl=document.getElementById('sc');
             let lane=1,obs=[],score=0,speed=5,over=false,frame=0;
@@ -444,13 +570,312 @@
             loop();
         <\/script></body></html>`;
 
-        // Playable Game 2: Crimson Snake
-        const crimsonSnakeHTML = `<!DOCTYPE html><html><head><style>
+        // Game 3: 2048 Classic (Built-in Puzzle)
+        const game2048HTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
+            body{margin:0;background:#0a0103;color:#fae1e8;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
+            .top{display:flex;align-items:center;justify-content:space-between;width:330px;margin-bottom:14px}
+            .title{font-size:26px;font-weight:900;color:#fff;letter-spacing:1px}
+            .scores{display:flex;gap:10px}
+            .box{background:#18050b;border:1px solid #73122c;border-radius:10px;padding:6px 12px;text-align:center}
+            .box span{display:block;font-size:10px;color:#f5789a;text-transform:uppercase}
+            .box strong{font-size:16px;color:#fff}
+            .board{width:330px;height:330px;background:#18050b;border:2px solid #b81d45;border-radius:14px;padding:10px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+            .cell{background:#26060f;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;transition:transform 0.08s ease}
+            .overlay{position:absolute;inset:0;background:rgba(10,1,3,0.86);border-radius:12px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+            .btn{background:#ff1744;color:#fff;border:none;padding:9px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+            .hint{margin-top:12px;font-size:12px;color:#f5789a}
+        </style></head><body>
+        <div class="top">
+            <div class="title">2048</div>
+            <div class="scores">
+                <div class="box"><span>Score</span><strong id="sc">0</strong></div>
+                <div class="box"><span>Best</span><strong id="hi">0</strong></div>
+            </div>
+        </div>
+        <div class="board" id="board">
+            <div class="overlay" id="over">
+                <div style="font-size:24px;font-weight:900;color:#ff1744" id="overMsg">NO MOVES LEFT</div>
+                <button class="btn" onclick="init()">Try Again</button>
+            </div>
+        </div>
+        <div class="hint">Arrow Keys, WASD, or Swipe to merge tiles</div>
+        <script>
+            const colors={0:'#26060f',2:'#3a0918',4:'#520d22',8:'#73122c',16:'#961739',32:'#b81d45',64:'#d92654',128:'#ff1744',256:'#ff4569',512:'#ff6b88',1024:'#f5789a',2048:'#fae1e8'};
+            let grid=[],score=0,best=Number(localStorage.getItem('blizz_2048_hi')||0);
+            document.getElementById('hi').textContent=best;
+
+            function init(){
+                grid=Array.from({length:4},()=>Array(4).fill(0));
+                score=0;document.getElementById('sc').textContent=0;
+                document.getElementById('over').style.display='none';
+                addTile();addTile();render();
+            }
+
+            function addTile(){
+                const empty=[];
+                for(let r=0;r<4;r++)for(let c=0;c<4;c++)if(!grid[r][c])empty.push([r,c]);
+                if(!empty.length)return;
+                const [r,c]=empty[Math.floor(Math.random()*empty.length)];
+                grid[r][c]=Math.random()<0.9?2:4;
+            }
+
+            function render(){
+                const b=document.getElementById('board');
+                const ov=document.getElementById('over');
+                b.innerHTML='';
+                for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+                    const v=grid[r][c];
+                    const d=document.createElement('div');
+                    d.className='cell';
+                    d.style.background=colors[v]||'#ff1744';
+                    d.style.color=v>=1024?'#0a0103':'#fff';
+                    d.style.fontSize=v>=1024?'20px':'24px';
+                    d.textContent=v||'';
+                    b.appendChild(d);
+                }
+                b.appendChild(ov);
+            }
+
+            function slide(row){
+                let arr=row.filter(v=>v);
+                for(let i=0;i<arr.length-1;i++){
+                    if(arr[i]===arr[i+1]){
+                        arr[i]*=2;score+=arr[i];arr[i+1]=0;
+                        if(score>best){best=score;localStorage.setItem('blizz_2048_hi',best);document.getElementById('hi').textContent=best;}
+                    }
+                }
+                arr=arr.filter(v=>v);
+                while(arr.length<4)arr.push(0);
+                return arr;
+            }
+
+            function move(dir){
+                const prev=JSON.stringify(grid);
+                if(dir==='left')for(let r=0;r<4;r++)grid[r]=slide(grid[r]);
+                if(dir==='right')for(let r=0;r<4;r++)grid[r]=slide([...grid[r]].reverse()).reverse();
+                if(dir==='up')for(let c=0;c<4;c++){
+                    const col=slide([grid[0][c],grid[1][c],grid[2][c],grid[3][c]]);
+                    for(let r=0;r<4;r++)grid[r][c]=col[r];
+                }
+                if(dir==='down')for(let c=0;c<4;c++){
+                    const col=slide([grid[3][c],grid[2][c],grid[1][c],grid[0][c]]).reverse();
+                    for(let r=0;r<4;r++)grid[r][c]=col[r];
+                }
+                if(JSON.stringify(grid)!==prev){
+                    document.getElementById('sc').textContent=score;
+                    addTile();render();
+                    if(!canMove())document.getElementById('over').style.display='flex';
+                }
+            }
+
+            function canMove(){
+                for(let r=0;r<4;r++)for(let c=0;c<4;c++){
+                    if(!grid[r][c])return true;
+                    if(c<3&&grid[r][c]===grid[r][c+1])return true;
+                    if(r<3&&grid[r][c]===grid[r+1][c])return true;
+                }
+                return false;
+            }
+
+            window.addEventListener('keydown',e=>{
+                if(e.key==='ArrowLeft'||e.key==='a')move('left');
+                if(e.key==='ArrowRight'||e.key==='d')move('right');
+                if(e.key==='ArrowUp'||e.key==='w')move('up');
+                if(e.key==='ArrowDown'||e.key==='s')move('down');
+            });
+
+            let sx=0,sy=0;
+            window.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;});
+            window.addEventListener('touchend',e=>{
+                const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+                if(Math.max(Math.abs(dx),Math.abs(dy))>25){
+                    if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');
+                    else move(dy>0?'down':'up');
+                }
+            });
+
+            init();
+        <\/script></body></html>`;
+
+        // Game 4: Maze Chomper (Built-in Pac-Man Arcade)
+        const mazeChomperHTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
+            body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
+            canvas{background:#120307;border:2px solid #b81d45;border-radius:12px;box-shadow:0 0 24px rgba(255,23,68,0.22)}
+            .hud{display:flex;gap:24px;margin-bottom:10px;font-weight:bold;font-size:15px;letter-spacing:1px}
+            .hint{margin-top:10px;font-size:12px;color:#f5789a}
+        </style></head><body>
+        <div class="hud"><span>MAZE CHOMPER</span><span>SCORE: <span id="sc">0</span></span><span>LIVES: <span id="lv">3</span></span></div>
+        <canvas id="c" width="380" height="420"></canvas>
+        <div class="hint">Arrow Keys or WASD to navigate the maze</div>
+        <script>
+            const c=document.getElementById('c'),ctx=c.getContext('2d');
+            const T=20; // 19x21 grid
+            const baseMap=[
+                "1111111111111111111",
+                "1322222221222222231",
+                "1211211121211121121",
+                "1222222222222222221",
+                "1211212111112121121",
+                "1222212221222122221",
+                "1111211101011121111",
+                "0001210000000121000",
+                "1111210110110121111",
+                "0000200100010020000",
+                "1111210111110121111",
+                "0001210000000121000",
+                "1111210111110121111",
+                "1222222221222222221",
+                "1211211121211121121",
+                "1321222220222221231",
+                "1121212111112121211",
+                "1222212221222122221",
+                "1211111121211111121",
+                "1222222222222222221",
+                "1111111111111111111"
+            ];
+            let map=[],score=0,lives=3,fright=0,tick=0,over=false,win=false;
+            let pac={x:9,y:15,dx:0,dy:0,ndx:0,ndy:0};
+            let ghosts=[];
+
+            function resetMap(){
+                map=baseMap.map(r=>r.split('').map(Number));
+            }
+            function resetPositions(){
+                pac={x:9,y:15,dx:0,dy:0,ndx:0,ndy:0};
+                ghosts=[
+                    {x:9,y:9,dx:1,dy:0,col:'#ff1744'},
+                    {x:8,y:9,dx:-1,dy:0,col:'#f5789a'},
+                    {x:10,y:9,dx:0,dy:-1,col:'#e63965'},
+                    {x:9,y:8,dx:0,dy:1,col:'#fae1e8'}
+                ];
+            }
+            function init(){
+                resetMap();resetPositions();score=0;lives=3;fright=0;over=false;win=false;
+                document.getElementById('sc').textContent=0;
+                document.getElementById('lv').textContent=3;
+            }
+
+            function openTile(x,y){
+                if(y===9&&(x<0||x>=19))return true;
+                if(y<0||y>=21||x<0||x>=19)return false;
+                return map[y][x]!==1;
+            }
+
+            window.addEventListener('keydown',e=>{
+                if(over||win){if(e.code==='Space')init();return;}
+                if(e.key==='ArrowLeft'||e.key==='a'){pac.ndx=-1;pac.ndy=0;}
+                if(e.key==='ArrowRight'||e.key==='d'){pac.ndx=1;pac.ndy=0;}
+                if(e.key==='ArrowUp'||e.key==='w'){pac.ndx=0;pac.ndy=-1;}
+                if(e.key==='ArrowDown'||e.key==='s'){pac.ndx=0;pac.ndy=1;}
+            });
+
+            function step(){
+                if(over||win)return;
+                if(fright>0)fright--;
+
+                if(openTile(pac.x+pac.ndx,pac.y+pac.ndy)){pac.dx=pac.ndx;pac.dy=pac.ndy;}
+                if(openTile(pac.x+pac.dx,pac.y+pac.dy)){
+                    pac.x+=pac.dx;pac.y+=pac.dy;
+                    if(pac.x<0)pac.x=18;if(pac.x>18)pac.x=0;
+                }
+
+                const cell=map[pac.y][pac.x];
+                if(cell===2){map[pac.y][pac.x]=0;score+=10;}
+                else if(cell===3){map[pac.y][pac.x]=0;score+=50;fright=45;}
+                document.getElementById('sc').textContent=score;
+
+                if(!map.some(r=>r.includes(2)||r.includes(3)))win=true;
+
+                ghosts.forEach(g=>{
+                    const dirs=[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>!(dx===-g.dx&&dy===-g.dy)&&openTile(g.x+dx,g.y+dy));
+                    const choices=dirs.length?dirs:[[1,0],[-1,0],[0,1],[0,-1]].filter(([dx,dy])=>openTile(g.x+dx,g.y+dy));
+                    if(choices.length){
+                        choices.sort((a,b)=>{
+                            const da=Math.hypot((g.x+a[0])-pac.x,(g.y+a[1])-pac.y);
+                            const db=Math.hypot((g.x+b[0])-pac.x,(g.y+b[1])-pac.y);
+                            return fright>0?db-da:da-db;
+                        });
+                        const pick=Math.random()<0.75?choices[0]:choices[Math.floor(Math.random()*choices.length)];
+                        g.dx=pick[0];g.dy=pick[1];
+                        g.x+=g.dx;g.y+=g.dy;
+                        if(g.x<0)g.x=18;if(g.x>18)g.x=0;
+                    }
+
+                    if(g.x===pac.x&&g.y===pac.y){
+                        if(fright>0){
+                            score+=200;document.getElementById('sc').textContent=score;
+                            g.x=9;g.y=9;
+                        }else{
+                            lives--;document.getElementById('lv').textContent=lives;
+                            if(lives<=0)over=true;
+                            else resetPositions();
+                        }
+                    }
+                });
+            }
+
+            function draw(){
+                tick++;
+                if(tick%8===0)step();
+                ctx.clearRect(0,0,c.width,c.height);
+
+                for(let r=0;r<21;r++)for(let col=0;col<19;col++){
+                    const v=map[r][col];
+                    if(v===1){
+                        ctx.fillStyle='#400a1a';
+                        ctx.fillRect(col*T+1,r*T+1,T-2,T-2);
+                        ctx.strokeStyle='#b81d45';
+                        ctx.strokeRect(col*T+1,r*T+1,T-2,T-2);
+                    }else if(v===2){
+                        ctx.fillStyle='#fae1e8';
+                        ctx.beginPath();ctx.arc(col*T+T/2,r*T+T/2,2.4,0,Math.PI*2);ctx.fill();
+                    }else if(v===3){
+                        ctx.fillStyle='#ff1744';
+                        ctx.beginPath();ctx.arc(col*T+T/2,r*T+T/2,5.5,0,Math.PI*2);ctx.fill();
+                    }
+                }
+
+                // Draw Chomper
+                const mouth=Math.abs(Math.sin(tick*0.25))*0.35;
+                let ang=0;
+                if(pac.dx===-1)ang=Math.PI;
+                if(pac.dy===-1)ang=-Math.PI/2;
+                if(pac.dy===1)ang=Math.PI/2;
+                ctx.fillStyle='#ff1744';
+                ctx.beginPath();
+                ctx.moveTo(pac.x*T+T/2,pac.y*T+T/2);
+                ctx.arc(pac.x*T+T/2,pac.y*T+T/2,8,ang+mouth,ang+Math.PI*2-mouth);
+                ctx.closePath();ctx.fill();
+
+                // Draw Ghosts
+                ghosts.forEach(g=>{
+                    ctx.fillStyle=fright>0?'#3b82f6':g.col;
+                    ctx.beginPath();
+                    ctx.arc(g.x*T+T/2,g.y*T+T/2,7.5,Math.PI,0);
+                    ctx.lineTo(g.x*T+T-2.5,g.y*T+T-2);
+                    ctx.lineTo(g.x*T+2.5,g.y*T+T-2);
+                    ctx.closePath();ctx.fill();
+                });
+
+                if(over||win){
+                    ctx.fillStyle='rgba(10,1,3,0.84)';ctx.fillRect(0,0,c.width,c.height);
+                    ctx.fillStyle=win?'#fae1e8':'#ff1744';ctx.font='bold 26px sans-serif';ctx.textAlign='center';
+                    ctx.fillText(win?'MAZE CLEARED!':'GAME OVER',c.width/2,195);
+                    ctx.fillStyle='#fff';ctx.font='14px sans-serif';
+                    ctx.fillText('Press SPACE to Play Again',c.width/2,230);
+                }
+                requestAnimationFrame(draw);
+            }
+            init();draw();
+        <\/script></body></html>`;
+
+        // Game 5: Viper Grid (Snake)
+        const viperGridHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px}
             .hud{margin-bottom:10px;font-weight:bold;letter-spacing:1px}
         </style></head><body>
-        <div class="hud">NEBULA SNAKE • SCORE: <span id="s">0</span></div>
+        <div class="hud">VIPER GRID • SCORE: <span id="s">0</span></div>
         <canvas id="c" width="400" height="400"></canvas>
         <script>
             const c=document.getElementById('c'),ctx=c.getContext('2d'),g=20;
@@ -475,8 +900,8 @@
             },95);
         <\/script></body></html>`;
 
-        // Playable Game 3: Cosmic Brick Breaker
-        const brickBreakerHTML = `<!DOCTYPE html><html><head><style>
+        // Game 6: Prism Breaker (Breakout)
+        const prismBreakerHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px}
         </style></head><body>
@@ -502,14 +927,14 @@
                     else{x=240;y=280;dx=3.2;dy=-3.2;}
                 }
                 x+=dx;y+=dy;
-                ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.fillText('SCORE: '+score,16,22);
+                ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.fillText('PRISM BREAKER • SCORE: '+score,16,22);
                 requestAnimationFrame(draw);
             }
             draw();
         <\/script></body></html>`;
 
-        // Playable Game 4: Asteroid Dodge
-        const asteroidDodgeHTML = `<!DOCTYPE html><html><head><style>
+        // Game 7: Meteor Drift (Asteroid Dodge)
+        const meteorDriftHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px}
         </style></head><body>
@@ -528,7 +953,7 @@
                 });
                 rocks=rocks.filter(rk=>{if(rk.y>440){score++;return false;}return true;});
                 ctx.fillStyle='#ff1744';ctx.beginPath();ctx.moveTo(ship.x,ship.y-16);ctx.lineTo(ship.x-13,ship.y+14);ctx.lineTo(ship.x+13,ship.y+14);ctx.closePath();ctx.fill();
-                ctx.fillStyle='#fae1e8';ctx.font='bold 14px sans-serif';ctx.fillText('DODGED: '+score,16,24);
+                ctx.fillStyle='#fae1e8';ctx.font='bold 14px sans-serif';ctx.fillText('METEOR DRIFT • DODGED: '+score,16,24);
                 requestAnimationFrame(loop);
             }
             loop();
@@ -537,72 +962,72 @@
         // Game Database
         const games = [
             {
-                id: 'nebularunner',
-                title: 'Nebula Runner',
+                id: 'crimsonflap',
+                title: 'Crimson Flap',
+                category: 'Arcade',
+                description: 'Tap or press Space to thread the needle through tight crimson gates without clipping an edge.',
+                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=Crimson+Flap',
+                srcdoc: crimsonFlapHTML,
+                badge: 'New'
+            },
+            {
+                id: 'solardash',
+                title: 'Solar Dash',
                 category: 'Action',
-                description: 'High-speed 3-lane endless runner through the crimson subway tracks.',
-                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Nebula+Runner',
-                url: createInlineGameUrl(nebulaRunnerHTML),
+                description: 'Sprint across a high-speed crimson track, dodge barriers, and see how long you can survive as the pace ramps up.',
+                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Solar+Dash',
+                srcdoc: solarDashHTML,
                 badge: '60 FPS'
             },
             {
-                id: 'crimsonsnake',
-                title: 'Crimson Snake',
-                category: 'Arcade',
-                description: 'Classic arcade snake reimagined in deep red galaxy space.',
-                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=Crimson+Snake',
-                url: createInlineGameUrl(crimsonSnakeHTML),
-                badge: 'Instant'
-            },
-            {
-                id: 'brickbreaker',
-                title: 'Nebula Breaker',
-                category: 'Classic',
-                description: 'Smash through layers of cosmic crimson blocks with precision.',
-                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Nebula+Breaker',
-                url: createInlineGameUrl(brickBreakerHTML),
-                badge: 'Classic'
-            },
-            {
-                id: 'asteroiddodge',
-                title: 'Asteroid Dodge',
-                category: 'Action',
-                description: 'Pilot your starfighter through a dense red meteor storm.',
-                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Asteroid+Dodge',
-                url: createInlineGameUrl(asteroidDodgeHTML),
-                badge: 'Fast'
-            },
-            {
-                id: '2048',
-                title: '2048',
+                id: '2048classic',
+                title: '2048 Classic',
                 category: 'Puzzle',
-                description: 'Join the numbers and reach the 2048 tile.',
-                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=2048',
-                url: 'https://classic.play2048.co',
+                description: 'Slide and combine matching numbered tiles on a 4x4 grid to reach the 2048 tile.',
+                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=2048+Classic',
+                srcdoc: game2048HTML,
                 badge: 'Popular'
             },
             {
-                id: 'pacman',
-                title: 'Pac-Man',
-                category: 'Arcade',
-                description: 'Navigate mazes, gobble energy pellets, and avoid  ghosts.',
-                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Pac-Man',
-                url: 'https://www.google.com/logos/2010/pacman10-i.html',
+                id: 'mazechomper',
+                title: 'Maze Chomper',
+                category: 'Classic',
+                description: 'Clear every dot in the maze while outsmarting four roaming specters—grab power orbs to turn the tables.',
+                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Maze+Chomper',
+                srcdoc: mazeChomperHTML,
                 badge: 'Retro'
             },
             {
-                id: 'subwaysurfers',
-                title: 'Subway Surfers',
+                id: 'vipergrid',
+                title: 'Viper Grid',
+                category: 'Classic',
+                description: 'Guide your glowing crimson viper to collect energy orbs and grow longer without crashing into your own tail.',
+                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=Viper+Grid',
+                srcdoc: viperGridHTML,
+                badge: 'Instant'
+            },
+            {
+                id: 'prismbreaker',
+                title: 'Prism Breaker',
                 category: 'Arcade',
-                description: 'A fast-paced, vibrant 3D endless runner mobile game developed by Kiloo and SYBO Games.',
-                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Subway+Surfers',
-                url: 'https://blizzgg.github.io/games/subway-surfers',
-                badge: 'Arcade'
+                description: 'Bounce the plasma orb off your paddle to shatter rows of crimson bricks and rack up combo points.',
+                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Prism+Breaker',
+                srcdoc: prismBreakerHTML,
+                badge: 'Classic'
+            },
+            {
+                id: 'meteordrift',
+                title: 'Meteor Drift',
+                category: 'Action',
+                description: 'Pilot your interceptor through a dense field of incoming meteors and survive as long as possible.',
+                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Meteor+Drift',
+                srcdoc: meteorDriftHTML,
+                badge: 'Fast'
             }
         ];
 
         let currentCategory = 'All';
-        let activeGameUrl = '';
+        let activeGame = null;
 
         document.addEventListener('DOMContentLoaded', () => {
             initStarfield();
@@ -632,9 +1057,9 @@
                 card.onclick = () => openGameModal(game);
 
                 card.innerHTML = `
-                    <div class="relative w-full h-44 overflow-hidden bg-galaxy-900">
+                    <div class="relative w-full h-44 overflow-hidden bg-crimson-900">
                         <img src="${game.image}" alt="${game.title}" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity" onerror="this.src='https://placehold.co/600x400/26060f/fae1e8?text=blizz.gg+Game'">
-                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-galaxy-900/95 border border-galaxy-500/40 text-[10px] font-bold text-galaxy-200">
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-crimson-900/95 border border-crimson-500/40 text-[10px] font-bold text-crimson-200">
                             ${game.category}
                         </div>
                         <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-neonRed/90 text-[10px] font-bold text-white">
@@ -644,14 +1069,14 @@
                     <div class="p-4 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="font-bold text-white text-base group-hover:text-neonRed transition-colors mb-1">${game.title}</h3>
-                            <p class="text-xs text-galaxy-200/70 line-clamp-2">${game.description}</p>
+                            <p class="text-xs text-crimson-200/70 line-clamp-2">${game.description}</p>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-galaxy-600/30 flex items-center justify-between">
-                            <span class="text-xs font-semibold text-galaxy-300 flex items-center space-x-1.5">
+                        <div class="mt-4 pt-3 border-t border-crimson-600/30 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-crimson-300 flex items-center space-x-1.5">
                                 <span>Play Now</span>
                                 <i class="fa-solid fa-arrow-right text-[10px]"></i>
                             </span>
-                            <div class="w-7 h-7 rounded-lg bg-galaxy-700 group-hover:bg-neonRed text-galaxy-200 group-hover:text-white flex items-center justify-center transition-colors">
+                            <div class="w-7 h-7 rounded-lg bg-crimson-700 group-hover:bg-neonRed text-crimson-200 group-hover:text-white flex items-center justify-center transition-colors">
                                 <i class="fa-solid fa-play text-xs"></i>
                             </div>
                         </div>
@@ -668,7 +1093,7 @@
                 if (btn.getAttribute('data-cat') === cat) {
                     btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-neonRed text-white';
                 } else {
-                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-galaxy-800 hover:bg-galaxy-700 text-galaxy-200 border border-galaxy-600/50';
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-bold transition-colors bg-crimson-800 hover:bg-crimson-700 text-crimson-200 border border-crimson-600/50';
                 }
             });
 
@@ -707,7 +1132,7 @@
         /* =========================================================
            3. ZERO-LAG GAME MODAL & CLEAN IFRAME LIFECYCLE
            ========================================================= */
-        function createGameIframe(url) {
+        function createGameIframe(game) {
             const mount = document.getElementById('iframeMount');
             const loading = document.getElementById('gameLoading');
             mount.innerHTML = '';
@@ -715,13 +1140,18 @@
 
             const iframe = document.createElement('iframe');
             iframe.id = 'activeGameIframe';
-            iframe.src = url;
             iframe.className = 'w-full h-full border-0';
             iframe.allowFullscreen = true;
             iframe.onload = () => {
                 loading.style.display = 'none';
                 iframe.focus();
             };
+
+            if (game.srcdoc) {
+                iframe.srcdoc = game.srcdoc;
+            } else if (game.url) {
+                iframe.src = game.url;
+            }
 
             mount.appendChild(iframe);
         }
@@ -730,29 +1160,30 @@
             const mount = document.getElementById('iframeMount');
             const existing = document.getElementById('activeGameIframe');
             if (existing) {
+                existing.removeAttribute('srcdoc');
                 existing.src = 'about:blank';
                 existing.remove();
             }
             mount.innerHTML = '';
         }
 
-        // Open Game Modal (Pauses all background animations immediately)
+        // Open Game Modal
         function openGameModal(game) {
             isGameActive = true;
-            stopStarfield(); // Dedicate 100% CPU/GPU to the active game
+            stopStarfield();
 
-            activeGameUrl = game.url;
+            activeGame = game;
             document.getElementById('modalGameTitle').textContent = game.title;
             document.getElementById('modalGameCategory').textContent = game.category;
             
             const modal = document.getElementById('gameModal');
             modal.classList.remove('hidden');
 
-            createGameIframe(game.url);
+            createGameIframe(game);
             document.body.style.overflow = 'hidden';
         }
 
-        // Close Game Modal (Unloads iframe & resumes background if allowed)
+        // Close Game Modal
         function closeGameModal() {
             destroyGameIframe();
             const modal = document.getElementById('gameModal');
@@ -765,9 +1196,9 @@
 
         // Restart Game Iframe cleanly
         function restartGame() {
-            if (!activeGameUrl) return;
+            if (!activeGame) return;
             destroyGameIframe();
-            createGameIframe(activeGameUrl);
+            createGameIframe(activeGame);
             showNotification('Game restarted!');
         }
 
