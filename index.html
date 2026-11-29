@@ -381,8 +381,8 @@
            2. BUILT-IN PLAYABLE MINI-GAMES (Self-Contained srcdoc HTML5)
            ========================================================= */
 
-        // Game 1: Crimson Flap (Flappy Bird)
-        const crimsonFlapHTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
+        // Game 1: Flappy Wing (Flappy Bird)
+        const flappyWingHTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
             canvas{background:radial-gradient(circle at 50% 30%,#24050e,#0d0105);border:2px solid #b81d45;border-radius:12px;box-shadow:0 0 24px rgba(255,23,68,0.25);cursor:pointer}
             .hud{position:absolute;top:16px;display:flex;gap:24px;font-size:16px;font-weight:bold;letter-spacing:1px;pointer-events:none}
@@ -494,13 +494,13 @@
                 if(state==='ready'){
                     ctx.fillStyle='rgba(10,1,3,0.45)';ctx.fillRect(0,0,c.width,c.height);
                     ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.textAlign='center';
-                    ctx.fillText('CRIMSON FLAP',c.width/2,175);
+                    ctx.fillText('FLAPPY WING',c.width/2,175);
                     ctx.fillStyle='#f5789a';ctx.font='14px sans-serif';
                     ctx.fillText('Click or Press Space to Launch',c.width/2,205);
                 }else if(state==='over'){
                     ctx.fillStyle='rgba(10,1,3,0.78)';ctx.fillRect(0,0,c.width,c.height);
                     ctx.fillStyle='#ff1744';ctx.font='bold 28px sans-serif';ctx.textAlign='center';
-                    ctx.fillText('SIGNAL LOST!',c.width/2,225);
+                    ctx.fillText('GAME OVER!',c.width/2,225);
                     ctx.fillStyle='#fae1e8';ctx.font='16px sans-serif';
                     ctx.fillText('Score: '+score+'  •  Best: '+best,c.width/2,258);
                     ctx.fillStyle='#fff';ctx.font='13px sans-serif';
@@ -512,14 +512,14 @@
             loop();
         <\/script></body></html>`;
 
-        // Game 2: Solar Dash (3-Lane Endless Runner)
-        const solarDashHTML = `<!DOCTYPE html><html><head><style>
+        // Game 2: Orbit Runner (3-Lane Endless Runner)
+        const orbitRunnerHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px;box-shadow:0 0 25px rgba(255,23,68,0.25)}
             .hud{position:absolute;top:18px;font-size:18px;font-weight:bold;letter-spacing:1px}
             .hint{position:absolute;bottom:14px;font-size:12px;color:#f5789a}
         </style></head><body>
-        <div class="hud">SOLAR DASH • SCORE: <span id="sc">0</span></div>
+        <div class="hud">ORBIT RUNNER • SCORE: <span id="sc">0</span></div>
         <canvas id="c" width="360" height="520"></canvas>
         <div class="hint">Left/Right Arrows or A/D to switch lanes • Space to restart</div>
         <script>
@@ -570,20 +570,25 @@
             loop();
         <\/script></body></html>`;
 
-        // Game 3: 2048 Classic (Built-in Puzzle)
+        // Game 3: 2048 (Fixed Uniform Square Grid & Clean Digit Scaling)
         const game2048HTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
-            body{margin:0;background:#0a0103;color:#fae1e8;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
-            .top{display:flex;align-items:center;justify-content:space-between;width:330px;margin-bottom:14px}
-            .title{font-size:26px;font-weight:900;color:#fff;letter-spacing:1px}
-            .scores{display:flex;gap:10px}
-            .box{background:#18050b;border:1px solid #73122c;border-radius:10px;padding:6px 12px;text-align:center}
-            .box span{display:block;font-size:10px;color:#f5789a;text-transform:uppercase}
-            .box strong{font-size:16px;color:#fff}
-            .board{width:330px;height:330px;background:#18050b;border:2px solid #b81d45;border-radius:14px;padding:10px;box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
-            .cell{background:#26060f;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;transition:transform 0.08s ease}
-            .overlay{position:absolute;inset:0;background:rgba(10,1,3,0.86);border-radius:12px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}
-            .btn{background:#ff1744;color:#fff;border:none;padding:9px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
-            .hint{margin-top:12px;font-size:12px;color:#f5789a}
+            *{box-sizing:border-box;margin:0;padding:0}
+            body{background:#0a0103;color:#fae1e8;font-family:'Inter',system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none;padding:12px}
+            .top{display:flex;align-items:center;justify-content:space-between;width:min(360px,85vw);margin-bottom:14px}
+            .title{font-size:32px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+            .scores{display:flex;gap:8px}
+            .box{background:#18050b;border:1px solid #73122c;border-radius:10px;padding:6px 14px;text-align:center;min-width:68px}
+            .box span{display:block;font-size:10px;font-weight:700;color:#f5789a;text-transform:uppercase;letter-spacing:0.6px}
+            .box strong{font-size:16px;font-weight:800;color:#fff}
+            .board-wrap{position:relative;width:min(360px,85vw);height:min(360px,85vw);background:#18050b;border:2px solid #b81d45;border-radius:14px;padding:10px;box-shadow:0 0 28px rgba(255,23,68,0.2)}
+            .board{width:100%;height:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+            .cell{width:100%;height:100%;aspect-ratio:1/1;background:#26060f;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;line-height:1;overflow:hidden;transition:background-color 0.12s ease}
+            .cell.pop{animation:tilePop 0.16s ease-out}
+            @keyframes tilePop{0%{transform:scale(0.82)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+            .overlay{position:absolute;inset:0;background:rgba(10,1,3,0.88);border-radius:12px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:10}
+            .btn{background:#ff1744;color:#fff;border:none;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(255,23,68,0.35)}
+            .btn:hover{background:#e63965}
+            .hint{margin-top:14px;font-size:12px;color:#f5789a;text-align:center}
         </style></head><body>
         <div class="top">
             <div class="title">2048</div>
@@ -592,23 +597,42 @@
                 <div class="box"><span>Best</span><strong id="hi">0</strong></div>
             </div>
         </div>
-        <div class="board" id="board">
+        <div class="board-wrap">
+            <div class="board" id="board"></div>
             <div class="overlay" id="over">
                 <div style="font-size:24px;font-weight:900;color:#ff1744" id="overMsg">NO MOVES LEFT</div>
-                <button class="btn" onclick="init()">Try Again</button>
+                <button class="btn" onclick="init()">Play Again</button>
             </div>
         </div>
         <div class="hint">Arrow Keys, WASD, or Swipe to merge tiles</div>
         <script>
-            const colors={0:'#26060f',2:'#3a0918',4:'#520d22',8:'#73122c',16:'#961739',32:'#b81d45',64:'#d92654',128:'#ff1744',256:'#ff4569',512:'#ff6b88',1024:'#f5789a',2048:'#fae1e8'};
-            let grid=[],score=0,best=Number(localStorage.getItem('blizz_2048_hi')||0);
+            const colors={
+                0:'#26060f',
+                2:'#3a0918',
+                4:'#520d22',
+                8:'#73122c',
+                16:'#961739',
+                32:'#b81d45',
+                64:'#d92654',
+                128:'#ff1744',
+                256:'#ff3b60',
+                512:'#ff617e',
+                1024:'#f5789a',
+                2048:'#fae1e8',
+                4096:'#ffffff'
+            };
+            let grid=[],spawned=[],score=0,best=Number(localStorage.getItem('blizz_2048_hi')||0);
             document.getElementById('hi').textContent=best;
 
             function init(){
                 grid=Array.from({length:4},()=>Array(4).fill(0));
-                score=0;document.getElementById('sc').textContent=0;
+                spawned=[];
+                score=0;
+                document.getElementById('sc').textContent=0;
                 document.getElementById('over').style.display='none';
-                addTile();addTile();render();
+                addTile();
+                addTile();
+                render();
             }
 
             function addTile(){
@@ -617,34 +641,49 @@
                 if(!empty.length)return;
                 const [r,c]=empty[Math.floor(Math.random()*empty.length)];
                 grid[r][c]=Math.random()<0.9?2:4;
+                spawned.push(r+','+c);
+            }
+
+            function getFontSize(val){
+                if(val>=1024)return '18px';
+                if(val>=128)return '22px';
+                return '26px';
             }
 
             function render(){
                 const b=document.getElementById('board');
-                const ov=document.getElementById('over');
                 b.innerHTML='';
-                for(let r=0;r<4;r++)for(let c=0;c<4;c++){
-                    const v=grid[r][c];
-                    const d=document.createElement('div');
-                    d.className='cell';
-                    d.style.background=colors[v]||'#ff1744';
-                    d.style.color=v>=1024?'#0a0103':'#fff';
-                    d.style.fontSize=v>=1024?'20px':'24px';
-                    d.textContent=v||'';
-                    b.appendChild(d);
+                for(let r=0;r<4;r++){
+                    for(let c=0;c<4;c++){
+                        const v=grid[r][c];
+                        const cell=document.createElement('div');
+                        const isNew=spawned.includes(r+','+c);
+                        cell.className='cell'+(isNew?' pop':'');
+                        cell.style.backgroundColor=colors[v]||'#ff1744';
+                        cell.style.color=v>=1024?'#0a0103':'#fff';
+                        cell.style.fontSize=getFontSize(v);
+                        cell.textContent=v>0?String(v):'';
+                        b.appendChild(cell);
+                    }
                 }
-                b.appendChild(ov);
+                spawned=[];
             }
 
             function slide(row){
-                let arr=row.filter(v=>v);
+                let arr=row.filter(v=>v!==0);
                 for(let i=0;i<arr.length-1;i++){
                     if(arr[i]===arr[i+1]){
-                        arr[i]*=2;score+=arr[i];arr[i+1]=0;
-                        if(score>best){best=score;localStorage.setItem('blizz_2048_hi',best);document.getElementById('hi').textContent=best;}
+                        arr[i]*=2;
+                        score+=arr[i];
+                        arr[i+1]=0;
+                        if(score>best){
+                            best=score;
+                            localStorage.setItem('blizz_2048_hi',best);
+                            document.getElementById('hi').textContent=best;
+                        }
                     }
                 }
-                arr=arr.filter(v=>v);
+                arr=arr.filter(v=>v!==0);
                 while(arr.length<4)arr.push(0);
                 return arr;
             }
@@ -663,14 +702,15 @@
                 }
                 if(JSON.stringify(grid)!==prev){
                     document.getElementById('sc').textContent=score;
-                    addTile();render();
+                    addTile();
+                    render();
                     if(!canMove())document.getElementById('over').style.display='flex';
                 }
             }
 
             function canMove(){
                 for(let r=0;r<4;r++)for(let c=0;c<4;c++){
-                    if(!grid[r][c])return true;
+                    if(grid[r][c]===0)return true;
                     if(c<3&&grid[r][c]===grid[r][c+1])return true;
                     if(r<3&&grid[r][c]===grid[r+1][c])return true;
                 }
@@ -678,6 +718,7 @@
             }
 
             window.addEventListener('keydown',e=>{
+                if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))e.preventDefault();
                 if(e.key==='ArrowLeft'||e.key==='a')move('left');
                 if(e.key==='ArrowRight'||e.key==='d')move('right');
                 if(e.key==='ArrowUp'||e.key==='w')move('up');
@@ -685,26 +726,26 @@
             });
 
             let sx=0,sy=0;
-            window.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;});
+            window.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
             window.addEventListener('touchend',e=>{
                 const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
                 if(Math.max(Math.abs(dx),Math.abs(dy))>25){
                     if(Math.abs(dx)>Math.abs(dy))move(dx>0?'right':'left');
                     else move(dy>0?'down':'up');
                 }
-            });
+            },{passive:true});
 
             init();
         <\/script></body></html>`;
 
-        // Game 4: Maze Chomper (Built-in Pac-Man Arcade)
-        const mazeChomperHTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
+        // Game 4: Pac-Blitz (Built-in Pac-Man Arcade)
+        const pacBlitzHTML = `<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1.0"><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;user-select:none}
             canvas{background:#120307;border:2px solid #b81d45;border-radius:12px;box-shadow:0 0 24px rgba(255,23,68,0.22)}
             .hud{display:flex;gap:24px;margin-bottom:10px;font-weight:bold;font-size:15px;letter-spacing:1px}
             .hint{margin-top:10px;font-size:12px;color:#f5789a}
         </style></head><body>
-        <div class="hud"><span>MAZE CHOMPER</span><span>SCORE: <span id="sc">0</span></span><span>LIVES: <span id="lv">3</span></span></div>
+        <div class="hud"><span>PAC-BLITZ</span><span>SCORE: <span id="sc">0</span></span><span>LIVES: <span id="lv">3</span></span></div>
         <canvas id="c" width="380" height="420"></canvas>
         <div class="hint">Arrow Keys or WASD to navigate the maze</div>
         <script>
@@ -869,13 +910,13 @@
             init();draw();
         <\/script></body></html>`;
 
-        // Game 5: Viper Grid (Snake)
-        const viperGridHTML = `<!DOCTYPE html><html><head><style>
+        // Game 5: Snake X (Snake)
+        const snakeXHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px}
             .hud{margin-bottom:10px;font-weight:bold;letter-spacing:1px}
         </style></head><body>
-        <div class="hud">VIPER GRID • SCORE: <span id="s">0</span></div>
+        <div class="hud">SNAKE X • SCORE: <span id="s">0</span></div>
         <canvas id="c" width="400" height="400"></canvas>
         <script>
             const c=document.getElementById('c'),ctx=c.getContext('2d'),g=20;
@@ -900,8 +941,8 @@
             },95);
         <\/script></body></html>`;
 
-        // Game 6: Prism Breaker (Breakout)
-        const prismBreakerHTML = `<!DOCTYPE html><html><head><style>
+        // Game 6: Block Breaker (Breakout)
+        const blockBreakerHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px}
         </style></head><body>
@@ -927,14 +968,14 @@
                     else{x=240;y=280;dx=3.2;dy=-3.2;}
                 }
                 x+=dx;y+=dy;
-                ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.fillText('PRISM BREAKER • SCORE: '+score,16,22);
+                ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.fillText('BLOCK BREAKER • SCORE: '+score,16,22);
                 requestAnimationFrame(draw);
             }
             draw();
         <\/script></body></html>`;
 
-        // Game 7: Meteor Drift (Asteroid Dodge)
-        const meteorDriftHTML = `<!DOCTYPE html><html><head><style>
+        // Game 7: Asteroid Rush (Asteroid Dodge)
+        const asteroidRushHTML = `<!DOCTYPE html><html><head><style>
             body{margin:0;background:#0a0103;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;overflow:hidden}
             canvas{background:#140308;border:2px solid #b81d45;border-radius:12px}
         </style></head><body>
@@ -953,7 +994,7 @@
                 });
                 rocks=rocks.filter(rk=>{if(rk.y>440){score++;return false;}return true;});
                 ctx.fillStyle='#ff1744';ctx.beginPath();ctx.moveTo(ship.x,ship.y-16);ctx.lineTo(ship.x-13,ship.y+14);ctx.lineTo(ship.x+13,ship.y+14);ctx.closePath();ctx.fill();
-                ctx.fillStyle='#fae1e8';ctx.font='bold 14px sans-serif';ctx.fillText('METEOR DRIFT • DODGED: '+score,16,24);
+                ctx.fillStyle='#fae1e8';ctx.font='bold 14px sans-serif';ctx.fillText('ASTEROID RUSH • DODGED: '+score,16,24);
                 requestAnimationFrame(loop);
             }
             loop();
@@ -962,66 +1003,66 @@
         // Game Database
         const games = [
             {
-                id: 'crimsonflap',
-                title: 'Crimson Flap',
+                id: 'flappywing',
+                title: 'Flappy Wing',
                 category: 'Arcade',
-                description: 'Tap or press Space to thread the needle through tight crimson gates without clipping an edge.',
-                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=Crimson+Flap',
-                srcdoc: crimsonFlapHTML,
+                description: 'Tap or press Space to thread the needle through tight crimson pipes without clipping an edge.',
+                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=Flappy+Wing',
+                srcdoc: flappyWingHTML,
                 badge: 'New'
             },
             {
-                id: 'solardash',
-                title: 'Solar Dash',
+                id: 'orbitrunner',
+                title: 'Orbit Runner',
                 category: 'Action',
-                description: 'Sprint across a high-speed crimson track, dodge barriers, and see how long you can survive as the pace ramps up.',
-                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Solar+Dash',
-                srcdoc: solarDashHTML,
+                description: 'Dash across a high-speed crimson track, dodge incoming barriers, and survive as the pace accelerates.',
+                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Orbit+Runner',
+                srcdoc: orbitRunnerHTML,
                 badge: '60 FPS'
             },
             {
-                id: '2048classic',
-                title: '2048 Classic',
+                id: '2048',
+                title: '2048',
                 category: 'Puzzle',
-                description: 'Slide and combine matching numbered tiles on a 4x4 grid to reach the 2048 tile.',
-                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=2048+Classic',
+                description: 'Slide and merge matching numbered tiles on a 4x4 board to reach the 2048 tile and beyond.',
+                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=2048',
                 srcdoc: game2048HTML,
                 badge: 'Popular'
             },
             {
-                id: 'mazechomper',
-                title: 'Maze Chomper',
+                id: 'pacblitz',
+                title: 'Pac-Blitz',
                 category: 'Classic',
-                description: 'Clear every dot in the maze while outsmarting four roaming specters—grab power orbs to turn the tables.',
-                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Maze+Chomper',
-                srcdoc: mazeChomperHTML,
+                description: 'Chomp every dot in the maze while outsmarting four roaming ghosts—grab power pellets to turn the tables.',
+                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Pac-Blitz',
+                srcdoc: pacBlitzHTML,
                 badge: 'Retro'
             },
             {
-                id: 'vipergrid',
-                title: 'Viper Grid',
+                id: 'snakex',
+                title: 'Snake X',
                 category: 'Classic',
-                description: 'Guide your glowing crimson viper to collect energy orbs and grow longer without crashing into your own tail.',
-                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=Viper+Grid',
-                srcdoc: viperGridHTML,
+                description: 'Steer your glowing snake to eat energy pellets and grow longer without colliding with your own tail.',
+                image: 'https://placehold.co/600x400/400a1a/fae1e8?text=Snake+X',
+                srcdoc: snakeXHTML,
                 badge: 'Instant'
             },
             {
-                id: 'prismbreaker',
-                title: 'Prism Breaker',
+                id: 'blockbreaker',
+                title: 'Block Breaker',
                 category: 'Arcade',
-                description: 'Bounce the plasma orb off your paddle to shatter rows of crimson bricks and rack up combo points.',
-                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Prism+Breaker',
-                srcdoc: prismBreakerHTML,
+                description: 'Ricochet the ball off your paddle to smash through rows of crimson bricks and clear every stage.',
+                image: 'https://placehold.co/600x400/73122c/fae1e8?text=Block+Breaker',
+                srcdoc: blockBreakerHTML,
                 badge: 'Classic'
             },
             {
-                id: 'meteordrift',
-                title: 'Meteor Drift',
+                id: 'asteroidrush',
+                title: 'Asteroid Rush',
                 category: 'Action',
-                description: 'Pilot your interceptor through a dense field of incoming meteors and survive as long as possible.',
-                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Meteor+Drift',
-                srcdoc: meteorDriftHTML,
+                description: 'Pilot your starfighter through a dense storm of incoming asteroids and rack up your survival score.',
+                image: 'https://placehold.co/600x400/26060f/fae1e8?text=Asteroid+Rush',
+                srcdoc: asteroidRushHTML,
                 badge: 'Fast'
             }
         ];
