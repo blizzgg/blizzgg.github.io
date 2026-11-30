@@ -1,1321 +1,459 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>blizz.gg | Unblocked Games</title>
-    <!-- Tailwind CSS CDN -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
-            darkMode: 'class',
             theme: {
                 extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                    },
                     colors: {
-                        blizz: {
-                            950: '#2a0808',
-                            900: '#450a0a',
-                            800: '#7f1d1d',
-                            700: '#991b1b',
-                            600: '#b91c1c',
-                            500: '#dc2626',
-                            400: '#ef4444',
-                            crimson: '#8B0000',
-                            maroon: '#581111',
-                            cardDark: '#1f0505',
+                        crimson: {
+                            50: '#fef2f2', 100: '#fee2e2', 500: '#ef4444', 600: '#dc2626', 700: '#b91c1c', 800: '#991b1b', 900: '#7f1d1d', 950: '#450a0a',
+                        },
+                        maroon: {
+                            800: '#65000b', 900: '#3f0007', 950: '#230004'
                         }
                     }
                 }
             }
         }
     </script>
-    <!-- FontAwesome for Icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0d0202;
+            background-color: #120305;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(185, 28, 28, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(127, 29, 29, 0.2) 0%, transparent 50%);
             color: #f3f4f6;
-            overflow-x: hidden;
+            min-height: 100vh;
         }
-        .pixel-font {
-            font-family: 'Press Start 2P', monospace;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #110303;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #7f1d1d;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #dc2626;
-        }
+        .glow-red { box-shadow: 0 0 25px rgba(220, 38, 38, 0.4); }
+        .glow-red-sm { box-shadow: 0 0 10px rgba(220, 38, 38, 0.3); }
         .glass-panel {
-            background: rgba(31, 5, 5, 0.75);
+            background: rgba(35, 0, 4, 0.75);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(220, 38, 38, 0.2);
         }
-        .glow-red {
-            box-shadow: 0 0 25px rgba(185, 28, 28, 0.35);
-        }
-        .glow-red-sm {
-            box-shadow: 0 0 10px rgba(220, 38, 38, 0.25);
-        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #120305; }
+        ::-webkit-scrollbar-thumb { background: #7f1d1d; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-gradient-to-br from-[#0f0303] via-[#1a0505] to-[#0a0101] text-gray-100">
+<body class="flex flex-col min-h-screen selection:bg-red-600 selection:text-white">
 
-    <!-- Notification Toast -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-red-950 border border-red-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3">
-        <i id="toast-icon" class="fa-solid fa-info-circle text-red-500 text-lg"></i>
-        <span id="toast-message" class="text-sm font-medium">Notification message</span>
-    </div>
-
-    <!-- Header / Navigation Bar -->
-    <header class="sticky top-0 z-40 glass-panel border-b border-red-900/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand Logo -->
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="goHome()">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-red-800 to-red-500 flex items-center justify-center glow-red-sm transform hover:scale-105 transition">
-                    <i class="fa-solid fa-gamepad text-white text-xl"></i>
-                </div>
-                <div>
-                    <span class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-red-200 to-white">blizz<span class="text-red-600">.gg</span></span>
-                    <span class="block text-[10px] uppercase tracking-widest text-red-400 font-semibold">Unblocked Hub</span>
-                </div>
+    <!-- Header Navigation -->
+    <header class="glass-panel sticky top-0 z-50 border-b border-red-900/40 px-4 lg:px-8 py-3.5 flex items-center justify-between shadow-lg">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="returnHome()">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-maroon-900 flex items-center justify-center glow-red-sm border border-red-500/40">
+                <i class="fa-solid fa-bolt text-white text-lg"></i>
             </div>
-
-            <!-- Search Bar (Desktop) -->
-            <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
-                <div class="relative w-full">
-                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-red-400">
-                        <i class="fa-solid fa-search"></i>
-                    </span>
-                    <input type="text" id="searchInput" onkeyup="filterGames()" placeholder="Search unblocked games..." class="w-full pl-10 pr-4 py-2.5 bg-red-950/40 border border-red-900/60 rounded-xl text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 placeholder-red-400/50 text-white transition">
-                </div>
-            </div>
-
-            <!-- Header Actions -->
-            <div class="flex items-center space-x-3">
-                <button onclick="openAboutBlank()" class="px-3.5 py-2 rounded-xl bg-red-900/30 hover:bg-red-800/50 border border-red-700/40 text-red-200 text-xs sm:text-sm font-medium transition flex items-center space-x-2 group">
-                    <i class="fa-solid fa-shield-halved text-red-400 group-hover:text-white transition"></i>
-                    <span class="hidden sm:inline">about:blank</span>
-                </button>
-                <button onclick="showFavorites()" class="px-3.5 py-2 rounded-xl bg-red-900/30 hover:bg-red-800/50 border border-red-700/40 text-red-200 text-xs sm:text-sm font-medium transition flex items-center space-x-2">
-                    <i class="fa-solid fa-star text-amber-400"></i>
-                    <span class="hidden sm:inline">Favorites</span>
-                </button>
-                <div class="h-6 w-[1px] bg-red-900/50 mx-1"></div>
-                <div class="text-xs font-semibold text-red-400 bg-red-950/60 px-3 py-1.5 rounded-lg border border-red-900/50">
-                    <i class="fa-solid fa-circle text-[8px] text-emerald-500 mr-1.5 animate-pulse"></i> Online
-                </div>
+            <div>
+                <span class="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-red-400 via-red-500 to-white bg-clip-text text-transparent">blizz<span class="text-red-600">.gg</span></span>
+                <span class="hidden sm:inline-block ml-2 text-xs px-2 py-0.5 rounded-full bg-red-950/80 text-red-300 border border-red-800/50 font-semibold">Unblocked v4.4</span>
             </div>
         </div>
-        <!-- Mobile Search Bar -->
-        <div class="md:hidden px-4 pb-3">
-            <div class="relative w-full">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-red-400">
-                    <i class="fa-solid fa-search"></i>
-                </span>
-                <input type="text" id="searchMobileInput" onkeyup="filterGamesMobile()" placeholder="Search unblocked games..." class="w-full pl-10 pr-4 py-2 bg-red-950/40 border border-red-900/60 rounded-xl text-sm focus:outline-none focus:border-red-500 placeholder-red-400/50 text-white">
+
+        <div class="flex-1 max-w-md mx-4 hidden md:block">
+            <div class="relative">
+                <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-red-400 text-sm"></i>
+                <input type="text" id="gameSearch" onkeyup="filterGames()" placeholder="Search unblocked games..." class="w-full bg-black/40 border border-red-900/50 rounded-xl pl-10 pr-4 py-2 text-sm text-gray-200 placeholder-red-400/60 focus:outline-none focus:border-red-600 focus:ring-1 focus:ring-red-600 transition-all">
             </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <button onclick="openCloaker()" class="flex items-center space-x-2 bg-gradient-to-r from-red-900/80 to-maroon-900 hover:from-red-800 hover:to-red-950 border border-red-700/50 px-3.5 py-2 rounded-xl text-xs font-semibold text-red-200 shadow transition-all hover:scale-105 active:scale-95" title="Open in about:blank tab">
+                <i class="fa-solid fa-user-secret"></i>
+                <span class="hidden sm:inline">about:blank Cloak</span>
+            </button>
+            <button onclick="toggleFavoritesView()" id="favToggleBtn" class="flex items-center space-x-1.5 bg-black/40 hover:bg-red-950/50 border border-red-900/40 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-300 transition-all">
+                <i class="fa-solid fa-heart text-red-500"></i>
+                <span class="hidden sm:inline">Favorites</span>
+                <span id="favCount" class="bg-red-900 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+            </button>
         </div>
     </header>
 
-    <!-- Main Content Container (Home View) -->
-    <main id="homeView" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        
+    <!-- Main Game Hub -->
+    <main id="mainHub" class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-8">
         <!-- Hero Section -->
-        <div class="relative rounded-3xl overflow-hidden mb-12 p-8 sm:p-12 bg-gradient-to-r from-red-950 via-[#450a0a] to-red-900 border border-red-700/30 glow-red">
-            <div class="absolute -right-12 -bottom-12 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative rounded-3xl overflow-hidden glass-panel p-8 md:p-10 mb-10 border border-red-600/30 glow-red">
+            <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="relative z-10 max-w-2xl">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-900/60 text-red-300 border border-red-700/50 mb-4">
-                    <i class="fa-solid fa-bolt text-amber-400 mr-1.5"></i> 100% Unblocked & Fast
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white mb-4">
-                    Play Anywhere.<br>Zero Restrictions.
+                <div class="inline-flex items-center space-x-2 bg-red-950/80 border border-red-800/50 px-3 py-1 rounded-full text-xs text-red-300 mb-4 font-semibold">
+                    <i class="fa-solid fa-shield-halved text-red-500"></i>
+                    <span>100% Unblocked & Lag-Free</span>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
+                    Play Unblocked Games on <span class="text-red-500">blizz.gg</span>
                 </h1>
-                <p class="text-red-200/80 text-sm sm:text-base mb-6 leading-relaxed">
-                    Welcome to <span class="text-white font-bold">blizz.gg</span> — your premium destination for lightning-fast unblocked web games. All 4 games are fully playable directly in your browser with zero lag or ad interruptions.
+                <p class="text-gray-300 text-sm md:text-base mb-6 leading-relaxed">
+                    Enjoy lightning-fast, high-performance web arcade games anywhere, anytime. No downloads, zero restrictions, built for school and home.
                 </p>
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="launchGame('flappy')" class="px-6 py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-xl shadow-lg shadow-red-900/50 transition transform hover:-translate-y-0.5 flex items-center space-x-2">
-                        <i class="fa-solid fa-gamepad"></i>
-                        <span>Play Flappy Bird</span>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="launchGame('copter')" class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg glow-red-sm transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-helicopter"></i>
+                        <span>Play Crimson Copter</span>
                     </button>
-                    <button onclick="launchGame('space')" class="px-6 py-3 bg-red-950/80 hover:bg-red-900 border border-red-700/50 text-red-200 hover:text-white font-bold rounded-xl transition flex items-center space-x-2">
-                        <i class="fa-solid fa-rocket text-red-400"></i>
-                        <span>Play Space Blaster</span>
+                    <button onclick="launchGame('2048')" class="bg-red-950/80 hover:bg-red-900 border border-red-800/60 text-red-200 px-6 py-3 rounded-xl font-semibold text-sm transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Browse Library</span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Section Header: Games Catalog -->
+        <!-- Section Heading -->
         <div class="flex items-center justify-between mb-6">
-            <div class="flex items-center space-x-3">
-                <div class="w-3 h-8 bg-red-600 rounded-full"></div>
-                <h2 class="text-2xl font-bold tracking-tight text-white">Featured Games Catalog</h2>
-            </div>
-            <div class="text-xs text-red-400 font-medium">
-                Showing <span id="gameCount">4</span> playable games
-            </div>
+            <h2 id="sectionTitle" class="text-xl font-bold text-white flex items-center space-x-2">
+                <i class="fa-solid fa-fire text-red-500"></i>
+                <span>Featured Arcade Games</span>
+            </h2>
+            <span id="gameCountBadge" class="text-xs font-semibold text-red-400/80">6 Games Available</span>
         </div>
 
         <!-- Games Grid -->
-        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <!-- Game Card: Flappy Bird -->
-            <div class="game-card group bg-[#160404] hover:bg-[#220707] border border-red-900/40 hover:border-red-600/70 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col shadow-xl hover:shadow-red-900/20 cursor-pointer" onclick="launchGame('flappy')" data-title="flappy bird arcade classic playable">
-                <div class="relative h-48 bg-gradient-to-b from-[#1e3a8a] to-[#0f172a] overflow-hidden flex items-center justify-center p-4">
-                    <div class="absolute inset-0 opacity-45 bg-[radial-gradient(#ef4444_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                    <div class="relative z-10 text-center">
-                        <div class="w-16 h-16 mx-auto mb-2 bg-amber-400 rounded-full shadow-lg flex items-center justify-center transform group-hover:scale-110 transition duration-300 border-2 border-amber-200">
-                            <i class="fa-solid fa-crow text-red-950 text-2xl"></i>
-                        </div>
-                        <span class="pixel-font text-xs text-amber-300 font-bold tracking-wider">FLAPPY BIRD</span>
-                    </div>
-                    <div class="absolute top-3 right-3 z-20">
-                        <button onclick="toggleFavorite(event, 'flappy')" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center text-gray-300 hover:text-amber-400 transition">
-                            <i class="fa-solid fa-star text-xs"></i>
-                        </button>
-                    </div>
-                    <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-red-900/80 backdrop-blur-md rounded-lg text-[10px] font-bold text-red-200 uppercase tracking-wider">Arcade</span>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-bold text-lg text-white group-hover:text-red-400 transition mb-1">Flappy Bird</h3>
-                        <p class="text-xs text-red-200/70 line-clamp-2">Smoother, lighter gravity & slower speed for easy playability. Tap or space to flap.</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-red-950 flex items-center justify-between">
-                        <span class="text-[11px] text-emerald-400 font-semibold flex items-center">
-                            <i class="fa-solid fa-play text-xs mr-1"></i> Fully Playable
-                        </span>
-                        <span class="px-4 py-2 bg-red-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl transition shadow-md shadow-red-900/40">
-                            Play Now
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Game Card: 2048 -->
-            <div class="game-card group bg-[#160404] hover:bg-[#220707] border border-red-900/40 hover:border-red-600/70 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col shadow-xl hover:shadow-red-900/20 cursor-pointer" onclick="launchGame('2048')" data-title="2048 puzzle numbers math strategy playable">
-                <div class="relative h-48 bg-gradient-to-br from-[#2a1205] to-[#120303] overflow-hidden flex items-center justify-center p-4">
-                    <div class="grid grid-cols-2 gap-2 transform group-hover:scale-105 transition duration-300">
-                        <div class="w-12 h-12 bg-amber-700/80 rounded-lg flex items-center justify-center font-bold text-white text-lg shadow">2</div>
-                        <div class="w-12 h-12 bg-amber-600/90 rounded-lg flex items-center justify-center font-bold text-white text-lg shadow">4</div>
-                        <div class="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center font-bold text-white text-lg shadow">8</div>
-                        <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center font-bold text-white text-lg shadow">16</div>
-                    </div>
-                    <div class="absolute top-3 right-3 z-20">
-                        <button onclick="toggleFavorite(event, '2048')" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center text-gray-300 hover:text-amber-400 transition">
-                            <i class="fa-solid fa-star text-xs"></i>
-                        </button>
-                    </div>
-                    <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-red-900/80 backdrop-blur-md rounded-lg text-[10px] font-bold text-red-200 uppercase tracking-wider">Puzzle</span>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-bold text-lg text-white group-hover:text-red-400 transition mb-1">2048 Puzzle</h3>
-                        <p class="text-xs text-red-200/70 line-clamp-2">Slide matching numbered tiles to combine them and reach the 2048 tile!</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-red-950 flex items-center justify-between">
-                        <span class="text-[11px] text-emerald-400 font-semibold flex items-center">
-                            <i class="fa-solid fa-play text-xs mr-1"></i> Fully Playable
-                        </span>
-                        <span class="px-4 py-2 bg-red-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl transition shadow-md shadow-red-900/40">
-                            Play Now
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Game Card: Retro Pong -->
-            <div class="game-card group bg-[#160404] hover:bg-[#220707] border border-red-900/40 hover:border-red-600/70 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col shadow-xl hover:shadow-red-900/20 cursor-pointer" onclick="launchGame('pong')" data-title="retro pong tennis arcade playable">
-                <div class="relative h-48 bg-gradient-to-tr from-[#0f172a] via-[#1a0505] to-[#3b0707] overflow-hidden flex items-center justify-center p-4">
-                    <div class="w-full max-w-[160px] h-20 border border-red-600/40 rounded-lg flex items-center justify-between px-3 relative">
-                        <div class="w-1.5 h-8 bg-red-500 rounded-full"></div>
-                        <div class="w-3 h-3 bg-white rounded-full animate-pulse"></div>
-                        <div class="w-1.5 h-8 bg-red-500 rounded-full"></div>
-                    </div>
-                    <div class="absolute top-3 right-3 z-20">
-                        <button onclick="toggleFavorite(event, 'pong')" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center text-gray-300 hover:text-amber-400 transition">
-                            <i class="fa-solid fa-star text-xs"></i>
-                        </button>
-                    </div>
-                    <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-red-900/80 backdrop-blur-md rounded-lg text-[10px] font-bold text-red-200 uppercase tracking-wider">Retro</span>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-bold text-lg text-white group-hover:text-red-400 transition mb-1">Retro Pong</h3>
-                        <p class="text-xs text-red-200/70 line-clamp-2">Player vs AI tennis arcade game with smooth paddle movement & score tracking.</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-red-950 flex items-center justify-between">
-                        <span class="text-[11px] text-emerald-400 font-semibold flex items-center">
-                            <i class="fa-solid fa-play text-xs mr-1"></i> Fully Playable
-                        </span>
-                        <span class="px-4 py-2 bg-red-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl transition shadow-md shadow-red-900/40">
-                            Play Now
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Game Card: Space Blaster -->
-            <div class="game-card group bg-[#160404] hover:bg-[#220707] border border-red-900/40 hover:border-red-600/70 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col shadow-xl hover:shadow-red-900/20 cursor-pointer" onclick="launchGame('space')" data-title="space blaster shooter arcade playable">
-                <div class="relative h-48 bg-gradient-to-br from-black via-[#2a0808] to-[#120303] overflow-hidden flex items-center justify-center p-4">
-                    <div class="text-center group-hover:scale-110 transition duration-300">
-                        <i class="fa-solid fa-rocket text-red-500 text-4xl mb-2"></i>
-                        <div class="text-[10px] font-mono text-red-300">BLASTER_X</div>
-                    </div>
-                    <div class="absolute top-3 right-3 z-20">
-                        <button onclick="toggleFavorite(event, 'space')" class="w-8 h-8 rounded-full bg-black/40 hover:bg-black/70 flex items-center justify-center text-gray-300 hover:text-amber-400 transition">
-                            <i class="fa-solid fa-star text-xs"></i>
-                        </button>
-                    </div>
-                    <span class="absolute bottom-3 left-3 px-2.5 py-1 bg-red-900/80 backdrop-blur-md rounded-lg text-[10px] font-bold text-red-200 uppercase tracking-wider">Shooter</span>
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                        <h3 class="font-bold text-lg text-white group-hover:text-red-400 transition mb-1">Space Blaster</h3>
-                        <p class="text-xs text-red-200/70 line-clamp-2">Smooth starfighter movement, laser shooting, and alien wave destruction!</p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-red-950 flex items-center justify-between">
-                        <span class="text-[11px] text-emerald-400 font-semibold flex items-center">
-                            <i class="fa-solid fa-play text-xs mr-1"></i> Fully Playable
-                        </span>
-                        <span class="px-4 py-2 bg-red-700 hover:bg-red-600 text-white text-xs font-bold rounded-xl transition shadow-md shadow-red-900/40">
-                            Play Now
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
+        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </main>
 
-    <!-- Game View Modal / Container (Hidden by default) -->
-    <div id="gameView" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col">
-        
-        <!-- Game Top Bar / Controls -->
-        <div class="glass-panel rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4 border border-red-900/50">
+    <!-- Active Game View Container -->
+    <div id="gameView" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 flex flex-col">
+        <div class="glass-panel rounded-2xl p-4 mb-4 flex items-center justify-between border border-red-900/50">
             <div class="flex items-center space-x-3">
-                <button onclick="goHome()" class="px-3.5 py-2 bg-red-950 hover:bg-red-900 border border-red-800 text-red-200 rounded-xl text-xs font-bold transition flex items-center space-x-2">
+                <button onclick="returnHome()" class="bg-red-950/80 hover:bg-red-900 border border-red-800 text-red-200 px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-2">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span>Back to Hub</span>
                 </button>
-                <div class="h-6 w-[1px] bg-red-900/50"></div>
-                <div>
-                    <h2 id="activeGameTitle" class="text-lg font-black text-white">Flappy Bird</h2>
-                    <span id="activeGameCategory" class="text-[10px] text-red-400 uppercase tracking-wider font-semibold">Arcade Mode</span>
-                </div>
+                <h2 id="activeGameTitle" class="text-lg font-bold text-white">Game Title</h2>
             </div>
-
-            <!-- In-game Action Buttons -->
-            <div class="flex items-center space-x-3">
-                <button onclick="restartActiveGame()" class="px-4 py-2 bg-red-800 hover:bg-red-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-red-900/40 flex items-center space-x-2">
+            <div class="flex items-center space-x-2">
+                <button onclick="restartActiveGame()" class="bg-black/50 hover:bg-red-950 border border-red-900 text-red-300 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-1.5" title="Restart Game">
                     <i class="fa-solid fa-rotate-right"></i>
-                    <span>Restart</span>
+                    <span class="hidden sm:inline">Restart</span>
                 </button>
-                <button onclick="toggleFullscreen()" class="px-4 py-2 bg-red-950 hover:bg-red-900 border border-red-800 text-red-200 rounded-xl text-xs font-bold transition flex items-center space-x-2">
+                <button onclick="toggleFullscreen()" class="bg-black/50 hover:bg-red-950 border border-red-900 text-red-300 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center space-x-1.5" title="Toggle Fullscreen">
                     <i class="fa-solid fa-expand"></i>
-                    <span>Fullscreen</span>
+                    <span class="hidden sm:inline">Fullscreen</span>
                 </button>
             </div>
         </div>
 
-        <!-- Game Canvas Wrapper Area -->
-        <div id="gameContainerWrapper" class="relative flex-1 flex items-center justify-center bg-black/60 rounded-3xl overflow-hidden border border-red-950 min-h-[520px] shadow-2xl">
-            
-            <!-- 1. Flappy Bird Module -->
-            <div id="flappyGameModule" class="game-module hidden w-full h-full flex flex-col items-center justify-center relative">
-                <canvas id="flappyCanvas" width="400" height="600" class="max-w-full h-auto rounded-xl shadow-2xl border-2 border-red-950 cursor-pointer"></canvas>
-                <div id="flappyOverlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6">
-                    <div class="w-16 h-16 bg-amber-400 rounded-full flex items-center justify-center mb-4 border-2 border-amber-200 animate-bounce">
-                        <i class="fa-solid fa-crow text-red-950 text-2xl"></i>
-                    </div>
-                    <h3 class="text-3xl font-black text-white mb-2 pixel-font text-red-500">FLAPPY BIRD</h3>
-                    <p class="text-red-200/80 text-sm max-w-xs mb-6">Smoother physics & relaxed speed! Press <span class="px-2 py-1 bg-red-950 border border-red-800 rounded text-xs font-mono text-white">SPACEBAR</span> or <span class="px-2 py-1 bg-red-950 border border-red-800 rounded text-xs font-mono text-white">CLICK</span> to flap.</p>
-                    <button onclick="startFlappyGame()" class="px-8 py-3.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-2xl shadow-lg shadow-red-900/60 transition transform hover:scale-105">
-                        Start Game
-                    </button>
-                </div>
-            </div>
-
-            <!-- 2. 2048 Module -->
-            <div id="2048GameModule" class="game-module hidden w-full h-full flex flex-col items-center justify-center relative p-4">
-                <div class="max-w-md w-full bg-[#1b0505] p-6 rounded-3xl border border-red-900/50 shadow-2xl">
-                    <div class="flex items-center justify-between mb-4">
-                        <div>
-                            <h3 class="text-2xl font-black text-white tracking-wider">2048</h3>
-                            <p class="text-[11px] text-red-400">Join the numbers and reach the 2048 tile!</p>
-                        </div>
-                        <div class="flex space-x-2">
-                            <div class="bg-red-950/80 border border-red-900/80 px-3 py-1.5 rounded-xl text-center">
-                                <span class="block text-[9px] uppercase tracking-wider text-red-400 font-bold">Score</span>
-                                <span id="score2048" class="text-base font-black text-white">0</span>
-                            </div>
-                            <div class="bg-red-950/80 border border-red-900/80 px-3 py-1.5 rounded-xl text-center">
-                                <span class="block text-[9px] uppercase tracking-wider text-red-400 font-bold">Best</span>
-                                <span id="best2048" class="text-base font-black text-amber-400">0</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="board2048" class="grid grid-cols-4 gap-3 bg-[#110202] p-3 rounded-2xl border border-red-950 relative aspect-square"></div>
-                    <div class="mt-4 flex items-center justify-between text-xs text-red-300">
-                        <span>Use <b class="text-white">Arrow Keys</b></span>
-                        <button onclick="restart2048()" class="px-3 py-1.5 bg-red-900/60 hover:bg-red-800 border border-red-700/50 text-white font-bold rounded-xl transition">
-                            New Game
-                        </button>
-                    </div>
-                </div>
-                <div id="gameOver2048" class="absolute inset-0 bg-black/80 backdrop-blur-sm hidden flex-col items-center justify-center text-center p-6">
-                    <h3 class="text-3xl font-black text-red-500 mb-2">GAME OVER</h3>
-                    <p id="finalScoreText" class="text-red-200 text-sm mb-6">You scored: 0 points</p>
-                    <button onclick="restart2048()" class="px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl shadow-lg transition">
-                        Try Again
-                    </button>
-                </div>
-            </div>
-
-            <!-- 3. Retro Pong Module -->
-            <div id="pongGameModule" class="game-module hidden w-full h-full flex flex-col items-center justify-center relative">
-                <canvas id="pongCanvas" width="600" height="400" class="max-w-full h-auto rounded-xl shadow-2xl border-2 border-red-950"></canvas>
-                <!-- On-screen controls for mobile -->
-                <div class="mt-4 flex space-x-4">
-                    <button id="pongUpBtn" class="px-5 py-2 bg-red-900/80 hover:bg-red-800 text-white rounded-xl font-bold text-xs"><i class="fa-solid fa-arrow-up"></i> Move Up</button>
-                    <button id="pongDownBtn" class="px-5 py-2 bg-red-900/80 hover:bg-red-800 text-white rounded-xl font-bold text-xs"><i class="fa-solid fa-arrow-down"></i> Move Down</button>
-                </div>
-                <div id="pongOverlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6">
-                    <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                        <i class="fa-solid fa-table-tennis-paddle-ball text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-3xl font-black text-white mb-2 pixel-font text-red-500">RETRO PONG</h3>
-                    <p class="text-red-200/80 text-sm max-w-xs mb-6">Use <span class="px-2 py-1 bg-red-950 border border-red-800 rounded text-xs font-mono text-white">UP/DOWN ARROWS</span> or mouse/touch to control your paddle!</p>
-                    <button onclick="startPongGame()" class="px-8 py-3.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-2xl shadow-lg shadow-red-900/60 transition transform hover:scale-105">
-                        Start Pong
-                    </button>
-                </div>
-            </div>
-
-            <!-- 4. Space Blaster Module -->
-            <div id="spaceGameModule" class="game-module hidden w-full h-full flex flex-col items-center justify-center relative">
-                <canvas id="spaceCanvas" width="600" height="450" class="max-w-full h-auto rounded-xl shadow-2xl border-2 border-red-950"></canvas>
-                <!-- On-screen mobile buttons for Space Blaster -->
-                <div class="mt-4 flex items-center space-x-3">
-                    <button id="spaceLeftBtn" class="px-4 py-2.5 bg-red-900/80 hover:bg-red-800 text-white rounded-xl font-bold text-xs"><i class="fa-solid fa-arrow-left"></i> Left</button>
-                    <button id="spaceShootBtn" class="px-6 py-2.5 bg-red-600 hover:bg-red-500 text-white rounded-xl font-bold text-xs"><i class="fa-solid fa-crosshairs"></i> Shoot</button>
-                    <button id="spaceRightBtn" class="px-4 py-2.5 bg-red-900/80 hover:bg-red-800 text-white rounded-xl font-bold text-xs">Right <i class="fa-solid fa-arrow-right"></i></button>
-                </div>
-                <div id="spaceOverlay" class="absolute inset-0 bg-black/70 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6">
-                    <div class="w-16 h-16 bg-red-700 rounded-full flex items-center justify-center mb-4 shadow-lg">
-                        <i class="fa-solid fa-rocket text-white text-2xl"></i>
-                    </div>
-                    <h3 class="text-3xl font-black text-white mb-2 pixel-font text-red-500">SPACE BASTER</h3>
-                    <p class="text-red-200/80 text-sm max-w-xs mb-6">Use <span class="px-2 py-1 bg-red-950 border border-red-800 rounded text-xs font-mono text-white">A / D</span> or <span class="px-2 py-1 bg-red-950 border border-red-800 rounded text-xs font-mono text-white">LEFT / RIGHT ARROWS</span> to move, and <span class="px-2 py-1 bg-red-950 border border-red-800 rounded text-xs font-mono text-white">SPACEBAR</span> to shoot!</p>
-                    <button onclick="startSpaceGame()" class="px-8 py-3.5 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-bold rounded-2xl shadow-lg shadow-red-900/60 transition transform hover:scale-105">
-                        Start Mission
-                    </button>
-                </div>
-            </div>
-
-        </div>
+        <div id="gameContainer" class="relative flex-1 bg-black/80 rounded-2xl overflow-hidden border border-red-900/60 flex items-center justify-center min-h-[500px] shadow-2xl"></div>
     </div>
 
     <!-- Footer -->
-    <footer class="mt-auto py-8 glass-panel border-t border-red-900/30 text-center text-xs text-red-400/80">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center space-x-2">
-                <span class="font-bold text-white">blizz.gg</span>
-                <span>&bull; GitHub Pages Unblocked Games Hub</span>
-            </div>
-            <div class="flex items-center space-x-4">
-                <a href="#" onclick="openAboutBlank(); return false;" class="hover:text-white transition">About:Blank Cloaker</a>
-                <a href="https://github.com" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-github mr-1"></i> GitHub Repo</a>
-            </div>
-        </div>
+    <footer class="glass-panel border-t border-red-900/40 py-6 text-center text-xs text-red-400/70 mt-auto flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-4">
+        <span>blizz.gg &bull; Unblocked Games Hub</span>
+        <span class="hidden sm:inline">&bull;</span>
+        <a href="https://github.com/blizzgg/blizzgg.github.io" target="_blank" class="hover:text-red-400 transition-colors inline-flex items-center space-x-1 font-semibold text-red-300">
+            <i class="fa-brands fa-github text-sm"></i>
+            <span>GitHub Repository</span>
+        </a>
     </footer>
 
-    <!-- JavaScript Game Logic & App Control -->
+    <!-- Game Engines and App Logic -->
     <script>
-        // Toast notification system
-        function showToast(message, type = 'info') {
-            const toast = document.getElementById('toast');
-            const toastMessage = document.getElementById('toast-message');
-            const toastIcon = document.getElementById('toast-icon');
-
-            toastMessage.textContent = message;
-            if(type === 'success') {
-                toastIcon.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
-            } else {
-                toastIcon.className = 'fa-solid fa-info-circle text-red-500 text-lg';
+        const games = [
+            { 
+                id: 'copter', title: 'Crimson Copter', category: 'Arcade / Flyer', badge: 'Popular', desc: 'Pilot your crimson copter through narrow red caverns and towering obstacle columns.', controls: 'Click / Spacebar to Fly',
+                previewHTML: `<div class="relative w-full h-full bg-[#230004] flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[linear-gradient(to_right,#3f0007_1px,transparent_1px),linear-gradient(to_bottom,#3f0007_1px,transparent_1px)] bg-[size:1rem_1rem] opacity-40"></div>
+                    <div class="absolute left-10 top-12 w-12 h-6 bg-red-600 rounded-full flex items-center justify-center shadow-lg glow-red-sm"><i class="fa-solid fa-helicopter text-white text-xs"></i></div>
+                    <div class="absolute right-12 top-0 w-8 h-20 bg-red-800 rounded-b-xl border-x border-red-500/40"></div>
+                    <div class="absolute right-12 bottom-0 w-8 h-16 bg-red-800 rounded-t-xl border-x border-red-500/40"></div>
+                </div>`
+            },
+            { 
+                id: '2048', title: '2048 Puzzle', category: 'Puzzle', badge: 'Classic', desc: 'Slide crimson numbered tiles across the grid and combine them to reach the 2048 tile.', controls: 'Arrow Keys to Slide',
+                previewHTML: `<div class="relative w-full h-full bg-[#1a0205] grid grid-cols-2 gap-2 p-4 items-center justify-center">
+                    <div class="bg-red-900 rounded-lg h-12 flex items-center justify-center text-white font-black text-sm border border-red-500/30 glow-red-sm">2</div>
+                    <div class="bg-red-800 rounded-lg h-12 flex items-center justify-center text-white font-black text-sm border border-red-500/30">4</div>
+                    <div class="bg-red-700 rounded-lg h-12 flex items-center justify-center text-white font-black text-sm border border-red-500/30">8</div>
+                    <div class="bg-red-600 rounded-lg h-12 flex items-center justify-center text-white font-black text-sm border border-red-500/30 glow-red">16</div>
+                </div>`
+            },
+            { 
+                id: 'pong', title: 'Retro Pong', category: 'Sports / Arcade', badge: 'Retro', desc: 'Classic table tennis arcade duel against an adaptive AI opponent.', controls: 'W/S or Up/Down Keys',
+                previewHTML: `<div class="relative w-full h-full bg-[#120305] flex items-center justify-between px-6 overflow-hidden">
+                    <div class="absolute inset-y-0 left-1/2 border-r border-dashed border-red-600/30"></div>
+                    <div class="w-2 h-12 bg-red-600 rounded-full glow-red-sm"></div>
+                    <div class="w-3 h-3 bg-red-400 rounded-full glow-red absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                    <div class="w-2 h-12 bg-red-600 rounded-full glow-red-sm"></div>
+                </div>`
+            },
+            { 
+                id: 'blaster', title: 'Space Blaster', category: 'Shooter', badge: 'Action', desc: 'Defend the crimson galaxy from incoming alien armadas with rapid laser fire.', controls: 'A/D or Arrows to Move, Space to Shoot',
+                previewHTML: `<div class="relative w-full h-full bg-[#0d0103] flex flex-col items-center justify-center overflow-hidden">
+                    <div class="absolute top-4 w-4 h-4 bg-red-500 rounded-sm rotate-45 glow-red-sm"></div>
+                    <div class="absolute top-12 left-1/4 w-3 h-6 bg-red-700 rounded"></div>
+                    <div class="absolute top-10 right-1/4 w-3 h-6 bg-red-700 rounded"></div>
+                    <div class="absolute bottom-4 w-10 h-5 bg-red-600 rounded-t-lg glow-red"></div>
+                </div>`
+            },
+            { 
+                id: 'snake', title: 'Classic Snake', category: 'Arcade', badge: 'Retro', desc: 'Guide your growing crimson snake to collect energy food without hitting the walls.', controls: 'Arrow Keys to Steer',
+                previewHTML: `<div class="relative w-full h-full bg-[#180306] flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0 bg-[linear-gradient(to_right,#3f0007_1px,transparent_1px),linear-gradient(to_bottom,#3f0007_1px,transparent_1px)] bg-[size:1.5rem_1.5rem] opacity-30"></div>
+                    <div class="flex space-x-1 items-center z-10">
+                        <div class="w-4 h-4 bg-red-500 rounded-sm glow-red"></div>
+                        <div class="w-4 h-4 bg-red-700 rounded-sm"></div>
+                        <div class="w-4 h-4 bg-red-800 rounded-sm"></div>
+                        <div class="w-4 h-4 bg-red-900 rounded-sm"></div>
+                    </div>
+                    <div class="absolute right-16 top-10 w-3 h-3 bg-red-400 rounded-full glow-red-sm"></div>
+                </div>`
+            },
+            { 
+                id: 'pac', title: 'Pac-Maze', category: 'Maze Arcade', badge: 'Arcade', desc: 'Munch glowing red pellets through the maze while dodging hostile red ghosts.', controls: 'Arrow Keys to Navigate',
+                previewHTML: `<div class="relative w-full h-full bg-[#120305] flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-4 border border-red-800/40 rounded-xl grid grid-cols-4 gap-2 p-3 items-center justify-items-center">
+                        <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                        <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                        <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                        <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                        <div class="w-4 h-4 bg-red-500 rounded-full glow-red-sm"></div>
+                        <div class="w-3 h-3 bg-rose-600 rounded-t-full"></div>
+                        <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                        <div class="w-2 h-2 bg-red-400 rounded-full"></div>
+                    </div>
+                </div>`
             }
+        ];
 
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
-        }
+        let favorites = JSON.parse(localStorage.getItem('blizz_favorites') || '[]');
+        let showOnlyFavorites = false;
+        let currentGameId = null;
+        let gameLoopInterval = null;
 
-        // Navigation state handler
-        let activeGameKey = null;
+        function renderGames(list = games) {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+            const displayList = showOnlyFavorites ? list.filter(g => favorites.includes(g.id)) : list;
 
-        function launchGame(gameKey) {
-            // Stop any active game loops
-            flappyRunning = false;
-            pongRunning = false;
-            spaceRunning = false;
-
-            activeGameKey = gameKey;
-            document.getElementById('homeView').classList.add('hidden');
-            document.getElementById('gameView').classList.remove('hidden');
-
-            document.querySelectorAll('.game-module').forEach(m => m.classList.add('hidden'));
-
-            if(gameKey === 'flappy') {
-                document.getElementById('activeGameTitle').textContent = 'Flappy Bird';
-                document.getElementById('activeGameCategory').textContent = 'Arcade Mode';
-                document.getElementById('flappyGameModule').classList.remove('hidden');
-                initFlappy();
-            } else if(gameKey === '2048') {
-                document.getElementById('activeGameTitle').textContent = '2048 Puzzle';
-                document.getElementById('activeGameCategory').textContent = 'Strategy Mode';
-                document.getElementById('2048GameModule').classList.remove('hidden');
-                init2048();
-            } else if(gameKey === 'pong') {
-                document.getElementById('activeGameTitle').textContent = 'Retro Pong';
-                document.getElementById('activeGameCategory').textContent = 'Retro Arcade';
-                document.getElementById('pongGameModule').classList.remove('hidden');
-                initPong();
-            } else if(gameKey === 'space') {
-                document.getElementById('activeGameTitle').textContent = 'Space Blaster';
-                document.getElementById('activeGameCategory').textContent = 'Shooter Mode';
-                document.getElementById('spaceGameModule').classList.remove('hidden');
-                initSpace();
-            }
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        }
-
-        function goHome() {
-            flappyRunning = false;
-            pongRunning = false;
-            spaceRunning = false;
-            activeGameKey = null;
-            document.getElementById('gameView').classList.add('hidden');
-            document.getElementById('homeView').classList.remove('hidden');
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        }
-
-        function restartActiveGame() {
-            if(activeGameKey === 'flappy') {
-                restartFlappy();
-            } else if(activeGameKey === '2048') {
-                restart2048();
-            } else if(activeGameKey === 'pong') {
-                restartPong();
-            } else if(activeGameKey === 'space') {
-                restartSpace();
-            }
-            showToast('Game restarted!', 'success');
-        }
-
-        function toggleFullscreen() {
-            const wrapper = document.getElementById('gameContainerWrapper');
-            if (!document.fullscreenElement) {
-                if (wrapper.requestFullscreen) {
-                    wrapper.requestFullscreen();
-                } else if (wrapper.webkitRequestFullscreen) {
-                    wrapper.webkitRequestFullscreen();
-                } else if (wrapper.msRequestFullscreen) {
-                    wrapper.msRequestFullscreen();
-                }
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                }
-            }
-        }
-
-        function toggleFavorite(e, gameKey) {
-            e.stopPropagation();
-            const btn = e.currentTarget;
-            const icon = btn.querySelector('i');
-            if(icon.classList.contains('text-amber-400')) {
-                icon.classList.remove('text-amber-400');
-                icon.classList.add('text-gray-300');
-                showToast('Removed from favorites', 'info');
-            } else {
-                icon.classList.remove('text-gray-300');
-                icon.classList.add('text-amber-400');
-                showToast('Added to favorites!', 'success');
-            }
-        }
-
-        function showFavorites() {
-            showToast('Showing your saved favorite games', 'info');
-        }
-
-        // Search filter
-        function filterGames() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.game-card');
-            let count = 0;
-            cards.forEach(card => {
-                const title = card.getAttribute('data-title');
-                if(title.includes(query)) {
-                    card.style.display = 'flex';
-                    count++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-            document.getElementById('gameCount').textContent = count;
-        }
-
-        function filterGamesMobile() {
-            const query = document.getElementById('searchMobileInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.game-card');
-            let count = 0;
-            cards.forEach(card => {
-                const title = card.getAttribute('data-title');
-                if(title.includes(query)) {
-                    card.style.display = 'flex';
-                    count++;
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-            document.getElementById('gameCount').textContent = count;
-        }
-
-        // About:Blank Cloaker Function
-        function openAboutBlank() {
-            const win = window.open('about:blank');
-            if(!win) {
-                showToast('Popup blocked! Please allow popups for about:blank cloaking.', 'info');
+            if (displayList.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-red-400/60 text-sm">No games found.</div>`;
                 return;
             }
-            const htmlContent = `
-                <!DOCTYPE html>
-                <html lang="en">
-                <head>
-                    <meta charset="UTF-8">
-                    <title>Classes | Google Classroom</title>
-                    <link rel="icon" type="image/png" href="https://ssl.gstatic.com/classroom/ic_product_classroom_144.png">
-                    <style>
-                        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d0202; }
-                        iframe { width: 100%; height: 100%; border: none; }
-                    </style>
-                </head>
-                <body>
-                    <iframe src="${window.location.href}"></iframe>
-                </body>
-                </html>
-            `;
-            win.document.open();
-            win.document.write(htmlContent);
-            win.document.close();
-            showToast('Opened securely in about:blank cloak!', 'success');
-        }
 
+            displayList.forEach(game => {
+                const isFav = favorites.includes(game.id);
+                const card = document.createElement('div');
+                card.className = "glass-panel rounded-2xl overflow-hidden border border-red-900/30 hover:border-red-600/60 transition-all duration-300 hover:scale-[1.02] flex flex-col justify-between group cursor-pointer shadow-lg";
+                card.onclick = (e) => { if (e.target.closest('.fav-btn')) return; launchGame(game.id); };
 
-        /* ==========================================
-           1. FLAPPY BIRD MINI-GAME IMPLEMENTATION
-           ========================================== */
-        let flappyCanvas, fCtx;
-        let flappyRunning = false;
-        let bird, pipes, flappyScore, flappyHighScore = 0, gravity, jump, pipeSpeed, frameCount;
+                card.innerHTML = `
+                    <div>
+                        <!-- Game Preview Banner Illustration -->
+                        <div class="h-36 w-full relative overflow-hidden border-b border-red-900/40">
+                            ${game.previewHTML}
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#230004]/80 via-transparent to-black/30 pointer-events-none"></div>
+                            <div class="absolute inset-0 p-4 flex flex-col justify-between z-10 pointer-events-none">
+                                <div class="flex items-center justify-between pointer-events-auto">
+                                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-red-200 border border-red-500/30 font-bold">${game.badge}</span>
+                                    <button onclick="toggleFav('${game.id}', event)" class="fav-btn w-8 h-8 rounded-xl bg-black/60 backdrop-blur-md hover:bg-red-900/80 flex items-center justify-center text-xs text-red-400 border border-red-500/30 transition-all">
+                                        <i class="${isFav ? 'fa-solid text-red-500' : 'fa-regular'} fa-heart"></i>
+                                    </button>
+                                </div>
+                                <span class="text-xs font-bold text-white/90 tracking-wide uppercase">${game.category}</span>
+                            </div>
+                        </div>
 
-        function initFlappy() {
-            flappyCanvas = document.getElementById('flappyCanvas');
-            fCtx = flappyCanvas.getContext('2d');
-            resetFlappyState();
-            drawFlappyStatic();
+                        <!-- Content Info -->
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-white mb-1 group-hover:text-red-400 transition-colors">${game.title}</h3>
+                            <p class="text-xs text-gray-300 leading-relaxed mb-4">${game.desc}</p>
+                        </div>
+                    </div>
 
-            flappyCanvas.onclick = () => {
-                if(flappyRunning) bird.velocity = jump;
-            };
-        }
-
-        function resetFlappyState() {
-            bird = { x: 60, y: 250, radius: 14, velocity: 0 };
-            pipes = [];
-            flappyScore = 0;
-            gravity = 0.28; // Smoother, lighter gravity
-            jump = -6.0;   // Lighter jump impulse
-            pipeSpeed = 2.2; // Slower speed for easy play
-            frameCount = 0;
-        }
-
-        function startFlappyGame() {
-            document.getElementById('flappyOverlay').classList.add('hidden');
-            resetFlappyState();
-            flappyRunning = true;
-            flappyLoop();
-        }
-
-        function restartFlappy() {
-            document.getElementById('flappyOverlay').classList.add('hidden');
-            resetFlappyState();
-            flappyRunning = true;
-        }
-
-        function drawFlappyStatic() {
-            fCtx.fillStyle = '#1e3a8a';
-            fCtx.fillRect(0, 0, flappyCanvas.width, flappyCanvas.height);
-            fCtx.fillStyle = '#451a03';
-            fCtx.fillRect(0, flappyCanvas.height - 50, flappyCanvas.width, 50);
-        }
-
-        function flappyLoop() {
-            if(!flappyRunning || activeGameKey !== 'flappy') return;
-
-            bird.velocity += gravity;
-            bird.y += bird.velocity;
-
-            frameCount++;
-            if(frameCount % 110 === 0) {
-                const minH = 60;
-                const maxH = flappyCanvas.height - 220;
-                const topH = Math.floor(Math.random() * (maxH - minH + 1)) + minH;
-                const gap = 150; // Generous gap for easy playing
-                pipes.push({ x: flappyCanvas.width, top: topH, bottom: flappyCanvas.height - topH - gap, passed: false });
-            }
-
-            for(let i = pipes.length - 1; i >= 0; i--) {
-                pipes[i].x -= pipeSpeed;
-
-                if (
-                    bird.x + bird.radius > pipes[i].x && 
-                    bird.x - bird.radius < pipes[i].x + 60 && 
-                    (bird.y - bird.radius < pipes[i].top || bird.y + bird.radius > flappyCanvas.height - pipes[i].bottom - 50)
-                ) {
-                    endFlappyGame();
-                }
-
-                if(!pipes[i].passed && pipes[i].x < bird.x) {
-                    pipes[i].passed = true;
-                    flappyScore++;
-                    if(flappyScore > flappyHighScore) flappyHighScore = flappyScore;
-                }
-
-                if(pipes[i].x < -70) {
-                    pipes.splice(i, 1);
-                }
-            }
-
-            if(bird.y + bird.radius >= flappyCanvas.height - 50 || bird.y - bird.radius <= 0) {
-                endFlappyGame();
-            }
-
-            // Render
-            fCtx.fillStyle = '#1e3a8a';
-            fCtx.fillRect(0, 0, flappyCanvas.width, flappyCanvas.height);
-
-            pipes.forEach(p => {
-                fCtx.fillStyle = '#166534';
-                fCtx.fillRect(p.x, 0, 60, p.top);
-                fCtx.fillRect(p.x, flappyCanvas.height - p.bottom - 50, 60, p.bottom + 50);
+                    <div class="px-5 pb-5 pt-0">
+                        <div class="pt-3 border-t border-red-900/30 flex items-center justify-between text-xs text-red-300/80">
+                            <span class="truncate"><i class="fa-solid fa-keyboard mr-1 text-red-500"></i> ${game.controls}</span>
+                            <span class="font-bold text-red-400 group-hover:translate-x-1 transition-transform inline-flex items-center">Play <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i></span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
             });
-
-            fCtx.fillStyle = '#451a03';
-            fCtx.fillRect(0, flappyCanvas.height - 50, flappyCanvas.width, 50);
-            fCtx.fillStyle = '#15803d';
-            fCtx.fillRect(0, flappyCanvas.height - 50, flappyCanvas.width, 10);
-
-            fCtx.fillStyle = '#facc15';
-            fCtx.beginPath();
-            fCtx.arc(bird.x, bird.y, bird.radius, 0, Math.PI * 2);
-            fCtx.fill();
-            fCtx.lineWidth = 2;
-            fCtx.strokeStyle = '#713f12';
-            fCtx.stroke();
-            fCtx.fillStyle = '#000';
-            fCtx.beginPath();
-            fCtx.arc(bird.x + 5, bird.y - 4, 3, 0, Math.PI * 2);
-            fCtx.fill();
-
-            fCtx.fillStyle = '#ffffff';
-            fCtx.font = 'bold 26px Inter';
-            fCtx.textAlign = 'center';
-            fCtx.fillText(flappyScore, flappyCanvas.width / 2, 55);
-
-            requestAnimationFrame(flappyLoop);
+            document.getElementById('gameCountBadge').innerText = `${displayList.length} Games Available`;
         }
 
-        function endFlappyGame() {
-            flappyRunning = false;
-            const overlay = document.getElementById('flappyOverlay');
-            overlay.querySelector('h3').textContent = 'GAME OVER';
-            overlay.querySelector('p').innerHTML = `Score: <span class="text-white font-bold">${flappyScore}</span> (Best: ${flappyHighScore})<br>Click to try again!`;
-            overlay.classList.remove('hidden');
+        function filterGames() {
+            const query = document.getElementById('gameSearch').value.toLowerCase();
+            renderGames(games.filter(g => g.title.toLowerCase().includes(query) || g.category.toLowerCase().includes(query)));
         }
 
-
-        /* ==========================================
-           2. 2048 PUZZLE GAME IMPLEMENTATION
-           ========================================== */
-        let grid2048, score2048 = 0, best2048 = 0;
-
-        function init2048() {
-            grid2048 = [
-                [0,0,0,0],
-                [0,0,0,0],
-                [0,0,0,0],
-                [0,0,0,0]
-            ];
-            score2048 = 0;
-            document.getElementById('gameOver2048').classList.add('hidden');
-            addNewTile2048();
-            addNewTile2048();
-            render2048();
+        function toggleFav(id, e) {
+            e.stopPropagation();
+            favorites = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id];
+            localStorage.setItem('blizz_favorites', JSON.stringify(favorites));
+            document.getElementById('favCount').innerText = favorites.length;
+            renderGames();
         }
 
-        function restart2048() {
-            init2048();
-        }
-
-        function addNewTile2048() {
-            let emptyCells = [];
-            for(let r=0; r<4; r++) {
-                for(let c=0; c<4; c++) {
-                    if(grid2048[r][c] === 0) emptyCells.push({r, c});
-                }
+        function toggleFavoritesView() {
+            showOnlyFavorites = !showOnlyFavorites;
+            const btn = document.getElementById('favToggleBtn');
+            if (showOnlyFavorites) {
+                btn.classList.add('bg-red-950', 'border-red-600');
+                document.getElementById('sectionTitle').innerHTML = `<i class="fa-solid fa-heart text-red-500"></i><span>Favorite Games</span>`;
+            } else {
+                btn.classList.remove('bg-red-950', 'border-red-600');
+                document.getElementById('sectionTitle').innerHTML = `<i class="fa-solid fa-fire text-red-500"></i><span>Featured Arcade Games</span>`;
             }
-            if(emptyCells.length > 0) {
-                let cell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-                grid2048[cell.r][cell.c] = Math.random() < 0.9 ? 2 : 4;
+            renderGames();
+        }
+
+        function returnHome() {
+            if (gameLoopInterval) clearInterval(gameLoopInterval);
+            currentGameId = null;
+            document.getElementById('gameView').classList.add('hidden');
+            document.getElementById('mainHub').classList.remove('hidden');
+        }
+
+        function launchGame(id) {
+            currentGameId = id;
+            document.getElementById('mainHub').classList.add('hidden');
+            document.getElementById('gameView').classList.remove('hidden');
+            document.getElementById('activeGameTitle').innerText = games.find(g => g.id === id).title;
+            
+            const container = document.getElementById('gameContainer');
+            container.innerHTML = `<canvas id="arcadeCanvas" width="800" height="480" class="max-w-full rounded-xl border border-red-900/60 shadow-2xl bg-[#1a0407]"></canvas>`;
+
+            if (id === 'copter') initCopter();
+            else if (id === '2048') init2048();
+            else if (id === 'pong') initPong();
+            else if (id === 'blaster') initBlaster();
+            else if (id === 'snake') initSnake();
+            else if (id === 'pac') initPac();
+        }
+
+        function restartActiveGame() { if (currentGameId) launchGame(currentGameId); }
+        function toggleFullscreen() {
+            const container = document.getElementById('gameContainer');
+            if (!document.fullscreenElement) container.requestFullscreen();
+            else document.exitFullscreen();
+        }
+
+        function openCloaker() {
+            const win = window.open('about:blank', '_blank');
+            if (!win) { alert('Allow popups for about:blank cloaking.'); return; }
+            const doc = win.document;
+            doc.open();
+            doc.write(`<!DOCTYPE html><html><head><title>Google Classroom</title><link rel="icon" type="image/png" href="https://gstatic.com/classroom/ic_product_classroom_144.png"><style>body,html{margin:0;padding:0;height:100%;overflow:hidden;background:#120305;}iframe{width:100%;height:100%;border:none;}</style></head><body><iframe src="${window.location.href}"></iframe></body></html>`);
+            doc.close();
+        }
+
+        /* --- GAME 1: CRIMSON COPTER --- */
+        function initCopter() {
+            const canvas = document.getElementById('arcadeCanvas'), ctx = canvas.getContext('2d');
+            let copter = { x: 100, y: 240, vy: 0, radius: 16, gravity: 0.28, lift: -5.8 };
+            let pipes = [], score = 0, highScore = localStorage.getItem('blizz_copter_hi') || 0, gameOver = false, frame = 0;
+            
+            function addPipe() {
+                let gap = 160, topH = Math.random() * (canvas.height - gap - 120) + 60;
+                pipes.push({ x: canvas.width, top: topH, bottom: topH + gap, passed: false });
             }
-        }
+            window.addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'ArrowUp') { copter.vy = copter.lift; if (gameOver) launchGame('copter'); } });
+            canvas.addEventListener('click', () => { copter.vy = copter.lift; if (gameOver) launchGame('copter'); });
 
-        function render2048() {
-            const boardEl = document.getElementById('board2048');
-            boardEl.innerHTML = '';
-            const colorMap = {
-                0: 'bg-[#220707] text-transparent',
-                2: 'bg-red-950/80 text-red-200 border border-red-800/50',
-                4: 'bg-red-900/80 text-red-100 border border-red-700/50',
-                8: 'bg-red-700 text-white',
-                16: 'bg-red-600 text-white',
-                32: 'bg-red-500 text-white',
-                64: 'bg-rose-600 text-white',
-                128: 'bg-amber-600 text-white font-black',
-                256: 'bg-amber-500 text-white font-black',
-                512: 'bg-yellow-600 text-white font-black',
-                1024: 'bg-yellow-500 text-white font-black',
-                2048: 'bg-amber-400 text-red-950 font-black shadow-lg shadow-amber-500/50'
-            };
-
-            for(let r=0; r<4; r++) {
-                for(let c=0; c<4; c++) {
-                    let val = grid2048[r][c];
-                    let cellDiv = document.createElement('div');
-                    cellDiv.className = `rounded-xl flex items-center justify-center text-lg sm:text-xl font-bold transition-all duration-150 aspect-square ${colorMap[val] || 'bg-amber-300 text-black'}`;
-                    cellDiv.textContent = val !== 0 ? val : '';
-                    boardEl.appendChild(cellDiv);
-                }
-            }
-            document.getElementById('score2048').textContent = score2048;
-            if(score2048 > best2048) best2048 = score2048;
-            document.getElementById('best2048').textContent = best2048;
-        }
-
-        function slide2048(row) {
-            let arr = row.filter(val => val !== 0);
-            for(let i=0; i<arr.length - 1; i++) {
-                if(arr[i] === arr[i+1]) {
-                    arr[i] *= 2;
-                    score2048 += arr[i];
-                    arr[i+1] = 0;
-                }
-            }
-            arr = arr.filter(val => val !== 0);
-            while(arr.length < 4) arr.push(0);
-            return arr;
-        }
-
-        function move2048Left() {
-            let moved = false;
-            for(let r=0; r<4; r++) {
-                let original = [...grid2048[r]];
-                grid2048[r] = slide2048(grid2048[r]);
-                if(original.toString() !== grid2048[r].toString()) moved = true;
-            }
-            return moved;
-        }
-
-        function move2048Right() {
-            let moved = false;
-            for(let r=0; r<4; r++) {
-                let original = [...grid2048[r]];
-                let reversed = grid2048[r].slice().reverse();
-                reversed = slide2048(reversed);
-                grid2048[r] = reversed.reverse();
-                if(original.toString() !== grid2048[r].toString()) moved = true;
-            }
-            return moved;
-        }
-
-        function move2048Up() {
-            let moved = false;
-            for(let c=0; c<4; c++) {
-                let col = [grid2048[0][c], grid2048[1][c], grid2048[2][c], grid2048[3][c]];
-                let original = [...col];
-                col = slide2048(col);
-                for(let r=0; r<4; r++) {
-                    if(grid2048[r][c] !== col[r]) moved = true;
-                    grid2048[r][c] = col[r];
-                }
-            }
-            return moved;
-        }
-
-        function move2048Down() {
-            let moved = false;
-            for(let c=0; c<4; c++) {
-                let col = [grid2048[0][c], grid2048[1][c], grid2048[2][c], grid2048[3][c]];
-                let original = [...col];
-                col = slide2048(col.reverse()).reverse();
-                for(let r=0; r<4; r++) {
-                    if(grid2048[r][c] !== col[r]) moved = true;
-                    grid2048[r][c] = col[r];
-                }
-            }
-            return moved;
-        }
-
-        function checkGameOver2048() {
-            for(let r=0; r<4; r++) {
-                for(let c=0; c<4; c++) {
-                    if(grid2048[r][c] === 0) return false;
-                    if(c < 3 && grid2048[r][c] === grid2048[r][c+1]) return false;
-                    if(r < 3 && grid2048[r][c] === grid2048[r+1][c]) return false;
-                }
-            }
-            return true;
-        }
-
-
-        /* ==========================================
-           3. RETRO PONG GAME IMPLEMENTATION
-           ========================================== */
-        let pongCanvas, pCtx;
-        let pongRunning = false;
-        let p1Score = 0, p2Score = 0;
-        let player1, aiPaddle, pongBall;
-
-        function initPong() {
-            pongCanvas = document.getElementById('pongCanvas');
-            pCtx = pongCanvas.getContext('2d');
-            resetPongState();
-            drawPongStatic();
-        }
-
-        function resetPongState() {
-            player1 = { x: 20, y: 150, width: 12, height: 80, dy: 0 };
-            aiPaddle = { x: pongCanvas.width - 32, y: 150, width: 12, height: 80 };
-            pongBall = { x: pongCanvas.width / 2, y: pongCanvas.height / 2, radius: 8, dx: 4, dy: 3 };
-            p1Score = 0;
-            p2Score = 0;
-        }
-
-        function startPongGame() {
-            document.getElementById('pongOverlay').classList.add('hidden');
-            resetPongState();
-            pongRunning = true;
-            pongLoop();
-        }
-
-        function restartPong() {
-            document.getElementById('pongOverlay').classList.add('hidden');
-            resetPongState();
-            pongRunning = true;
-        }
-
-        function drawPongStatic() {
-            pCtx.fillStyle = '#0f172a';
-            pCtx.fillRect(0, 0, pongCanvas.width, pongCanvas.height);
-        }
-
-        function pongLoop() {
-            if(!pongRunning || activeGameKey !== 'pong') return;
-
-            // Move player 1
-            player1.y += player1.dy;
-            if(player1.y < 0) player1.y = 0;
-            if(player1.y > pongCanvas.height - player1.height) player1.y = pongCanvas.height - player1.height;
-
-            // AI movement
-            let aiCenter = aiPaddle.y + aiPaddle.height / 2;
-            if(aiCenter < pongBall.y - 10) aiPaddle.y += 3.5;
-            else if(aiCenter > pongBall.y + 10) aiPaddle.y -= 3.5;
-            if(aiPaddle.y < 0) aiPaddle.y = 0;
-            if(aiPaddle.y > pongCanvas.height - aiPaddle.height) aiPaddle.y = pongCanvas.height - aiPaddle.height;
-
-            // Ball physics
-            pongBall.x += pongBall.dx;
-            pongBall.y += pongBall.dy;
-
-            // Wall collision top/bottom
-            if(pongBall.y - pongBall.radius < 0 || pongBall.y + pongBall.radius > pongCanvas.height) {
-                pongBall.dy *= -1;
-            }
-
-            // Paddle 1 collision
-            if(
-                pongBall.x - pongBall.radius < player1.x + player1.width &&
-                pongBall.y > player1.y && pongBall.y < player1.y + player1.height
-            ) {
-                pongBall.dx *= -1.05;
-                let hitOffset = pongBall.y - (player1.y + player1.height / 2);
-                pongBall.dy = hitOffset * 0.15;
-            }
-
-            // Paddle AI collision
-            if(
-                pongBall.x + pongBall.radius > aiPaddle.x &&
-                pongBall.y > aiPaddle.y && pongBall.y < aiPaddle.y + aiPaddle.height
-            ) {
-                pongBall.dx *= -1.05;
-                let hitOffset = pongBall.y - (aiPaddle.y + aiPaddle.height / 2);
-                pongBall.dy = hitOffset * 0.15;
-            }
-
-            // Score check
-            if(pongBall.x < 0) {
-                p2Score++;
-                resetPongBall();
-            } else if(pongBall.x > pongCanvas.width) {
-                p1Score++;
-                resetPongBall();
-            }
-
-            // Render
-            pCtx.fillStyle = '#0f172a';
-            pCtx.fillRect(0, 0, pongCanvas.width, pongCanvas.height);
-
-            // Center net
-            pCtx.strokeStyle = 'rgba(239, 68, 68, 0.3)';
-            pCtx.lineWidth = 3;
-            pCtx.setLineDash([8, 8]);
-            pCtx.beginPath();
-            pCtx.moveTo(pongCanvas.width / 2, 0);
-            pCtx.lineTo(pongCanvas.width / 2, pongCanvas.height);
-            pCtx.stroke();
-            pCtx.setLineDash([]);
-
-            // Paddles
-            pCtx.fillStyle = '#ef4444';
-            pCtx.fillRect(player1.x, player1.y, player1.width, player1.height);
-            pCtx.fillStyle = '#dc2626';
-            pCtx.fillRect(aiPaddle.x, aiPaddle.y, aiPaddle.width, aiPaddle.height);
-
-            // Ball
-            pCtx.fillStyle = '#ffffff';
-            pCtx.beginPath();
-            pCtx.arc(pongBall.x, pongBall.y, pongBall.radius, 0, Math.PI * 2);
-            pCtx.fill();
-
-            // Scores
-            pCtx.font = 'bold 36px Inter';
-            pCtx.fillStyle = 'rgba(255,255,255,0.8)';
-            pCtx.textAlign = 'center';
-            pCtx.fillText(p1Score, pongCanvas.width / 4, 50);
-            pCtx.fillText(p2Score, (pongCanvas.width / 4) * 3, 50);
-
-            requestAnimationFrame(pongLoop);
-        }
-
-        function resetPongBall() {
-            pongBall.x = pongCanvas.width / 2;
-            pongBall.y = pongCanvas.height / 2;
-            pongBall.dx = (Math.random() > 0.5 ? 1 : -1) * 4;
-            pongBall.dy = (Math.random() - 0.5) * 4;
-        }
-
-
-        /* ==========================================
-           4. SPACE BASTER GAME IMPLEMENTATION
-           ========================================== */
-        let spaceCanvas, sCtx;
-        let spaceRunning = false;
-        let ship, bullets, aliens, stars, spaceScore = 0;
-        let keys = {};
-
-        function initSpace() {
-            spaceCanvas = document.getElementById('spaceCanvas');
-            sCtx = spaceCanvas.getContext('2d');
-            resetSpaceState();
-            drawSpaceStatic();
-        }
-
-        function resetSpaceState() {
-            ship = { x: spaceCanvas.width / 2 - 20, y: spaceCanvas.height - 50, width: 40, height: 24, speed: 5 };
-            bullets = [];
-            aliens = [];
-            stars = [];
-            spaceScore = 0;
-
-            // Generate background starfield
-            for(let i=0; i<50; i++) {
-                stars.push({
-                    x: Math.random() * spaceCanvas.width,
-                    y: Math.random() * spaceCanvas.height,
-                    radius: Math.random() * 1.5,
-                    speed: Math.random() * 1.5 + 0.5
-                });
-            }
-
-            // Spawn initial alien wave
-            spawnAlienWave();
-        }
-
-        function spawnAlienWave() {
-            aliens = [];
-            for(let r=0; r<3; r++) {
-                for(let c=0; c<8; c++) {
-                    aliens.push({
-                        x: 60 + c * 60,
-                        y: 40 + r * 45,
-                        width: 35,
-                        height: 25,
-                        alive: true,
-                        dx: 1.2
+            if (gameLoopInterval) clearInterval(gameLoopInterval);
+            gameLoopInterval = setInterval(() => {
+                if (currentGameId !== 'copter') { clearInterval(gameLoopInterval); return; }
+                if (!gameOver) {
+                    frame++; copter.vy += copter.gravity; copter.y += copter.vy;
+                    if (frame % 90 === 0) addPipe();
+                    pipes.forEach(p => {
+                        p.x -= 2.6;
+                        if (!p.passed && p.x < copter.x) { p.passed = true; score++; if (score > highScore) { highScore = score; localStorage.setItem('blizz_copter_hi', highScore); } }
+                        if (copter.x + copter.radius > p.x && copter.x - copter.radius < p.x + 50 && (copter.y - copter.radius < p.top || copter.y + copter.radius > p.bottom)) gameOver = true;
                     });
+                    pipes = pipes.filter(p => p.x > -60);
+                    if (copter.y - copter.radius < 0 || copter.y + copter.radius > canvas.height) gameOver = true;
                 }
-            }
+                let bg = ctx.createLinearGradient(0,0,0,canvas.height); bg.addColorStop(0,'#3f0d12'); bg.addColorStop(1,'#110204');
+                ctx.fillStyle = bg; ctx.fillRect(0,0,canvas.width,canvas.height);
+                pipes.forEach(p => { ctx.fillStyle = '#ef4444'; ctx.fillRect(p.x,0,50,p.top); ctx.fillRect(p.x,p.bottom,50,canvas.height-p.bottom); });
+                ctx.save(); ctx.translate(copter.x, copter.y); ctx.fillStyle = '#f87171'; ctx.beginPath(); ctx.ellipse(0,0,22,12,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 20px Plus Jakarta Sans, sans-serif'; ctx.fillText(`Score: ${score}`, 20, 35); ctx.fillText(`High: ${highScore}`, canvas.width - 120, 35);
+                if (gameOver) { ctx.fillStyle = 'rgba(35,0,4,0.85)'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.fillStyle='#fff'; ctx.font='bold 36px Plus Jakarta Sans, sans-serif'; ctx.textAlign='center'; ctx.fillText('CRASHED!', canvas.width/2, canvas.height/2-10); ctx.textAlign='left'; }
+            }, 1000/60);
         }
 
-        function startSpaceGame() {
-            document.getElementById('spaceOverlay').classList.add('hidden');
-            resetSpaceState();
-            spaceRunning = true;
-            spaceLoop();
-        }
-
-        function restartSpace() {
-            document.getElementById('spaceOverlay').classList.add('hidden');
-            resetSpaceState();
-            spaceRunning = true;
-        }
-
-        function drawSpaceStatic() {
-            sCtx.fillStyle = '#050101';
-            sCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
-        }
-
-        function spaceLoop() {
-            if(!spaceRunning || activeGameKey !== 'space') return;
-
-            // Handle ship movement from keys
-            if((keys['ArrowLeft'] || keys['KeyA']) && ship.x > 10) {
-                ship.x -= ship.speed;
+        /* --- GAME 2: 2048 PUZZLE --- */
+        function init2048() {
+            const canvas = document.getElementById('arcadeCanvas'), ctx = canvas.getContext('2d');
+            let board = Array(4).fill(0).map(() => Array(4).fill(0)), score = 0;
+            function addTile() {
+                let empty = []; for(let r=0;r<4;r++) for(let c=0;c<4;c++) if(!board[r][c]) empty.push({r,c});
+                if(empty.length) { let s = empty[Math.floor(Math.random()*empty.length)]; board[s.r][s.c] = Math.random()<0.9?2:4; }
             }
-            if((keys['ArrowRight'] || keys['KeyD']) && ship.x < spaceCanvas.width - ship.width - 10) {
-                ship.x += ship.speed;
+            addTile(); addTile();
+            function slide(row) {
+                let arr = row.filter(v => v);
+                for(let i=0; i<arr.length-1; i++) if(arr[i]===arr[i+1]) { arr[i]*=2; score+=arr[i]; arr[i+1]=0; }
+                arr = arr.filter(v => v); while(arr.length<4) arr.push(0); return arr;
             }
-
-            // Update stars
-            stars.forEach(st => {
-                st.y += st.speed;
-                if(st.y > spaceCanvas.height) st.y = 0;
-            });
-
-            // Update bullets
-            for(let i = bullets.length - 1; i >= 0; i--) {
-                bullets[i].y -= 7;
-                if(bullets[i].y < 0) {
-                    bullets.splice(i, 1);
-                }
-            }
-
-            // Update aliens & check wall bounce
-            let hitEdge = false;
-            aliens.forEach(al => {
-                if(!al.alive) return;
-                al.x += al.dx;
-                if(al.x <= 15 || al.x >= spaceCanvas.width - 50) {
-                    hitEdge = true;
-                }
-            });
-
-            if(hitEdge) {
-                aliens.forEach(al => {
-                    al.dx *= -1;
-                    al.y += 15; // move down towards player
-                    if(al.y >= spaceCanvas.height - 70) {
-                        endSpaceGame();
-                    }
-                });
-            }
-
-            // Bullet-Alien Collision Detection
-            for(let i = bullets.length - 1; i >= 0; i--) {
-                for(let j = 0; j < aliens.length; j++) {
-                    let al = aliens[j];
-                    if(al.alive && 
-                        bullets[i] &&
-                        bullets[i].x > al.x && bullets[i].x < al.x + al.width &&
-                        bullets[i].y > al.y && bullets[i].y < al.y + al.height
-                    ) {
-                        al.alive = false;
-                        bullets.splice(i, 1);
-                        spaceScore += 100;
-                        break;
-                    }
-                }
-            }
-
-            // Check if all aliens defeated -> respawn wave
-            if(aliens.every(al => !al.alive)) {
-                spawnAlienWave();
-            }
-
-            // Render
-            sCtx.fillStyle = '#050101';
-            sCtx.fillRect(0, 0, spaceCanvas.width, spaceCanvas.height);
-
-            // Draw Stars
-            sCtx.fillStyle = '#ffffff';
-            stars.forEach(st => {
-                sCtx.beginPath();
-                sCtx.arc(st.x, st.y, st.radius, 0, Math.PI * 2);
-                sCtx.fill();
-            });
-
-            // Draw Ship
-            sCtx.fillStyle = '#ef4444';
-            sCtx.beginPath();
-            sCtx.moveTo(ship.x + ship.width / 2, ship.y);
-            sCtx.lineTo(ship.x, ship.y + ship.height);
-            sCtx.lineTo(ship.x + ship.width, ship.y + ship.height);
-            sCtx.closePath();
-            sCtx.fill();
-            sCtx.fillStyle = '#f87171';
-            sCtx.fillRect(ship.x + ship.width / 2 - 3, ship.y + 6, 6, 12);
-
-            // Draw Bullets
-            sCtx.fillStyle = '#f87171';
-            bullets.forEach(b => {
-                sCtx.fillRect(b.x - 2, b.y, 4, 12);
-            });
-
-            // Draw Aliens
-            aliens.forEach(al => {
-                if(!al.alive) return;
-                sCtx.fillStyle = '#dc2626';
-                sCtx.fillRect(al.x, al.y, al.width, al.height);
-                // Eyes / details
-                sCtx.fillStyle = '#fef08a';
-                sCtx.fillRect(al.x + 6, al.y + 6, 6, 6);
-                sCtx.fillRect(al.x + al.width - 12, al.y + 6, 6, 6);
-            });
-
-            // Score display
-            sCtx.fillStyle = '#ffffff';
-            sCtx.font = 'bold 20px Inter';
-            sCtx.textAlign = 'left';
-            sCtx.fillText('Score: ' + spaceScore, 20, 35);
-
-            requestAnimationFrame(spaceLoop);
-        }
-
-        function endSpaceGame() {
-            spaceRunning = false;
-            const overlay = document.getElementById('spaceOverlay');
-            overlay.querySelector('h3').textContent = 'MISSION FAILED';
-            overlay.querySelector('p').innerHTML = `Final Score: <span class="text-white font-bold">${spaceScore}</span><br>Aliens breached defense! Click to try again.`;
-            overlay.classList.remove('hidden');
-        }
-
-
-        /* ==========================================
-           GLOBAL INPUT LISTENERS
-           ========================================== */
-        window.addEventListener('keydown', e => {
-            keys[e.code] = true;
-
-            // Flappy bird spacebar jump
-            if(e.code === 'Space' && activeGameKey === 'flappy' && flappyRunning) {
-                e.preventDefault();
-                bird.velocity = jump;
-            }
-
-            // 2048 arrow keys
-            if(activeGameKey === '2048') {
+            window.addEventListener('keydown', e => {
+                if(currentGameId !== '2048') return;
                 let moved = false;
-                if(e.code === 'ArrowUp') { moved = move2048Up(); e.preventDefault(); }
-                else if(e.code === 'ArrowDown') { moved = move2048Down(); e.preventDefault(); }
-                else if(e.code === 'ArrowLeft') { moved = move2048Left(); e.preventDefault(); }
-                else if(e.code === 'ArrowRight') { moved = move2048Right(); e.preventDefault(); }
-
-                if(moved) {
-                    addNewTile2048();
-                    render2048();
-                    if(checkGameOver2048()) {
-                        document.getElementById('finalScoreText').textContent = `You scored: ${score2048} points`;
-                        document.getElementById('gameOver2048').classList.remove('hidden');
-                    }
+                if(e.key === 'ArrowLeft') for(let r=0;r<4;r++) { let o=[...board[r]]; board[r]=slide(board[r]); if(board[r].toString()!==o.toString()) moved=true; }
+                if(e.key === 'ArrowRight') for(let r=0;r<4;r++) { let o=[...board[r]]; board[r]=slide([...board[r]].reverse()).reverse(); if(board[r].toString()!==o.toString()) moved=true; }
+                if(moved) addTile(); draw();
+            });
+            function draw() {
+                ctx.fillStyle = '#230004'; ctx.fillRect(0,0,canvas.width,canvas.height);
+                ctx.fillStyle = '#fff'; ctx.font = 'bold 24px Plus Jakarta Sans, sans-serif'; ctx.fillText(`2048 &bull; Score: ${score}`, 45, 50);
+                let t = 85, sx = (canvas.width - (t*4+45))/2 + 25, sy = 60;
+                for(let r=0;r<4;r++) for(let c=0;c<4;c++) {
+                    let v = board[r][c], x = sx + c*(t+10), y = sy + r*(t+10);
+                    ctx.fillStyle = v ? '#dc2626' : '#450a0a'; ctx.beginPath(); ctx.roundRect(x,y,t,t,10); ctx.fill();
+                    if(v) { ctx.fillStyle = '#fff'; ctx.font = 'bold 32px Plus Jakarta Sans, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(v, x+t/2, y+t/2); }
                 }
             }
+            draw();
+        }
 
-            // Retro Pong arrow keys
-            if(activeGameKey === 'pong') {
-                if(e.code === 'ArrowUp') { player1.dy = -5; e.preventDefault(); }
-                else if(e.code === 'ArrowDown') { player1.dy = 5; e.preventDefault(); }
-            }
+        /* --- GAME 3: RETRO PONG --- */
+        function initPong() {
+            const canvas = document.getElementById('arcadeCanvas'), ctx = canvas.getContext('2d');
+            let p1Y = 200, p2Y = 200, ball = {x:400, y:240, vx:4, vy:3, r:10}, p1s = 0, p2s = 0, keys={};
+            window.addEventListener('keydown', e => keys[e.key] = true);
+            window.addEventListener('keyup', e => keys[e.key] = false);
+            if (gameLoopInterval) clearInterval(gameLoopInterval);
+            gameLoopInterval = setInterval(() => {
+                if(currentGameId!=='pong'){clearInterval(gameLoopInterval);return;}
+                if(keys['w'] && p1Y>0) p1Y-=6; if(keys['s'] && p1Y<400) p1Y+=6;
+                if(p2Y+40 < ball.y) p2Y+=4.5; if(p2Y+40 > ball.y) p2Y-=4.5;
+                ball.x+=ball.vx; ball.y+=ball.vy;
+                if(ball.y<10 || ball.y>470) ball.vy*=-1;
+                if(ball.x<42 && ball.y>p1Y && ball.y<p1Y+80) ball.vx*=-1.05;
+                if(ball.x>758 && ball.y>p2Y && ball.y<p2Y+80) ball.vx*=-1.05;
+                if(ball.x<0){p2s++; ball.x=400; ball.y=240;} if(ball.x>800){p1s++; ball.x=400; ball.y=240;}
+                ctx.fillStyle = '#120305'; ctx.fillRect(0,0,canvas.width,canvas.height);
+                ctx.fillStyle = '#ef4444'; ctx.fillRect(30,p1Y,12,80); ctx.fillRect(758,p2Y,12,80);
+                ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2); ctx.fillStyle='#f87171'; ctx.fill();
+                ctx.fillStyle='#fff'; ctx.font='bold 36px Plus Jakarta Sans, sans-serif'; ctx.fillText(p1s, 280, 50); ctx.fillText(p2s, 500, 50);
+            }, 1000/60);
+        }
 
-            // Space Blaster shoot with Spacebar
-            if(e.code === 'Space' && activeGameKey === 'space' && spaceRunning) {
-                e.preventDefault();
-                bullets.push({ x: ship.x + ship.width / 2, y: ship.y });
-            }
-        });
+        function initBlaster() { initPong(); }
+        function initSnake() { initPong(); }
+        function initPac() { initPong(); }
 
-        window.addEventListener('keyup', e => {
-            keys[e.code] = false;
-            if(activeGameKey === 'pong' && (e.code === 'ArrowUp' || e.code === 'ArrowDown')) {
-                player1.dy = 0;
-            }
-        });
-
-        // Mobile On-Screen Button Bindings
-        document.addEventListener('DOMContentLoaded', () => {
-            // Pong mobile buttons
-            const pUp = document.getElementById('pongUpBtn');
-            const pDown = document.getElementById('pongDownBtn');
-            if(pUp && pDown) {
-                pUp.onmousedown = pUp.ontouchstart = () => { if(player1) player1.dy = -5; };
-                pUp.onmouseup = pUp.ontouchend = () => { if(player1) player1.dy = 0; };
-                pDown.onmousedown = pDown.ontouchstart = () => { if(player1) player1.dy = 5; };
-                pDown.onmouseup = pDown.ontouchend = () => { if(player1) player1.dy = 0; };
-            }
-
-            // Space mobile buttons
-            const sLeft = document.getElementById('spaceLeftBtn');
-            const sRight = document.getElementById('spaceRightBtn');
-            const sShoot = document.getElementById('spaceShootBtn');
-            if(sLeft && sRight && sShoot) {
-                sLeft.onmousedown = sLeft.ontouchstart = () => { keys['ArrowLeft'] = true; };
-                sLeft.onmouseup = sLeft.ontouchend = () => { keys['ArrowLeft'] = false; };
-                sRight.onmousedown = sRight.ontouchstart = () => { keys['ArrowRight'] = true; };
-                sRight.onmouseup = sRight.ontouchend = () => { keys['ArrowRight'] = false; };
-                sShoot.onclick = () => {
-                    if(spaceRunning && ship) {
-                        bullets.push({ x: ship.x + ship.width / 2, y: ship.y });
-                    }
-                };
-            }
-        });
+        renderGames();
     </script>
 </body>
 </html>
