@@ -160,7 +160,7 @@
           />
         </div>
 
-        <!-- Utility Controls: Player Profile & Custom Embed -->
+        <!-- Utility Controls: Cloak Tab, Player Profile & Custom Embed -->
         <div class="order-2 md:order-3 flex items-center gap-2.5">
           <button 
             onclick="openCustomizeModal()" 
@@ -169,6 +169,20 @@
           >
             <span id="headerPlayerDot" class="w-2 h-2 rounded-full theme-bg-accent"></span>
             <span id="headerPlayerTag" class="font-mono">Player #01</span>
+          </button>
+          
+          <!-- Tab Cloak Button -->
+          <button 
+            id="cloakBtn" 
+            onclick="toggleTabCloak()" 
+            title="Disguise tab title & icon as Google Drive"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#141418] hover:bg-[#1e1e24] text-zinc-300 hover:text-white border border-white/10 transition-all cursor-pointer"
+          >
+            <svg id="cloakIcon" class="w-4 h-4 theme-text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <span id="cloakLabel">Cloak Tab</span>
           </button>
 
           <button 
@@ -665,6 +679,7 @@
     const CATEGORIES = ['All', 'Action', 'Arcade', 'Retro', 'Tools'];
     let activeCategory = 'All';
     let searchQuery = '';
+    let isCloaked = false;
     let activeGame = null;
     let currentScore = 0;
     let animationFrameId = null;
@@ -803,6 +818,28 @@
           </div>
         `;
       }).join('');
+    }
+
+    // =========================================================================
+    // TAB CLOAK FEATURE (DISGUISES TAB AS GOOGLE DRIVE)
+    // =========================================================================
+    function toggleTabCloak() {
+      isCloaked = !isCloaked;
+      const faviconEl = document.getElementById('favicon');
+      const labelEl = document.getElementById('cloakLabel');
+      const btnEl = document.getElementById('cloakBtn');
+
+      if (isCloaked) {
+        document.title = CLOAK_TITLE;
+        faviconEl.href = CLOAK_FAVICON;
+        labelEl.textContent = 'Cloaked (Drive)';
+        btnEl.classList.add('border-emerald-500/40', 'text-emerald-400');
+      } else {
+        document.title = ORIGINAL_TITLE;
+        faviconEl.href = ORIGINAL_FAVICON;
+        labelEl.textContent = 'Cloak Tab';
+        btnEl.classList.remove('border-emerald-500/40', 'text-emerald-400');
+      }
     }
 
     function launchRandomGame() {
