@@ -160,7 +160,7 @@
           />
         </div>
 
-        <!-- Utility Controls: Cloak Tab, Player Profile & Custom Embed -->
+        <!-- Utility Controls: Player Profile, Cloak Tab & Custom Embed -->
         <div class="order-2 md:order-3 flex items-center gap-2.5">
           <button 
             onclick="openCustomizeModal()" 
@@ -525,7 +525,7 @@
           id="pageTitleInput" 
           type="text" 
           maxlength="40"
-          placeholder="blizz.gg | Browser Arcade" 
+          placeholder="blizz.gg | Unblocked Browser Arcade" 
           class="w-full px-3.5 py-2.5 rounded-xl bg-[#0a0a0c] border border-white/15 text-sm text-white placeholder-zinc-500 focus:border-[var(--accent)] focus:outline-none"
         />
       </div>
@@ -830,6 +830,7 @@
       const btnEl = document.getElementById('cloakBtn');
 
       if (isCloaked) {
+        ORIGINAL_TITLE = document.title;
         document.title = CLOAK_TITLE;
         faviconEl.href = CLOAK_FAVICON;
         labelEl.textContent = 'Cloaked (Drive)';
@@ -909,10 +910,13 @@
 
     function saveCustomization() {
       const tag = document.getElementById('playerTagInput').value.trim() || 'Player #01';
-      const title = document.getElementById('pageTitleInput').value.trim() || 'blizz.gg | Browser Arcade';
+      const title = document.getElementById('pageTitleInput').value.trim() || 'blizz.gg | Unblocked Browser Arcade';
 
       document.getElementById('headerPlayerTag').textContent = tag;
-      document.title = title;
+      ORIGINAL_TITLE = title;
+      if (!isCloaked) {
+        document.title = title;
+      }
 
       try {
         localStorage.setItem('blizz_gg_prefs', JSON.stringify({
@@ -938,7 +942,7 @@
     function resetCustomization() {
       applyTheme('crimson');
       document.getElementById('playerTagInput').value = 'Player #01';
-      document.getElementById('pageTitleInput').value = 'blizz.gg | Browser Arcade';
+      document.getElementById('pageTitleInput').value = '';
       saveCustomization();
     }
 
