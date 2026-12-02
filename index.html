@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>blizz.gg — Instant Browser Games</title>
+  <title>blizz.gg | Unblocked Browser Arcade</title>
   <link id="favicon" rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23ef233c%22/><path d=%22M56 16L24 54h24l-4 30 32-38H52l4-30z%22 fill=%22white%22/></svg>">
   
   <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -93,12 +93,14 @@
 
     /* Game Canvas Styling */
     #gameCanvas {
-      display: block;
       width: 100%;
       height: 100%;
       background: #09090b;
       border-radius: 0.75rem;
       touch-action: none;
+    }
+    #gameCanvas:not(.hidden) {
+      display: block;
     }
 
     /* Hide scrollbar for category pills on mobile */
@@ -154,23 +156,8 @@
           </button>
         </div>
 
-        <!-- Utility Controls: Cloak Tab & Accent Intensity -->
+        <!-- Utility Controls: Custom Embed Trigger -->
         <div class="order-2 md:order-3 flex items-center gap-2.5">
-          <!-- Tab Cloak Button -->
-          <button 
-            id="cloakBtn" 
-            onclick="toggleTabCloak()" 
-            title="Disguise tab title & icon as Google Drive"
-            class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#141418] hover:bg-[#1e1e24] text-zinc-300 hover:text-white border border-white/10 hover:border-crimson-500/40 transition-all cursor-pointer"
-          >
-            <svg id="cloakIcon" class="w-4 h-4 text-crimson-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-              <line x1="1" y1="1" x2="23" y2="23"></line>
-            </svg>
-            <span id="cloakLabel">Cloak Tab</span>
-          </button>
-
-          <!-- Custom Embed / Add URL Trigger -->
           <button 
             onclick="openCustomLoader()" 
             title="Load a custom HTML5 game URL"
@@ -179,7 +166,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M12 5v14M5 12h14"></path>
             </svg>
-            <span class="hidden sm:inline">Embed URL</span>
+            <span>Embed URL</span>
           </button>
         </div>
 
@@ -203,7 +190,7 @@
         <div class="lg:col-span-7 space-y-5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-500/15 border border-crimson-500/30 text-crimson-400 text-xs font-mono font-bold uppercase tracking-wider">
             <span class="w-2 h-2 rounded-full bg-crimson-500 animate-ping"></span>
-            Featured Pick • Instant Play
+            Featured Spotlight • Zero Latency
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-[1.1]">
@@ -211,7 +198,7 @@
           </h1>
 
           <p class="text-zinc-400 text-sm sm:text-base max-w-xl leading-relaxed">
-            Jump, double-jump, and dodge razor-sharp spikes at full speed. Play straight in your browser—no downloads, no waiting, just pure 60fps reflex action.
+            Leap over razor-sharp obsidian spikes at breakneck speed in blizz.gg's flagship rhythm-runner. Built natively in HTML5 Canvas for instant 60FPS browser action anywhere.
           </p>
 
           <!-- Stats Row -->
@@ -301,9 +288,9 @@
               </g>
             </svg>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-between p-4">
-              <span class="text-xs font-mono font-bold text-white bg-crimson-600/90 px-2.5 py-1 rounded-lg">INSTANT PLAY</span>
+              <span class="text-xs font-mono font-bold text-white bg-crimson-600/90 px-2.5 py-1 rounded-lg">HTML5 NATIVE</span>
               <span class="text-xs font-semibold text-zinc-300 group-hover:text-white flex items-center gap-1">
-                Jump In
+                Launch Arcade
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </span>
             </div>
@@ -342,8 +329,8 @@
             <path d="m21 21-4.3-4.3"></path>
           </svg>
         </div>
-        <h3 class="text-lg font-bold text-white">Nothing found</h3>
-        <p class="text-sm text-zinc-400 mt-1 mb-5">No games match that search. Clear your filters and try again.</p>
+        <h3 class="text-lg font-bold text-white">No games matched your filter</h3>
+        <p class="text-sm text-zinc-400 mt-1 mb-5">Try searching another keyword or reset your active category.</p>
         <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-crimson-500 hover:bg-crimson-600 text-white text-sm font-bold transition-colors cursor-pointer">
           Reset Filters
         </button>
@@ -353,7 +340,7 @@
   </main>
 
   <!-- =====================================================================
-       FOOTER
+       FOOTER (GITHUB PAGES READY)
   ====================================================================== -->
   <footer class="mt-12 border-t border-white/10 bg-[#0d0d10]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -365,11 +352,10 @@
             </svg>
           </div>
           <span class="font-black text-lg text-white">blizz<span class="text-crimson-500">.gg</span></span>
-          <span class="text-xs text-zinc-500 hidden sm:inline">• Built for quick breaks and late-night high score runs</span>
         </div>
 
         <p class="text-xs text-zinc-500 text-center md:text-right">
-          High scores save automatically to your browser • Hit <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300 font-mono">ESC</kbd> anytime to bail out of a game
+          High scores saved locally in your browser • Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-zinc-300 font-mono">ESC</kbd> to exit any game
         </p>
       </div>
     </div>
@@ -426,35 +412,35 @@
       </div>
 
       <!-- Modal Viewport Area -->
-      <div id="viewportContainer" class="relative w-full aspect-[16/10] max-h-[68vh] bg-[#09090b] flex items-center justify-center overflow-hidden">
+      <div id="viewportContainer" class="relative w-full aspect-[16/10] max-h-[68vh] min-h-[300px] bg-[#09090b] flex items-center justify-center overflow-hidden p-4 box-border">
         <!-- Built-in HTML5 Canvas -->
-        <canvas id="gameCanvas"></canvas>
+        <canvas id="gameCanvas" class="w-full h-full"></canvas>
 
         <!-- External / Custom Iframe Container -->
-        <iframe id="gameIframe" class="hidden w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms" allowfullscreen></iframe>
+        <iframe id="gameIframe" class="hidden w-full h-full border-0 rounded-xl" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms" allowfullscreen></iframe>
 
-        <!-- Custom URL Loader Form Overlay -->
-        <div id="customLoaderView" class="hidden w-full max-w-lg p-6 sm:p-8 mx-4 rounded-2xl bg-[#141418] border border-white/10 space-y-4">
+        <!-- Custom URL Loader Form Overlay (Centered cleanly inside viewport) -->
+        <div id="customLoaderView" class="hidden w-full max-w-md mx-auto p-5 sm:p-7 rounded-2xl bg-[#141418] border border-white/10 shadow-xl space-y-4 box-border">
           <div class="flex items-center gap-2.5 text-crimson-500">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
               <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
             </svg>
-            <h4 class="text-lg font-extrabold text-white">Load Your Own Game Link</h4>
+            <h4 class="text-lg font-extrabold text-white">Custom Game Loader</h4>
           </div>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Drop in any HTTPS web game link or friend's project URL below to play it right inside the blizz.gg theater frame.
+            Paste any HTTPS browser game link or GitHub Pages project URL below to play it inside the blizz.gg theater frame.
           </p>
           <div class="space-y-3">
             <input 
               id="customUrlInput" 
               type="url" 
               placeholder="https://example.github.io/my-browser-game/" 
-              class="w-full px-4 py-3 rounded-xl bg-[#0a0a0c] border border-white/15 text-sm text-white placeholder-zinc-500 focus:border-crimson-500 focus:outline-none"
+              class="w-full px-4 py-3 rounded-xl bg-[#0a0a0c] border border-white/15 text-sm text-white placeholder-zinc-500 focus:border-crimson-500 focus:outline-none box-border"
             />
             <div id="customUrlError" class="hidden text-xs text-crimson-400 font-medium">Please enter a valid https:// URL.</div>
             <button onclick="loadCustomIframeUrl()" class="w-full py-3 rounded-xl bg-gradient-to-r from-crimson-500 to-crimson-600 hover:from-crimson-400 hover:to-crimson-500 text-white font-bold text-sm crimson-glow transition-all cursor-pointer">
-              Play Now
+              Launch URL
             </button>
           </div>
         </div>
@@ -467,7 +453,7 @@
           <span id="modalControlsHint" class="text-zinc-300">Space / Click / Tap to Jump</span>
         </div>
         <div class="font-mono text-[11px] text-zinc-500">
-          blizz.gg • 60 FPS
+          blizz.gg Engine • 60 FPS Canvas
         </div>
       </div>
 
@@ -480,11 +466,12 @@
   <script>
     /**
      * =========================================================================
-     * ADDING MORE GAMES TO BLIZZ.GG:
+     * HOW TO ADD MORE GAMES TO BLIZZ.GG (GITHUB PAGES GUIDE):
      * 1. Add a new object to the `GAMES_CATALOG` array below.
      * 2. Set `engine` to one of the built-in engines ('crimson-dash', 'redline-snake',
      *    'cyber-pong', 'brick-breaker', 'reaction-reflex') OR set `engine: 'iframe'`
      *    and provide `embedUrl: 'https://your-game-url.github.io/'`.
+     * 3. Commit and push `index.html` to your GitHub repository with GitHub Pages enabled!
      * =========================================================================
      */
     const GAMES_CATALOG = [
@@ -497,7 +484,7 @@
         tag: 'HOT',
         engine: 'crimson-dash',
         controls: 'SPACE / UP ARROW / CLICK / TAP to Jump over spikes',
-        description: 'Fast-paced spike jumper where one mistimed tap sends you straight back to the start.'
+        description: 'High-speed neon obstacle runner with double-jump physics and particle bursts.'
       },
       {
         id: 'redline-snake',
@@ -508,7 +495,7 @@
         tag: 'CLASSIC',
         engine: 'redline-snake',
         controls: 'WASD / ARROW KEYS or Swipe • Hold SPACE for Nitro Boost',
-        description: 'Classic grid snake with a nitro boost button for risky high-speed grabs.'
+        description: 'Cyberpunk grid snake with turbo speed boost and glowing crimson energy orbs.'
       },
       {
         id: 'cyber-pong',
@@ -519,7 +506,7 @@
         tag: 'VS AI',
         engine: 'cyber-pong',
         controls: 'MOUSE / TOUCH DRAG or W/S / UP/DOWN Arrows to control paddle',
-        description: 'Quick-fire neon table tennis against a bot that gets faster every volley.'
+        description: 'Fast-paced neon table duel against an adaptive crimson tactical AI.'
       },
       {
         id: 'brick-breaker',
@@ -529,8 +516,8 @@
         plays: '112.0K',
         tag: 'POPULAR',
         engine: 'brick-breaker',
-        controls: 'MOUSE / TOUCH DRAG or LEFT/RIGHT Arrows • Don’t drop the ball!',
-        description: 'Smash through rows of crimson blocks and rack up combos without letting the ball slip past.'
+        controls: 'MOUSE / TOUCH DRAG or LEFT/RIGHT Arrows • Catch Power-ups!',
+        description: 'Smash through fortified crimson armor blocks with multi-ball & wide-paddle powerups.'
       },
       {
         id: 'reaction-reflex',
@@ -541,7 +528,7 @@
         tag: 'AIM TRAINER',
         engine: 'reaction-reflex',
         controls: 'CLICK / TAP targets as fast as possible before they shrink!',
-        description: 'Test your raw mouse speed and flick accuracy with live millisecond reaction tracking.'
+        description: 'Esports flick & reaction speed trainer tracking millisecond response times.'
       },
       {
         id: 'crimson-overdrive',
@@ -553,7 +540,7 @@
         engine: 'crimson-dash',
         variant: 'overdrive',
         controls: 'SPACE / CLICK / TAP to Jump (1.35x Hyper Speed Mode)',
-        description: 'Same spikes, way faster scroll speed. Built for players who think normal mode is too chill.'
+        description: 'Hyper-speed remix of Crimson Dash with faster scroll velocity and higher score multiplier.'
       },
       {
         id: 'obsidian-matrix',
@@ -564,8 +551,8 @@
         tag: 'ENDLESS',
         engine: 'brick-breaker',
         variant: 'matrix',
-        controls: 'MOUSE / TOUCH or LEFT/RIGHT Arrows • Clear the two-hit armor bricks',
-        description: 'Tougher multi-hit brick layouts that reward sharp bank shots and clean angles.'
+        controls: 'MOUSE / TOUCH or LEFT/RIGHT Arrows • Clear the Obsidian Core',
+        description: 'Precision angle- ricochet puzzle breakout with high-density crimson armor matrices.'
       },
       {
         id: 'grid-viper',
@@ -576,8 +563,8 @@
         tag: 'BLITZ',
         engine: 'redline-snake',
         variant: 'blitz',
-        controls: 'WASD / ARROWS or Swipe • Fast-tick arena rules',
-        description: 'High-speed snake mode where tight corners and split-second turns keep you alive.'
+        controls: 'WASD / ARROWS or Swipe • High-tempo arena rules',
+        description: 'Accelerated tactical snake variant built for tight turns and rapid combos.'
       },
       {
         id: 'duo-reflex',
@@ -588,37 +575,30 @@
         tag: 'PRO',
         engine: 'reaction-reflex',
         variant: 'micro',
-        controls: 'CLICK / TAP tiny targets before they vanish',
-        description: 'Tiny shrinking targets for warming up your aim before hopping into ranked.'
+        controls: 'CLICK / TAP micro-targets with pinpoint accuracy',
+        description: 'Precision micro-target flick challenge for competitive FPS warmups.'
       },
       {
         id: 'custom-embed',
         title: 'Custom Game Loader',
-        category: 'Puzzle',
+        category: 'Tools',
         rating: '5.0',
-        plays: 'UNLIMITED',
-        tag: 'BYO URL',
+        plays: 'CUSTOM',
+        tag: 'CUSTOM URL',
         engine: 'custom-loader',
-        controls: 'Paste any external web game URL to play',
-        description: 'Got your own web game link? Paste it here and play it right inside the site.'
+        controls: 'Paste any external HTTPS web game URL to launch',
+        description: 'Embed and play any external browser game or GitHub Pages link directly inside blizz.gg.'
       }
     ];
 
-    const CATEGORIES = ['All', 'Action', 'Arcade', 'Puzzle', 'Strategy', 'Multiplayer'];
+    const CATEGORIES = ['All', 'Action', 'Arcade', 'Puzzle', 'Strategy', 'Multiplayer', 'Tools'];
 
     // State
     let activeCategory = 'All';
     let searchQuery = '';
-    let isCloaked = false;
     let activeGame = null;
     let animationFrameId = null;
     let currentScore = 0;
-
-    // Original Tab Metadata
-    const ORIGINAL_TITLE = document.title;
-    const ORIGINAL_FAVICON = document.getElementById('favicon').href;
-    const CLOAK_TITLE = 'My Drive - Google Drive';
-    const CLOAK_FAVICON = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='35,15 65,15 95,68 80,92 20,92 5,68' fill='%234285F4'/><polygon points='35,15 65,15 35,68 5,68' fill='%230F9D58'/><polygon points='35,68 95,68 80,92 20,92' fill='%23F4B400'/></svg>";
 
     // =========================================================================
     // INITIALIZATION & RENDERING
@@ -628,43 +608,51 @@
       renderGames();
       updateHeroBestScore();
 
-      // Search Input Listener
       const searchInput = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
+
       searchInput.addEventListener('input', (e) => {
         searchQuery = e.target.value.trim().toLowerCase();
         clearBtn.classList.toggle('hidden', searchQuery.length === 0);
         renderGames();
       });
 
-      // Global Escape Key to Close Modal
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !document.getElementById('gameModal').classList.contains('hidden')) {
+        if (e.key === 'Escape' && activeGame) {
           closeModal();
         }
       });
 
-      // Responsive Canvas Resize
-      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('resize', () => {
+        if (activeGame && activeGame.engine !== 'custom-loader') {
+          resizeCanvas();
+        }
+      });
     });
 
     function getHighScore(gameId) {
-      return parseInt(localStorage.getItem(`blizz_hs_${gameId}`) || '0', 10);
+      try {
+        return parseInt(localStorage.getItem(`blizz_gg_best_${gameId}`) || '0', 10);
+      } catch {
+        return 0;
+      }
     }
 
     function setHighScore(gameId, score) {
-      const prev = getHighScore(gameId);
-      if (score > prev) {
-        localStorage.setItem(`blizz_hs_${gameId}`, String(score));
-        updateHeroBestScore();
-        renderGames();
+      const currentBest = getHighScore(gameId);
+      if (score > currentBest) {
+        try {
+          localStorage.setItem(`blizz_gg_best_${gameId}`, String(score));
+        } catch {}
+        if (gameId === 'crimson-dash') updateHeroBestScore();
         return score;
       }
-      return prev;
+      return currentBest;
     }
 
     function updateHeroBestScore() {
-      document.getElementById('heroBestScore').textContent = getHighScore('crimson-dash').toLocaleString();
+      const el = document.getElementById('heroBestScore');
+      if (el) el.textContent = getHighScore('crimson-dash');
     }
 
     function renderCategories() {
@@ -677,7 +665,7 @@
             class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
               isActive 
                 ? 'bg-crimson-500 text-white crimson-glow' 
-                : 'bg-[#141418] text-zinc-400 hover:text-white hover:bg-[#1c1c22] border border-white/10'
+                : 'bg-[#141418] text-zinc-400 hover:text-white hover:bg-[#1b1b21] border border-white/10'
             }"
           >
             ${cat}
@@ -686,15 +674,15 @@
       }).join('');
     }
 
-    function selectCategory(cat) {
-      activeCategory = cat;
+    function selectCategory(category) {
+      activeCategory = category;
       renderCategories();
       renderGames();
     }
 
     function clearSearch() {
-      const input = document.getElementById('searchInput');
-      input.value = '';
+      const searchInput = document.getElementById('searchInput');
+      searchInput.value = '';
       searchQuery = '';
       document.getElementById('clearSearchBtn').classList.add('hidden');
       renderGames();
@@ -705,64 +693,24 @@
       activeCategory = 'All';
       clearSearch();
       renderCategories();
+      renderGames();
     }
 
-    // Generate Custom Crisp SVG Thumbnails for each game card
-    function getGameThumbnailSVG(game) {
-      const presets = {
-        'crimson-dash': `
-          <svg viewBox="0 0 320 180" class="w-full h-full">
-            <rect width="320" height="180" fill="#12070a"/>
-            <line x1="0" y1="142" x2="320" y2="142" stroke="#ef233c" stroke-width="2.5"/>
-            <polygon points="180,142 195,112 210,142" fill="#ef233c"/>
-            <polygon points="212,142 227,112 242,142" fill="#d90429"/>
-            <rect x="95" y="75" width="32" height="32" rx="6" transform="rotate(18 111 91)" fill="#ef233c" stroke="#fff" stroke-width="2"/>
-          </svg>`,
-        'redline-snake': `
-          <svg viewBox="0 0 320 180" class="w-full h-full">
-            <rect width="320" height="180" fill="#0d0d11"/>
-            <path d="M60 120 H140 V70 H210" fill="none" stroke="#ef233c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="210" cy="70" r="7" fill="#fff"/>
-            <circle cx="255" cy="115" r="8" fill="#ff4d6d"/>
-            <circle cx="255" cy="115" r="14" fill="none" stroke="#ef233c" stroke-opacity="0.4" stroke-width="2"/>
-          </svg>`,
-        'cyber-pong': `
-          <svg viewBox="0 0 320 180" class="w-full h-full">
-            <rect width="320" height="180" fill="#0d0d11"/>
-            <line x1="160" y1="15" x2="160" y2="165" stroke="#ffffff" stroke-opacity="0.15" stroke-dasharray="6 6" stroke-width="2"/>
-            <rect x="36" y="55" width="10" height="56" rx="5" fill="#ef233c"/>
-            <rect x="274" y="72" width="10" height="56" rx="5" fill="#ffffff"/>
-            <circle cx="178" cy="84" r="8" fill="#ff4d6d"/>
-          </svg>`,
-        'brick-breaker': `
-          <svg viewBox="0 0 320 180" class="w-full h-full">
-            <rect width="320" height="180" fill="#10090c"/>
-            <rect x="44" y="28" width="52" height="14" rx="4" fill="#ef233c"/>
-            <rect x="104" y="28" width="52" height="14" rx="4" fill="#d90429"/>
-            <rect x="164" y="28" width="52" height="14" rx="4" fill="#ef233c"/>
-            <rect x="224" y="28" width="52" height="14" rx="4" fill="#ff4d6d"/>
-            <rect x="74" y="48" width="52" height="14" rx="4" fill="#ff4d6d"/>
-            <rect x="194" y="48" width="52" height="14" rx="4" fill="#d90429"/>
-            <rect x="122" y="148" width="76" height="10" rx="5" fill="#ffffff"/>
-            <circle cx="160" cy="112" r="7" fill="#ef233c"/>
-          </svg>`,
-        'reaction-reflex': `
-          <svg viewBox="0 0 320 180" class="w-full h-full">
-            <rect width="320" height="180" fill="#0d0d11"/>
-            <circle cx="160" cy="90" r="42" fill="none" stroke="#ef233c" stroke-width="3" stroke-opacity="0.4"/>
-            <circle cx="160" cy="90" r="24" fill="none" stroke="#ef233c" stroke-width="3"/>
-            <circle cx="160" cy="90" r="9" fill="#ff4d6d"/>
-            <line x1="160" y1="34" x2="160" y2="146" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
-            <line x1="104" y1="90" x2="216" y2="90" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
-          </svg>`,
-        'custom-loader': `
-          <svg viewBox="0 0 320 180" class="w-full h-full">
-            <rect width="320" height="180" fill="#111116"/>
-            <rect x="70" y="42" width="180" height="96" rx="14" fill="none" stroke="#ef233c" stroke-width="2.5" stroke-dasharray="8 6"/>
-            <path d="M160 72v36M142 90h36" stroke="#ef233c" stroke-width="4" stroke-linecap="round"/>
-          </svg>`
-      };
-      return presets[game.engine] || presets['crimson-dash'];
+    function getThumbnailSVG(engine) {
+      switch (engine) {
+        case 'crimson-dash':
+          return `<svg viewBox="0 0 320 180" class="w-full h-full object-cover"><rect width="320" height="180" fill="#12070b"/><line x1="0" y1="142" x2="320" y2="142" stroke="#ef233c" stroke-width="2.5"/><polygon points="185,142 200,112 215,142" fill="#ef233c"/><polygon points="220,142 235,112 250,142" fill="#d90429"/><rect x="85" y="75" width="28" height="28" rx="6" transform="rotate(18 99 89)" fill="#ff4d6d" stroke="#fff" stroke-width="2"/></svg>`;
+        case 'redline-snake':
+          return `<svg viewBox="0 0 320 180" class="w-full h-full object-cover"><rect width="320" height="180" fill="#0d0d11"/><path d="M60 120 H140 V75 H215" fill="none" stroke="#ef233c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="215" cy="75" r="7" fill="#fff"/><circle cx="255" cy="75" r="8" fill="#ff4d6d"/></svg>`;
+        case 'cyber-pong':
+          return `<svg viewBox="0 0 320 180" class="w-full h-full object-cover"><rect width="320" height="180" fill="#0d0d11"/><line x1="160" y1="15" x2="160" y2="165" stroke="#ef233c" stroke-opacity="0.35" stroke-dasharray="6 6" stroke-width="2"/><rect x="34" y="52" width="9" height="54" rx="4" fill="#ef233c"/><rect x="277" y="74" width="9" height="54" rx="4" fill="#fff"/><circle cx="185" cy="84" r="7" fill="#ff4d6d"/></svg>`;
+        case 'brick-breaker':
+          return `<svg viewBox="0 0 320 180" class="w-full h-full object-cover"><rect width="320" height="180" fill="#10090c"/><g fill="#ef233c"><rect x="44" y="28" width="52" height="14" rx="3"/><rect x="104" y="28" width="52" height="14" rx="3"/><rect x="164" y="28" width="52" height="14" rx="3"/><rect x="224" y="28" width="52" height="14" rx="3"/></g><g fill="#ff4d6d"><rect x="44" y="48" width="52" height="14" rx="3"/><rect x="164" y="48" width="52" height="14" rx="3"/><rect x="224" y="48" width="52" height="14" rx="3"/></g><rect x="115" y="146" width="90" height="10" rx="5" fill="#fff"/><circle cx="152" cy="112" r="7" fill="#ef233c"/></svg>`;
+        case 'reaction-reflex':
+          return `<svg viewBox="0 0 320 180" class="w-full h-full object-cover"><rect width="320" height="180" fill="#0d0d11"/><circle cx="160" cy="90" r="38" fill="#ef233c" fill-opacity="0.2" stroke="#ef233c" stroke-width="2.5"/><circle cx="160" cy="90" r="16" fill="#ff4d6d"/><line x1="110" y1="90" x2="210" y2="90" stroke="#fff" stroke-opacity="0.25"/><line x1="160" y1="40" x2="160" y2="140" stroke="#fff" stroke-opacity="0.25"/></svg>`;
+        default:
+          return `<svg viewBox="0 0 320 180" class="w-full h-full object-cover"><rect width="320" height="180" fill="#12080c"/><rect x="95" y="52" width="130" height="76" rx="12" fill="none" stroke="#ef233c" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M160 74v32M144 90h32" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round"/></svg>`;
+      }
     }
 
     function renderGames() {
@@ -772,7 +720,7 @@
 
       const filtered = GAMES_CATALOG.filter(game => {
         const matchesCat = activeCategory === 'All' || game.category === activeCategory;
-        const matchesSearch = !searchQuery || 
+        const matchesSearch = !searchQuery ||
           game.title.toLowerCase().includes(searchQuery) ||
           game.category.toLowerCase().includes(searchQuery) ||
           game.tag.toLowerCase().includes(searchQuery) ||
@@ -792,55 +740,37 @@
       grid.innerHTML = filtered.map(game => {
         const best = getHighScore(game.id);
         return `
-          <article 
+          <div 
             onclick="launchGame('${game.id}')"
-            class="group bg-[#141418] hover:bg-[#19191f] rounded-2xl border border-white/10 crimson-glow-hover overflow-hidden flex flex-col justify-between transition-all duration-200 cursor-pointer transform hover:-translate-y-1"
+            class="group bg-[#141418] hover:bg-[#1b1b21] border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between crimson-glow-hover transition-all duration-200 cursor-pointer"
           >
             <div>
-              <!-- Thumbnail Container -->
-              <div class="relative aspect-video bg-[#0b0b0e] overflow-hidden border-b border-white/5">
+              <div class="relative aspect-[16/9] bg-[#0a0a0c] overflow-hidden border-b border-white/5">
                 <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
-                  ${getGameThumbnailSVG(game)}
+                  ${getThumbnailSVG(game.engine)}
                 </div>
-                
-                <!-- Top Badge -->
-                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wider bg-crimson-600/90 text-white shadow">
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold tracking-wider bg-crimson-600 text-white shadow">
                   ${game.tag}
                 </span>
-
-                <!-- High Score Badge if played -->
-                ${best > 0 ? `
-                  <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-black/80 text-crimson-400 border border-crimson-500/40">
-                    BEST: ${best}
-                  </span>
-                ` : ''}
-
-                <!-- Hover Play Overlay -->
-                <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <div class="w-12 h-12 rounded-full bg-crimson-500 text-white flex items-center justify-center crimson-glow transform scale-90 group-hover:scale-100 transition-transform">
-                    <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  </div>
-                </div>
+                <span class="absolute top-3 right-3 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-black/75 text-zinc-300 border border-white/10">
+                  ${game.category}
+                </span>
               </div>
 
-              <!-- Card Body -->
-              <div class="p-4 space-y-2">
+              <div class="p-4 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-extrabold text-white text-base group-hover:text-crimson-400 transition-colors truncate">${game.title}</h3>
-                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/5 text-zinc-400">${game.category}</span>
+                  <h3 class="font-extrabold text-base text-white group-hover:text-crimson-400 transition-colors truncate">${game.title}</h3>
+                  <span class="text-xs font-mono text-amber-400 shrink-0">★ ${game.rating}</span>
                 </div>
                 <p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed">${game.description}</p>
               </div>
             </div>
 
-            <!-- Card Footer Meta -->
-            <div class="px-4 py-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-zinc-500">
-              <span class="flex items-center gap-1 text-zinc-300">
-                <span class="text-crimson-500">★</span> ${game.rating}
-              </span>
-              <span>${game.plays} PLAYS</span>
+            <div class="px-4 py-3 bg-[#101014] border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <span>${game.engine === 'custom-loader' ? 'EXTERNAL URL' : `BEST: <strong class="text-white">${best}</strong>`}</span>
+              <span class="text-crimson-400 font-bold group-hover:translate-x-0.5 transition-transform">PLAY →</span>
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
@@ -849,28 +779,6 @@
       const playable = GAMES_CATALOG.filter(g => g.engine !== 'custom-loader');
       const pick = playable[Math.floor(Math.random() * playable.length)];
       launchGame(pick.id);
-    }
-
-    // =========================================================================
-    // TAB CLOAK FEATURE (DISGUISES TAB AS GOOGLE DRIVE)
-    // =========================================================================
-    function toggleTabCloak() {
-      isCloaked = !isCloaked;
-      const faviconEl = document.getElementById('favicon');
-      const labelEl = document.getElementById('cloakLabel');
-      const btnEl = document.getElementById('cloakBtn');
-
-      if (isCloaked) {
-        document.title = CLOAK_TITLE;
-        faviconEl.href = CLOAK_FAVICON;
-        labelEl.textContent = 'Cloaked (Drive)';
-        btnEl.classList.add('border-emerald-500/40', 'text-emerald-400');
-      } else {
-        document.title = ORIGINAL_TITLE;
-        faviconEl.href = ORIGINAL_FAVICON;
-        labelEl.textContent = 'Cloak Tab';
-        btnEl.classList.remove('border-emerald-500/40', 'text-emerald-400');
-      }
     }
 
     // =========================================================================
@@ -884,6 +792,7 @@
       stopActiveLoop();
 
       const modal = document.getElementById('gameModal');
+      const viewport = document.getElementById('viewportContainer');
       const canvas = document.getElementById('gameCanvas');
       const iframe = document.getElementById('gameIframe');
       const loaderView = document.getElementById('customLoaderView');
@@ -904,12 +813,14 @@
       iframe.src = 'about:blank';
 
       if (game.engine === 'custom-loader') {
+        viewport.classList.add('p-4');
         loaderView.classList.remove('hidden');
         scoreBar.classList.add('hidden');
         restartBtn.classList.add('hidden');
         return;
       }
 
+      viewport.classList.remove('p-4');
       scoreBar.classList.remove('hidden');
       restartBtn.classList.remove('hidden');
       canvas.classList.remove('hidden');
@@ -935,6 +846,7 @@
       err.classList.add('hidden');
 
       document.getElementById('customLoaderView').classList.add('hidden');
+      document.getElementById('viewportContainer').classList.remove('p-4');
       const iframe = document.getElementById('gameIframe');
       iframe.classList.remove('hidden');
       iframe.src = url;
