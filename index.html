@@ -690,14 +690,24 @@
         svgThumb: `<svg viewBox="0 0 200 125" class="w-full h-full object-cover"><rect width="200" height="125" fill="#0d0d10"/><g transform="translate(55, 22)"><rect x="0" y="0" width="26" height="26" rx="4" fill="#1b1b21" stroke="var(--accent)" stroke-width="1.5"/><text x="13" y="18" fill="var(--accent-light)" font-family="monospace" font-weight="bold" font-size="14" text-anchor="middle">1</text><rect x="32" y="0" width="26" height="26" rx="4" fill="var(--accent)"/><circle cx="45" cy="13" r="6" fill="#fff"/><rect x="64" y="0" width="26" height="26" rx="4" fill="#1b1b21" stroke="var(--accent)" stroke-width="1.5"/><text x="77" y="18" fill="#fff" font-family="monospace" font-weight="bold" font-size="14" text-anchor="middle">2</text><rect x="0" y="32" width="26" height="26" rx="4" fill="#27272f"/><rect x="32" y="32" width="26" height="26" rx="4" fill="#27272f"/><rect x="64" y="32" width="26" height="26" rx="4" fill="#27272f"/></g></svg>`
       },
       {
-        id: 'hacker-typer',
-        title: 'Blizz Hacker Typer',
+        id: 'blizz-clicker',
+        title: 'Blizz Core Clicker',
+        category: 'Arcade',
+        tag: 'IDLE',
+        rating: '4.9',
+        description: 'Charge the plasma core, build combos, trigger crits, and prestige for permanent multipliers.',
+        engine: 'core-clicker',
+        svgThumb: `<svg viewBox="0 0 200 125" class="w-full h-full object-cover"><rect width="200" height="125" fill="#0d0d10"/><circle cx="100" cy="62.5" r="34" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="10 6"/><circle cx="100" cy="62.5" r="22" fill="var(--accent)"/><path d="M103 48L89 65h11l-2 13 14-17h-11l2-13z" fill="#ffffff"/></svg>`
+      },
+      {
+        id: 'cyber-code-typer',
+        title: 'Cyber Code Typer',
         category: 'Tools',
         tag: 'SIMULATOR',
         rating: '4.9',
-        description: 'Mash any keys on your keyboard to stream live mainframe kernel exploit code and trigger Access Granted popups.',
-        engine: 'hacker-typer',
-        svgThumb: `<svg viewBox="0 0 200 125" class="w-full h-full object-cover"><rect width="200" height="125" fill="#09090b"/><rect x="18" y="16" width="164" height="93" rx="6" fill="#121216" stroke="var(--accent)" stroke-width="1.5"/><text x="28" y="36" fill="var(--accent-light)" font-family="monospace" font-size="9" font-weight="bold">&gt; ssh root@10.0.0.14</text><text x="28" y="50" fill="#a1a1aa" font-family="monospace" font-size="8">struct group_info *init;</text><text x="28" y="62" fill="#a1a1aa" font-family="monospace" font-size="8">bypass_firewall(0x8F4);</text><rect x="48" y="70" width="104" height="24" rx="4" fill="var(--accent)"/><text x="100" y="85" fill="#ffffff" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle">ACCESS GRANTED</text></svg>`
+        description: 'Mash any keys on your keyboard to stream high-speed futuristic code onto a terminal screen.',
+        engine: 'code-typer',
+        svgThumb: `<svg viewBox="0 0 200 125" class="w-full h-full object-cover"><rect width="200" height="125" fill="#0d0d10"/><rect x="28" y="22" width="144" height="81" rx="8" fill="#141418" stroke="var(--accent)" stroke-width="2"/><text x="42" y="48" fill="var(--accent-light)" font-family="monospace" font-size="11" font-weight="bold">&gt; INIT_STREAM()</text><text x="42" y="66" fill="#a1a1aa" font-family="monospace" font-size="10">01001011 11010010</text><text x="42" y="84" fill="#ffffff" font-family="monospace" font-size="10">STATUS: ONLINE_</text></svg>`
       },
       {
         id: 'custom-embed',
@@ -705,7 +715,7 @@
         category: 'Tools',
         tag: 'CUSTOM URL',
         rating: '5.0',
-        description: 'Load any HTTPS web game or GitHub Pages URL inside the blizz.gg theater frame.',
+        description: 'Load any HTTPS web game or GitHub Pages project URL inside the blizz.gg theater frame.',
         engine: 'custom-loader',
         svgThumb: `<svg viewBox="0 0 200 125" class="w-full h-full object-cover"><rect width="200" height="125" fill="#0d0d10"/><path d="M75 55 L60 70 A15 15 0 0 0 82 92 L95 78" fill="none" stroke="var(--accent-light)" stroke-width="5" stroke-linecap="round"/><path d="M125 70 L140 55 A15 15 0 0 0 118 33 L105 47" fill="none" stroke="var(--accent-light)" stroke-width="5" stroke-linecap="round"/><line x1="85" y1="75" x2="115" y2="45" stroke="#ffffff" stroke-width="4"/></svg>`
       }
@@ -1162,9 +1172,12 @@
       } else if (game.engine === 'minesweeper') {
         hint.textContent = 'Left Click to Reveal • Right Click (or Shift+Click) to Flag';
         runMinesweeper(canvas, ctx);
-      } else if (game.engine === 'hacker-typer') {
-        hint.textContent = 'Mash Any Keys (or Tap) to Type • Press [1] for Access Granted • [2] for Access Denied';
-        runHackerTyper(canvas, ctx);
+      } else if (game.engine === 'core-clicker') {
+        hint.textContent = 'Click / Tap Core or Press Space to Build Combos • Click Upgrades & Prestige';
+        runCoreClicker(canvas, ctx);
+      } else if (game.engine === 'code-typer') {
+        hint.textContent = 'Mash Any Keys on Your Keyboard (or Tap Screen) to Stream Code';
+        runCodeTyper(canvas, ctx);
       }
     }
 
@@ -1172,23 +1185,37 @@
     // 1. CRIMSON DASH ENGINE
     // -------------------------------------------------------------------------
     function runCrimsonDash(canvas, ctx, isOverdrive) {
-      let player = { x: 110, y: 0, size: 32, vy: 0, grounded: false, rot: 0 };
-      let obstacles = [];
+      const colors = getThemeColors();
       let speed = isOverdrive ? 8.5 : 6.2;
+      let gravity = 0.68;
+      let jumpForce = -13.2;
+      let player = { x: 80, y: 0, size: 32, vy: 0, rot: 0, grounded: false };
+      let obstacles = [];
+      let particles = [];
       let score = 0;
-      let frame = 0;
+      let frameCount = 0;
       let gameOver = false;
 
-      const jump = () => {
+      function jump() {
         if (gameOver) {
           restartActiveGame();
           return;
         }
         if (player.grounded) {
-          player.vy = -13.5;
+          player.vy = jumpForce;
           player.grounded = false;
+          for (let i = 0; i < 8; i++) {
+            particles.push({
+              x: player.x,
+              y: player.y + player.size,
+              vx: -Math.random() * 4 - 1,
+              vy: (Math.random() - 0.5) * 4,
+              life: 18,
+              color: colors.light
+            });
+          }
         }
-      };
+      }
 
       const onKey = (e) => {
         if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
@@ -1196,123 +1223,159 @@
           jump();
         }
       };
-      canvas.addEventListener('pointerdown', jump);
+      const onPointer = (e) => {
+        e.preventDefault();
+        jump();
+      };
+
       window.addEventListener('keydown', onKey);
+      canvas.addEventListener('pointerdown', onPointer);
+
       cleanupCurrentGame = () => {
-        canvas.removeEventListener('pointerdown', jump);
         window.removeEventListener('keydown', onKey);
+        canvas.removeEventListener('pointerdown', onPointer);
       };
 
       function loop() {
-        const w = canvas.width;
-        const h = canvas.height;
-        const groundY = h - 60;
-        const colors = getThemeColors();
-
-        ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, w, h);
-
-        // Background Grid
-        ctx.strokeStyle = 'rgba(255,255,255,0.04)';
-        ctx.lineWidth = 1;
-        const offset = (frame * speed * 0.5) % 40;
-        for (let x = -offset; x < w; x += 40) {
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, groundY); ctx.stroke();
-        }
-
-        // Ground
-        ctx.fillStyle = '#141418';
-        ctx.fillRect(0, groundY, w, 60);
-        ctx.strokeStyle = colors.accent;
-        ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(w, groundY); ctx.stroke();
+        const W = canvas.width;
+        const H = canvas.height;
+        const groundY = H - 55;
 
         if (!gameOver) {
-          frame++;
-          speed += isOverdrive ? 0.0025 : 0.0012;
-          if (frame % 6 === 0) {
+          frameCount++;
+          speed += 0.0012;
+          if (frameCount % 6 === 0) {
             score++;
             updateScoreUI(score);
           }
 
-          player.vy += 0.72;
+          player.vy += gravity;
           player.y += player.vy;
+
           if (player.y + player.size >= groundY) {
             player.y = groundY - player.size;
             player.vy = 0;
             player.grounded = true;
-            player.rot = Math.round(player.rot / (Math.PI / 2)) * (Math.PI / 2);
+            player.rot = Math.round(player.rot / 90) * 90;
           } else {
-            player.rot += 0.11;
+            player.rot += 6;
           }
 
-          if (frame % Math.max(42, Math.floor(95 - speed * 4)) === 0) {
+          if (frameCount % Math.max(42, Math.floor(85 - speed * 3)) === 0) {
             const count = Math.random() > 0.65 ? 2 : 1;
             for (let i = 0; i < count; i++) {
-              obstacles.push({ x: w + i * 28, w: 28, h: 36 });
+              obstacles.push({
+                x: W + 30 + i * 28,
+                y: groundY,
+                w: 26,
+                h: 34 + Math.random() * 10
+              });
             }
           }
 
           for (let i = obstacles.length - 1; i >= 0; i--) {
-            const ob = obstacles[i];
-            ob.x -= speed;
-            if (ob.x + ob.w < 0) obstacles.splice(i, 1);
+            const obs = obstacles[i];
+            obs.x -= speed;
 
-            // Collision check
+            const pad = 6;
             if (
-              player.x + 6 < ob.x + ob.w - 6 &&
-              player.x + player.size - 6 > ob.x + 6 &&
-              player.y + player.size - 4 > groundY - ob.h + 8
+              player.x + player.size - pad > obs.x + pad &&
+              player.x + pad < obs.x + obs.w - pad &&
+              player.y + player.size - pad > obs.y - obs.h + pad
             ) {
               gameOver = true;
             }
+            if (obs.x + obs.w < -20) obstacles.splice(i, 1);
           }
         }
 
-        // Draw Obstacles
-        obstacles.forEach(ob => {
+        // Render
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle grid
+        ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+        ctx.lineWidth = 1;
+        for (let gx = (-(frameCount * speed * 0.5) % 40); gx < W; gx += 40) {
+          ctx.beginPath();
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, groundY);
+          ctx.stroke();
+        }
+
+        // Ground
+        ctx.fillStyle = '#141418';
+        ctx.fillRect(0, groundY, W, H - groundY);
+        ctx.strokeStyle = colors.accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(W, groundY);
+        ctx.stroke();
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life--;
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.life / 18);
+          ctx.fillRect(p.x, p.y, 5, 5);
+          ctx.globalAlpha = 1;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        // Spikes
+        for (const obs of obstacles) {
           ctx.fillStyle = colors.accent;
           ctx.beginPath();
-          ctx.moveTo(ob.x, groundY);
-          ctx.lineTo(ob.x + ob.w / 2, groundY - ob.h);
-          ctx.lineTo(ob.x + ob.w, groundY);
+          ctx.moveTo(obs.x, obs.y);
+          ctx.lineTo(obs.x + obs.w / 2, obs.y - obs.h);
+          ctx.lineTo(obs.x + obs.w, obs.y);
           ctx.closePath();
           ctx.fill();
-        });
+        }
 
-        // Draw Player
+        // Player Cube
         ctx.save();
         ctx.translate(player.x + player.size / 2, player.y + player.size / 2);
-        ctx.rotate(player.rot);
+        ctx.rotate((player.rot * Math.PI) / 180);
         ctx.fillStyle = colors.light;
-        ctx.fillRect(-player.size / 2, -player.size / 2, player.size, player.size);
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 2;
-        ctx.strokeRect(-player.size / 2, -player.size / 2, player.size, player.size);
+        ctx.beginPath();
+        ctx.roundRect(-player.size / 2, -player.size / 2, player.size, player.size, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(-7, -7, 5, 5);
+        ctx.fillRect(3, -7, 5, 5);
         ctx.restore();
 
         if (gameOver) {
-          ctx.fillStyle = 'rgba(0,0,0,0.72)';
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(9,9,11,0.78)';
+          ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#ffffff';
-          ctx.font = '900 32px Inter, sans-serif';
+          ctx.font = '900 28px Inter, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('CRASHED!', w / 2, h / 2 - 12);
+          ctx.fillText('CRASHED!', W / 2, H / 2 - 12);
           ctx.fillStyle = colors.light;
-          ctx.font = '600 15px JetBrains Mono, monospace';
-          ctx.fillText('Click or Press Space to Restart', w / 2, h / 2 + 22);
+          ctx.font = '600 14px JetBrains Mono, monospace';
+          ctx.fillText('Press Space or Click to Retry', W / 2, H / 2 + 18);
         }
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
 
     // -------------------------------------------------------------------------
     // 2. REDLINE SNAKE ENGINE
     // -------------------------------------------------------------------------
     function runRedlineSnake(canvas, ctx, isBlitz) {
-      const grid = 22;
+      const colors = getThemeColors();
+      const gridSize = 20;
       let snake = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
       let dir = { x: 1, y: 0 };
       let nextDir = { x: 1, y: 0 };
@@ -1321,15 +1384,16 @@
       let turbo = false;
       let gameOver = false;
       let lastTick = 0;
+      let touchStart = null;
 
-      const placeFood = () => {
-        const cols = Math.max(10, Math.floor(canvas.width / grid));
-        const rows = Math.max(10, Math.floor(canvas.height / grid));
+      function spawnFood() {
+        const cols = Math.max(10, Math.floor(canvas.width / gridSize));
+        const rows = Math.max(8, Math.floor(canvas.height / gridSize));
         food = {
           x: Math.floor(Math.random() * cols),
           y: Math.floor(Math.random() * rows)
         };
-      };
+      }
 
       const onKey = (e) => {
         if (gameOver && (e.code === 'Space' || e.code === 'Enter')) {
@@ -1342,39 +1406,67 @@
         if ((e.code === 'ArrowRight' || e.code === 'KeyD') && dir.x === 0) nextDir = { x: 1, y: 0 };
         if (e.code === 'Space') turbo = true;
       };
-      const onKeyUp = (e) => { if (e.code === 'Space') turbo = false; };
-      const onClick = () => { if (gameOver) restartActiveGame(); };
+      const onKeyUp = (e) => {
+        if (e.code === 'Space') turbo = false;
+      };
+      const onTouchStart = (e) => {
+        if (gameOver) {
+          restartActiveGame();
+          return;
+        }
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      };
+      const onTouchEnd = (e) => {
+        if (!touchStart) return;
+        const dx = e.changedTouches[0].clientX - touchStart.x;
+        const dy = e.changedTouches[0].clientY - touchStart.y;
+        if (Math.abs(dx) > Math.abs(dy)) {
+          if (dx > 20 && dir.x === 0) nextDir = { x: 1, y: 0 };
+          else if (dx < -20 && dir.x === 0) nextDir = { x: -1, y: 0 };
+        } else {
+          if (dy > 20 && dir.y === 0) nextDir = { x: 0, y: 1 };
+          else if (dy < -20 && dir.y === 0) nextDir = { x: 0, y: -1 };
+        }
+        touchStart = null;
+      };
 
       window.addEventListener('keydown', onKey);
       window.addEventListener('keyup', onKeyUp);
-      canvas.addEventListener('pointerdown', onClick);
+      canvas.addEventListener('touchstart', onTouchStart, { passive: true });
+      canvas.addEventListener('touchend', onTouchEnd, { passive: true });
+
       cleanupCurrentGame = () => {
         window.removeEventListener('keydown', onKey);
         window.removeEventListener('keyup', onKeyUp);
-        canvas.removeEventListener('pointerdown', onClick);
+        canvas.removeEventListener('touchstart', onTouchStart);
+        canvas.removeEventListener('touchend', onTouchEnd);
       };
 
       function loop(ts) {
-        const w = canvas.width;
-        const h = canvas.height;
-        const cols = Math.floor(w / grid);
-        const rows = Math.floor(h / grid);
-        const colors = getThemeColors();
-        const interval = turbo ? 45 : (isBlitz ? 65 : 105);
+        const W = canvas.width;
+        const H = canvas.height;
+        const cols = Math.floor(W / gridSize);
+        const rows = Math.floor(H / gridSize);
+        const baseInterval = isBlitz ? 62 : 95;
+        const interval = turbo ? baseInterval * 0.52 : baseInterval;
 
         if (!gameOver && ts - lastTick > interval) {
           lastTick = ts;
           dir = nextDir;
           const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
 
-          if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows || snake.some(s => s.x === head.x && s.y === head.y)) {
+          if (
+            head.x < 0 || head.x >= cols ||
+            head.y < 0 || head.y >= rows ||
+            snake.some(seg => seg.x === head.x && seg.y === head.y)
+          ) {
             gameOver = true;
           } else {
             snake.unshift(head);
             if (head.x === food.x && head.y === food.y) {
-              score += 10;
+              score += isBlitz ? 15 : 10;
               updateScoreUI(score);
-              placeFood();
+              spawnFood();
             } else {
               snake.pop();
             }
@@ -1382,367 +1474,492 @@
         }
 
         ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, W, H);
 
         // Food
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
-        ctx.arc(food.x * grid + grid / 2, food.y * grid + grid / 2, grid / 2.6, 0, Math.PI * 2);
+        ctx.arc(food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2, gridSize / 2.6, 0, Math.PI * 2);
         ctx.fill();
 
         // Snake
         snake.forEach((seg, idx) => {
           ctx.fillStyle = idx === 0 ? colors.light : colors.accent;
-          ctx.fillRect(seg.x * grid + 2, seg.y * grid + 2, grid - 4, grid - 4);
+          ctx.beginPath();
+          ctx.roundRect(seg.x * gridSize + 2, seg.y * gridSize + 2, gridSize - 4, gridSize - 4, 5);
+          ctx.fill();
         });
 
         if (gameOver) {
-          ctx.fillStyle = 'rgba(0,0,0,0.75)';
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(9,9,11,0.78)';
+          ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#ffffff';
-          ctx.font = '900 30px Inter, sans-serif';
+          ctx.font = '900 28px Inter, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('GAME OVER', w / 2, h / 2 - 10);
+          ctx.fillText('SIGNAL LOST', W / 2, H / 2 - 12);
           ctx.fillStyle = colors.light;
           ctx.font = '600 14px JetBrains Mono, monospace';
-          ctx.fillText('Click or Press Space to Play Again', w / 2, h / 2 + 20);
+          ctx.fillText('Press Space / Tap to Restart', W / 2, H / 2 + 18);
         }
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      requestAnimationFrame(loop);
+      animationFrameId = requestAnimationFrame(loop);
     }
 
     // -------------------------------------------------------------------------
     // 3. CYBER PONG ENGINE
     // -------------------------------------------------------------------------
     function runCyberPong(canvas, ctx) {
-      let playerY = canvas.height / 2 - 45;
-      let aiY = canvas.height / 2 - 45;
-      const paddleH = 90, paddleW = 12;
-      let ball = { x: canvas.width / 2, y: canvas.height / 2, vx: 6, vy: 4, r: 8 };
+      const colors = getThemeColors();
+      const paddleW = 12;
+      const paddleH = 85;
+      let playerY = canvas.height / 2 - paddleH / 2;
+      let aiY = canvas.height / 2 - paddleH / 2;
+      let ball = { x: canvas.width / 2, y: canvas.height / 2, vx: 5.5, vy: 3.5, r: 8 };
       let score = 0;
+      let keys = {};
+
+      function resetBall(dirX) {
+        ball.x = canvas.width / 2;
+        ball.y = canvas.height / 2;
+        ball.vx = dirX * 5.8;
+        ball.vy = (Math.random() - 0.5) * 7;
+      }
 
       const onMove = (e) => {
         const rect = canvas.getBoundingClientRect();
         const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        playerY = Math.max(0, Math.min(canvas.height - paddleH, clientY - rect.top - paddleH / 2));
+        playerY = clientY - rect.top - paddleH / 2;
       };
+      const onKeyDown = (e) => { keys[e.code] = true; };
+      const onKeyUp = (e) => { keys[e.code] = false; };
+
       canvas.addEventListener('mousemove', onMove);
       canvas.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+
       cleanupCurrentGame = () => {
         canvas.removeEventListener('mousemove', onMove);
         canvas.removeEventListener('touchmove', onMove);
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('keyup', onKeyUp);
       };
 
       function loop() {
-        const w = canvas.width;
-        const h = canvas.height;
-        const colors = getThemeColors();
+        const W = canvas.width;
+        const H = canvas.height;
 
-        ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, w, h);
-
-        // Center dashed line
-        ctx.setLineDash([8, 8]);
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-        ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
-        ctx.setLineDash([]);
-
-        ball.x += ball.vx;
-        ball.y += ball.vy;
-
-        if (ball.y - ball.r < 0 || ball.y + ball.r > h) ball.vy *= -1;
+        if (keys['KeyW'] || keys['ArrowUp']) playerY -= 7;
+        if (keys['KeyS'] || keys['ArrowDown']) playerY += 7;
+        playerY = Math.max(0, Math.min(H - paddleH, playerY));
 
         // AI tracking
         const aiCenter = aiY + paddleH / 2;
         if (aiCenter < ball.y - 12) aiY += 4.6;
         else if (aiCenter > ball.y + 12) aiY -= 4.6;
-        aiY = Math.max(0, Math.min(h - paddleH, aiY));
+        aiY = Math.max(0, Math.min(H - paddleH, aiY));
 
-        // Player Paddle hit
-        if (ball.x - ball.r < 28 && ball.y > playerY && ball.y < playerY + paddleH && ball.vx < 0) {
-          ball.vx = Math.min(13, Math.abs(ball.vx) + 0.4);
-          score++;
+        ball.x += ball.vx;
+        ball.y += ball.vy;
+
+        if (ball.y - ball.r <= 0 || ball.y + ball.r >= H) {
+          ball.vy *= -1;
+        }
+
+        // Player paddle collision
+        if (
+          ball.x - ball.r <= 28 + paddleW &&
+          ball.x + ball.r >= 28 &&
+          ball.y >= playerY &&
+          ball.y <= playerY + paddleH &&
+          ball.vx < 0
+        ) {
+          ball.vx = Math.min(13, Math.abs(ball.vx) * 1.06);
+          const offset = (ball.y - (playerY + paddleH / 2)) / (paddleH / 2);
+          ball.vy = offset * 6.5;
+          score += 10;
           updateScoreUI(score);
         }
 
-        // AI Paddle hit
-        if (ball.x + ball.r > w - 28 && ball.y > aiY && ball.y < aiY + paddleH && ball.vx > 0) {
+        // AI paddle collision
+        if (
+          ball.x + ball.r >= W - 28 - paddleW &&
+          ball.x - ball.r <= W - 28 &&
+          ball.y >= aiY &&
+          ball.y <= aiY + paddleH &&
+          ball.vx > 0
+        ) {
           ball.vx = -Math.abs(ball.vx);
         }
 
-        // Reset on miss
-        if (ball.x < 0 || ball.x > w) {
-          if (ball.x > w) { score += 5; updateScoreUI(score); }
-          ball = { x: w / 2, y: h / 2, vx: ball.x < 0 ? 6 : -6, vy: (Math.random() - 0.5) * 8, r: 8 };
+        if (ball.x < 0) {
+          score = 0;
+          updateScoreUI(0);
+          resetBall(1);
+        } else if (ball.x > W) {
+          score += 50;
+          updateScoreUI(score);
+          resetBall(-1);
         }
 
-        // Render paddles & ball
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, W, H);
+
+        // Center dashed line
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 0);
+        ctx.lineTo(W / 2, H);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Paddles & Ball
         ctx.fillStyle = colors.accent;
-        ctx.fillRect(16, playerY, paddleW, paddleH);
+        ctx.beginPath();
+        ctx.roundRect(28, playerY, paddleW, paddleH, 6);
+        ctx.fill();
+
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(w - 28, aiY, paddleW, paddleH);
+        ctx.beginPath();
+        ctx.roundRect(W - 28 - paddleW, aiY, paddleW, paddleH, 6);
+        ctx.fill();
 
         ctx.fillStyle = colors.light;
-        ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fill();
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
 
     // -------------------------------------------------------------------------
-    // 4. BRICK BREAKER ENGINE
+    // 4. BRICK BREAKER X ENGINE
     // -------------------------------------------------------------------------
     function runBrickBreaker(canvas, ctx, isMatrix) {
-      let paddleX = canvas.width / 2 - 55;
-      const paddleW = 110, paddleH = 12;
-      let ball = { x: canvas.width / 2, y: canvas.height - 60, vx: 5, vy: -5, r: 7 };
-      let score = 0;
+      const colors = getThemeColors();
       const rows = isMatrix ? 5 : 4;
       const cols = 8;
-      let bricks = [];
+      let paddleW = 105;
+      const paddleH = 12;
+      let paddleX = canvas.width / 2 - paddleW / 2;
+      let ball = { x: canvas.width / 2, y: canvas.height - 60, vx: 4.5, vy: -4.8, r: 8 };
+      let score = 0;
+      let gameOver = false;
+      let keys = {};
 
-      const buildBricks = () => {
+      let bricks = [];
+      function buildBricks() {
         bricks = [];
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
-            bricks.push({ r, c, hp: isMatrix && r < 2 ? 2 : 1 });
+            bricks.push({
+              r,
+              c,
+              hp: isMatrix && r < 2 ? 2 : 1
+            });
           }
         }
-      };
+      }
       buildBricks();
 
       const onMove = (e) => {
         const rect = canvas.getBoundingClientRect();
         const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        paddleX = Math.max(0, Math.min(canvas.width - paddleW, clientX - rect.left - paddleW / 2));
+        paddleX = clientX - rect.left - paddleW / 2;
       };
+      const onKeyDown = (e) => {
+        keys[e.code] = true;
+        if (gameOver && e.code === 'Space') restartActiveGame();
+      };
+      const onKeyUp = (e) => { keys[e.code] = false; };
+
       canvas.addEventListener('mousemove', onMove);
       canvas.addEventListener('touchmove', onMove, { passive: true });
+      window.addEventListener('keydown', onKeyDown);
+      window.addEventListener('keyup', onKeyUp);
+
       cleanupCurrentGame = () => {
         canvas.removeEventListener('mousemove', onMove);
         canvas.removeEventListener('touchmove', onMove);
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('keyup', onKeyUp);
       };
 
       function loop() {
-        const w = canvas.width;
-        const h = canvas.height;
-        const colors = getThemeColors();
-        const pad = 10;
-        const brickW = (w - pad * (cols + 1)) / cols;
-        const brickH = 22;
+        const W = canvas.width;
+        const H = canvas.height;
+        const pad = 8;
+        const brickW = (W - pad * (cols + 1)) / cols;
+        const brickH = 20;
 
-        ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, w, h);
+        if (!gameOver) {
+          if (keys['ArrowLeft'] || keys['KeyA']) paddleX -= 8;
+          if (keys['ArrowRight'] || keys['KeyD']) paddleX += 8;
+          paddleX = Math.max(0, Math.min(W - paddleW, paddleX));
 
-        ball.x += ball.vx;
-        ball.y += ball.vy;
+          ball.x += ball.vx;
+          ball.y += ball.vy;
 
-        if (ball.x - ball.r < 0 || ball.x + ball.r > w) ball.vx *= -1;
-        if (ball.y - ball.r < 0) ball.vy *= -1;
+          if (ball.x - ball.r <= 0 || ball.x + ball.r >= W) ball.vx *= -1;
+          if (ball.y - ball.r <= 0) ball.vy *= -1;
 
-        // Paddle bounce
-        if (ball.y + ball.r > h - 32 && ball.y - ball.r < h - 20 && ball.x > paddleX && ball.x < paddleX + paddleW && ball.vy > 0) {
-          const hitOffset = (ball.x - (paddleX + paddleW / 2)) / (paddleW / 2);
-          ball.vx = hitOffset * 7;
-          ball.vy = -Math.abs(ball.vy);
-        }
-
-        if (ball.y > h) {
-          ball = { x: w / 2, y: h - 60, vx: 5, vy: -5, r: 7 };
-        }
-
-        // Bricks collision & render
-        for (let i = bricks.length - 1; i >= 0; i--) {
-          const b = bricks[i];
-          const bx = pad + b.c * (brickW + pad);
-          const by = 40 + b.r * (brickH + pad);
-
-          if (ball.x + ball.r > bx && ball.x - ball.r < bx + brickW && ball.y + ball.r > by && ball.y - ball.r < by + brickH) {
-            ball.vy *= -1;
-            b.hp--;
-            score += 15;
-            updateScoreUI(score);
-            if (b.hp <= 0) bricks.splice(i, 1);
-            continue;
+          // Paddle bounce
+          if (
+            ball.y + ball.r >= H - 28 &&
+            ball.y - ball.r <= H - 28 + paddleH &&
+            ball.x >= paddleX &&
+            ball.x <= paddleX + paddleW &&
+            ball.vy > 0
+          ) {
+            const hitPos = (ball.x - (paddleX + paddleW / 2)) / (paddleW / 2);
+            ball.vx = hitPos * 6.5;
+            ball.vy = -Math.abs(ball.vy);
           }
 
-          ctx.fillStyle = b.hp > 1 ? colors.light : colors.accent;
-          ctx.fillRect(bx, by, brickW, brickH);
+          // Brick collision
+          for (let i = bricks.length - 1; i >= 0; i--) {
+            const b = bricks[i];
+            const bx = pad + b.c * (brickW + pad);
+            const by = 40 + b.r * (brickH + pad);
+            if (
+              ball.x + ball.r > bx &&
+              ball.x - ball.r < bx + brickW &&
+              ball.y + ball.r > by &&
+              ball.y - ball.r < by + brickH
+            ) {
+              ball.vy *= -1;
+              b.hp--;
+              score += 15;
+              updateScoreUI(score);
+              if (b.hp <= 0) bricks.splice(i, 1);
+              break;
+            }
+          }
+
+          if (bricks.length === 0) {
+            buildBricks();
+            ball.vy *= 1.08;
+          }
+
+          if (ball.y > H + 20) {
+            gameOver = true;
+          }
         }
 
-        if (bricks.length === 0) buildBricks();
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, W, H);
 
+        // Render Bricks
+        for (const b of bricks) {
+          const bx = pad + b.c * (brickW + pad);
+          const by = 40 + b.r * (brickH + pad);
+          ctx.fillStyle = b.hp > 1 ? '#ffffff' : (b.r % 2 === 0 ? colors.accent : colors.dark);
+          ctx.beginPath();
+          ctx.roundRect(bx, by, brickW, brickH, 4);
+          ctx.fill();
+        }
+
+        // Paddle
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(paddleX, h - 32, paddleW, paddleH);
+        ctx.beginPath();
+        ctx.roundRect(paddleX, H - 28, paddleW, paddleH, 6);
+        ctx.fill();
 
+        // Ball
         ctx.fillStyle = colors.light;
-        ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (gameOver) {
+          ctx.fillStyle = 'rgba(9,9,11,0.78)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 28px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('OUT OF BOUNDS', W / 2, H / 2 - 12);
+          ctx.fillStyle = colors.light;
+          ctx.font = '600 14px JetBrains Mono, monospace';
+          ctx.fillText('Press Space or Restart to Play Again', W / 2, H / 2 + 18);
+        }
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
 
     // -------------------------------------------------------------------------
     // 5. REACTION REFLEX TRAINER ENGINE
     // -------------------------------------------------------------------------
     function runReactionReflex(canvas, ctx, isMicro) {
-      let target = { x: canvas.width / 2, y: canvas.height / 2, r: isMicro ? 18 : 30, spawnedAt: performance.now() };
+      const colors = getThemeColors();
+      const targetR = isMicro ? 18 : 30;
+      let target = { x: canvas.width / 2, y: canvas.height / 2 };
+      let spawnTime = performance.now();
+      let lastReactionMs = 0;
       let score = 0;
-      let lastMs = 0;
 
-      const spawnTarget = () => {
-        const margin = 50;
-        target = {
-          x: margin + Math.random() * Math.max(60, canvas.width - margin * 2),
-          y: margin + Math.random() * Math.max(60, canvas.height - margin * 2),
-          r: isMicro ? 18 : 30,
-          spawnedAt: performance.now()
-        };
-      };
+      function relocateTarget() {
+        const margin = targetR + 24;
+        target.x = margin + Math.random() * Math.max(40, canvas.width - margin * 2);
+        target.y = margin + Math.random() * Math.max(40, canvas.height - margin * 2);
+        spawnTime = performance.now();
+      }
 
-      const onHit = (e) => {
+      const onPointer = (e) => {
         const rect = canvas.getBoundingClientRect();
-        const cx = (e.clientX || (e.touches && e.touches[0].clientX)) - rect.left;
-        const cy = (e.clientY || (e.touches && e.touches[0].clientY)) - rect.top;
-        const dist = Math.hypot(cx - target.x, cy - target.y);
-        if (dist <= target.r + 8) {
-          lastMs = Math.round(performance.now() - target.spawnedAt);
-          score++;
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const dist = Math.hypot(px - target.x, py - target.y);
+
+        if (dist <= targetR + 6) {
+          lastReactionMs = Math.max(1, Math.round(performance.now() - spawnTime));
+          const bonus = Math.max(10, Math.round(1000 / Math.max(120, lastReactionMs) * 25));
+          score += bonus;
           updateScoreUI(score);
-          spawnTarget();
+          relocateTarget();
         }
       };
 
-      canvas.addEventListener('pointerdown', onHit);
-      cleanupCurrentGame = () => canvas.removeEventListener('pointerdown', onHit);
+      canvas.addEventListener('pointerdown', onPointer);
+      cleanupCurrentGame = () => {
+        canvas.removeEventListener('pointerdown', onPointer);
+      };
 
       function loop() {
-        const w = canvas.width;
-        const h = canvas.height;
-        const colors = getThemeColors();
+        const W = canvas.width;
+        const H = canvas.height;
 
         ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, W, H);
 
-        if (lastMs > 0) {
-          ctx.fillStyle = 'rgba(255,255,255,0.45)';
-          ctx.font = '700 14px JetBrains Mono, monospace';
-          ctx.textAlign = 'left';
-          ctx.fillText(`LAST REACTION: ${lastMs}ms`, 20, 32);
-        }
+        // Crosshair lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(target.x, 0);
+        ctx.lineTo(target.x, H);
+        ctx.moveTo(0, target.y);
+        ctx.lineTo(W, target.y);
+        ctx.stroke();
 
-        // Outer ring
+        // Target Ring
         ctx.strokeStyle = colors.accent;
         ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, targetR, 0, Math.PI * 2);
+        ctx.stroke();
 
-        // Inner bullseye
         ctx.fillStyle = colors.light;
-        ctx.beginPath(); ctx.arc(target.x, target.y, target.r * 0.45, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, targetR * 0.48, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Reaction Readout
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = '700 13px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(
+          lastReactionMs > 0 ? `LAST REACTION: ${lastReactionMs} ms` : 'CLICK THE TARGET TO BEGIN',
+          20,
+          30
+        );
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
 
     // -------------------------------------------------------------------------
     // 6. CRIMSON 2048 ENGINE
     // -------------------------------------------------------------------------
     function runGame2048(canvas, ctx) {
-      let board = Array.from({ length: 4 }, () => Array(4).fill(0));
+      const colors = getThemeColors();
+      let grid = Array.from({ length: 4 }, () => Array(4).fill(0));
       let score = 0;
       let gameOver = false;
       let touchStart = null;
 
-      const addRandomTile = () => {
+      function addRandomTile() {
         const empty = [];
         for (let r = 0; r < 4; r++) {
           for (let c = 0; c < 4; c++) {
-            if (board[r][c] === 0) empty.push({ r, c });
+            if (grid[r][c] === 0) empty.push({ r, c });
           }
         }
         if (empty.length > 0) {
-          const spot = empty[Math.floor(Math.random() * empty.length)];
-          board[spot.r][spot.c] = Math.random() < 0.9 ? 2 : 4;
+          const pick = empty[Math.floor(Math.random() * empty.length)];
+          grid[pick.r][pick.c] = Math.random() < 0.9 ? 2 : 4;
         }
-      };
+      }
 
-      const checkGameOver = () => {
+      function slideRow(row) {
+        let arr = row.filter(v => v !== 0);
+        for (let i = 0; i < arr.length - 1; i++) {
+          if (arr[i] === arr[i + 1]) {
+            arr[i] *= 2;
+            score += arr[i];
+            arr.splice(i + 1, 1);
+          }
+        }
+        while (arr.length < 4) arr.push(0);
+        return arr;
+      }
+
+      function checkMovesAvailable() {
         for (let r = 0; r < 4; r++) {
           for (let c = 0; c < 4; c++) {
-            if (board[r][c] === 0) return false;
-            if (c < 3 && board[r][c] === board[r][c + 1]) return false;
-            if (r < 3 && board[r][c] === board[r + 1][c]) return false;
+            if (grid[r][c] === 0) return true;
+            if (c < 3 && grid[r][c] === grid[r][c + 1]) return true;
+            if (r < 3 && grid[r][c] === grid[r + 1][c]) return true;
           }
         }
-        return true;
-      };
+        return false;
+      }
 
-      const slideRow = (row) => {
-        const filtered = row.filter(v => v !== 0);
-        const merged = [];
-        for (let i = 0; i < filtered.length; i++) {
-          if (i + 1 < filtered.length && filtered[i] === filtered[i + 1]) {
-            const val = filtered[i] * 2;
-            merged.push(val);
-            score += val;
-            i++;
-          } else {
-            merged.push(filtered[i]);
-          }
-        }
-        while (merged.length < 4) merged.push(0);
-        return merged;
-      };
-
-      const move = (dir) => {
+      function move(dir) {
         if (gameOver) return;
-        const prev = JSON.stringify(board);
+        const prev = JSON.stringify(grid);
 
         if (dir === 'left') {
-          for (let r = 0; r < 4; r++) board[r] = slideRow(board[r]);
+          for (let r = 0; r < 4; r++) grid[r] = slideRow(grid[r]);
         } else if (dir === 'right') {
-          for (let r = 0; r < 4; r++) board[r] = slideRow([...board[r]].reverse()).reverse();
+          for (let r = 0; r < 4; r++) grid[r] = slideRow([...grid[r]].reverse()).reverse();
         } else if (dir === 'up') {
           for (let c = 0; c < 4; c++) {
-            const col = [board[0][c], board[1][c], board[2][c], board[3][c]];
-            const res = slideRow(col);
-            for (let r = 0; r < 4; r++) board[r][c] = res[r];
+            const col = [grid[0][c], grid[1][c], grid[2][c], grid[3][c]];
+            const merged = slideRow(col);
+            for (let r = 0; r < 4; r++) grid[r][c] = merged[r];
           }
         } else if (dir === 'down') {
           for (let c = 0; c < 4; c++) {
-            const col = [board[3][c], board[2][c], board[1][c], board[0][c]];
-            const res = slideRow(col).reverse();
-            for (let r = 0; r < 4; r++) board[r][c] = res[r];
+            const col = [grid[3][c], grid[2][c], grid[1][c], grid[0][c]];
+            const merged = slideRow(col);
+            for (let r = 0; r < 4; r++) grid[3 - r][c] = merged[r];
           }
         }
 
-        if (JSON.stringify(board) !== prev) {
-          updateScoreUI(score);
+        if (JSON.stringify(grid) !== prev) {
           addRandomTile();
-          if (checkGameOver()) gameOver = true;
+          updateScoreUI(score);
+          if (!checkMovesAvailable()) gameOver = true;
         }
-      };
+      }
 
       addRandomTile();
       addRandomTile();
 
       const onKey = (e) => {
-        if (gameOver && (e.code === 'Space' || e.code === 'Enter')) {
-          restartActiveGame();
-          return;
-        }
-        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
-        if (e.code === 'ArrowLeft' || e.code === 'KeyA') move('left');
-        if (e.code === 'ArrowRight' || e.code === 'KeyD') move('right');
-        if (e.code === 'ArrowUp' || e.code === 'KeyW') move('up');
-        if (e.code === 'ArrowDown' || e.code === 'KeyS') move('down');
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') { e.preventDefault(); move('left'); }
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') { e.preventDefault(); move('right'); }
+        if (e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); move('up'); }
+        if (e.code === 'ArrowDown' || e.code === 'KeyS') { e.preventDefault(); move('down'); }
       };
-
       const onTouchStart = (e) => {
         touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       };
@@ -1750,9 +1967,12 @@
         if (!touchStart) return;
         const dx = e.changedTouches[0].clientX - touchStart.x;
         const dy = e.changedTouches[0].clientY - touchStart.y;
-        if (Math.max(Math.abs(dx), Math.abs(dy)) > 25) {
-          if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? 'right' : 'left');
-          else move(dy > 0 ? 'down' : 'up');
+        if (Math.abs(dx) > Math.abs(dy)) {
+          if (dx > 24) move('right');
+          else if (dx < -24) move('left');
+        } else {
+          if (dy > 24) move('down');
+          else if (dy < -24) move('up');
         }
         touchStart = null;
       };
@@ -1760,57 +1980,53 @@
       window.addEventListener('keydown', onKey);
       canvas.addEventListener('touchstart', onTouchStart, { passive: true });
       canvas.addEventListener('touchend', onTouchEnd, { passive: true });
+
       cleanupCurrentGame = () => {
         window.removeEventListener('keydown', onKey);
         canvas.removeEventListener('touchstart', onTouchStart);
         canvas.removeEventListener('touchend', onTouchEnd);
       };
 
+      function getTileColor(val) {
+        if (val === 0) return '#18181f';
+        if (val === 2) return '#272732';
+        if (val === 4) return '#353545';
+        if (val <= 16) return colors.dark;
+        if (val <= 128) return colors.accent;
+        return colors.light;
+      }
+
       function loop() {
-        const w = canvas.width;
-        const h = canvas.height;
-        const colors = getThemeColors();
-
+        const W = canvas.width;
+        const H = canvas.height;
         ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, W, H);
 
-        const boardSize = Math.min(w, h) - 40;
-        const startX = (w - boardSize) / 2;
-        const startY = (h - boardSize) / 2;
+        const boardSize = Math.min(W - 40, H - 40, 360);
+        const startX = (W - boardSize) / 2;
+        const startY = (H - boardSize) / 2;
         const gap = 10;
         const cellSize = (boardSize - gap * 5) / 4;
 
-        ctx.fillStyle = '#141418';
+        ctx.fillStyle = '#121217';
         ctx.beginPath();
         ctx.roundRect(startX, startY, boardSize, boardSize, 14);
         ctx.fill();
 
         for (let r = 0; r < 4; r++) {
           for (let c = 0; c < 4; c++) {
-            const val = board[r][c];
+            const val = grid[r][c];
             const x = startX + gap + c * (cellSize + gap);
             const y = startY + gap + r * (cellSize + gap);
 
-            if (val === 0) {
-              ctx.fillStyle = '#1d1d24';
-            } else if (val <= 4) {
-              ctx.fillStyle = '#272732';
-            } else if (val <= 32) {
-              ctx.fillStyle = colors.dark;
-            } else if (val <= 256) {
-              ctx.fillStyle = colors.accent;
-            } else {
-              ctx.fillStyle = colors.light;
-            }
-
+            ctx.fillStyle = getTileColor(val);
             ctx.beginPath();
-            ctx.roundRect(x, y, cellSize, cellSize, 10);
+            ctx.roundRect(x, y, cellSize, cellSize, 8);
             ctx.fill();
 
             if (val > 0) {
-              ctx.fillStyle = val >= 512 ? '#09090b' : '#ffffff';
-              const fontSize = val >= 1024 ? cellSize * 0.28 : cellSize * 0.36;
-              ctx.font = `900 ${Math.floor(fontSize)}px JetBrains Mono, monospace`;
+              ctx.fillStyle = val >= 256 ? '#09090b' : '#ffffff';
+              ctx.font = `900 ${val >= 1024 ? 18 : 24}px JetBrains Mono, monospace`;
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillText(val.toString(), x + cellSize / 2, y + cellSize / 2);
@@ -1819,408 +2035,677 @@
         }
 
         if (gameOver) {
-          ctx.fillStyle = 'rgba(0,0,0,0.78)';
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(9,9,11,0.82)';
+          ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#ffffff';
-          ctx.font = '900 30px Inter, sans-serif';
+          ctx.font = '900 26px Inter, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('NO MORE MOVES', w / 2, h / 2 - 12);
+          ctx.fillText('NO MOVES LEFT', W / 2, H / 2 - 10);
           ctx.fillStyle = colors.light;
-          ctx.font = '600 14px JetBrains Mono, monospace';
-          ctx.fillText('Click Restart or Press Space to Try Again', w / 2, h / 2 + 20);
+          ctx.font = '600 13px JetBrains Mono, monospace';
+          ctx.fillText('Click Restart above to play again', W / 2, H / 2 + 18);
         }
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
 
     // -------------------------------------------------------------------------
     // 7. NEON MINESWEEPER ENGINE
     // -------------------------------------------------------------------------
     function runMinesweeper(canvas, ctx) {
-      const rows = 9, cols = 12, totalMines = 16;
-      let grid = [];
+      const colors = getThemeColors();
+      const rows = 9;
+      const cols = 12;
+      const mineCount = 15;
+      let board = [];
       let revealedCount = 0;
       let gameOver = false;
       let won = false;
 
       for (let r = 0; r < rows; r++) {
-        grid[r] = [];
+        board[r] = [];
         for (let c = 0; c < cols; c++) {
-          grid[r][c] = { mine: false, revealed: false, flagged: false, count: 0 };
+          board[r][c] = { mine: false, revealed: false, flagged: false, count: 0 };
         }
       }
 
       let placed = 0;
-      while (placed < totalMines) {
-        const r = Math.floor(Math.random() * rows);
-        const c = Math.floor(Math.random() * cols);
-        if (!grid[r][c].mine) {
-          grid[r][c].mine = true;
+      while (placed < mineCount) {
+        const rr = Math.floor(Math.random() * rows);
+        const cc = Math.floor(Math.random() * cols);
+        if (!board[rr][cc].mine) {
+          board[rr][cc].mine = true;
           placed++;
         }
       }
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          if (grid[r][c].mine) continue;
-          let count = 0;
+          let cnt = 0;
           for (let dr = -1; dr <= 1; dr++) {
             for (let dc = -1; dc <= 1; dc++) {
-              const nr = r + dr, nc = c + dc;
-              if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc].mine) count++;
+              const nr = r + dr;
+              const nc = c + dc;
+              if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && board[nr][nc].mine) cnt++;
             }
           }
-          grid[r][c].count = count;
+          board[r][c].count = cnt;
         }
       }
 
-      const revealCell = (r, c) => {
+      function reveal(r, c) {
         if (r < 0 || r >= rows || c < 0 || c >= cols) return;
-        const cell = grid[r][c];
+        const cell = board[r][c];
         if (cell.revealed || cell.flagged) return;
         cell.revealed = true;
-        if (cell.mine) {
-          gameOver = true;
-          grid.forEach(row => row.forEach(item => { if (item.mine) item.revealed = true; }));
-          return;
-        }
         revealedCount++;
         updateScoreUI(revealedCount * 10);
-        if (revealedCount === rows * cols - totalMines) {
-          won = true;
+
+        if (cell.mine) {
           gameOver = true;
-          updateScoreUI(revealedCount * 10 + 200);
+          return;
         }
         if (cell.count === 0) {
           for (let dr = -1; dr <= 1; dr++) {
-            for (let dc = -1; dc <= 1; dc++) revealCell(r + dr, c + dc);
+            for (let dc = -1; dc <= 1; dc++) {
+              reveal(r + dr, c + dc);
+            }
           }
         }
-      };
-
-      const getLayout = () => {
-        const w = canvas.width;
-        const h = canvas.height;
-        const cellSize = Math.floor(Math.min((w - 40) / cols, (h - 40) / rows));
-        const startX = (w - cellSize * cols) / 2;
-        const startY = (h - cellSize * rows) / 2;
-        return { cellSize, startX, startY };
-      };
-
-      const onMouseDown = (e) => {
-        e.preventDefault();
-        if (gameOver) {
-          restartActiveGame();
-          return;
+        if (revealedCount === rows * cols - mineCount) {
+          won = true;
+          gameOver = true;
         }
+      }
+
+      function getCellCoords(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
-        const mx = e.clientX - rect.left;
-        const my = e.clientY - rect.top;
-        const { cellSize, startX, startY } = getLayout();
-        const c = Math.floor((mx - startX) / cellSize);
-        const r = Math.floor((my - startY) / cellSize);
-        if (r >= 0 && r < rows && c >= 0 && c < cols) {
-          if (e.button === 2 || e.shiftKey) {
-            if (!grid[r][c].revealed) grid[r][c].flagged = !grid[r][c].flagged;
-          } else {
-            revealCell(r, c);
-          }
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        const cellSize = Math.min(Math.floor((canvas.width - 40) / cols), Math.floor((canvas.height - 40) / rows), 38);
+        const startX = (canvas.width - cellSize * cols) / 2;
+        const startY = (canvas.height - cellSize * rows) / 2;
+        const c = Math.floor((px - startX) / cellSize);
+        const r = Math.floor((py - startY) / cellSize);
+        if (r >= 0 && r < rows && c >= 0 && c < cols) return { r, c };
+        return null;
+      }
+
+      const onClick = (e) => {
+        if (gameOver) return;
+        const pos = getCellCoords(e.clientX, e.clientY);
+        if (!pos) return;
+        if (e.shiftKey) {
+          if (!board[pos.r][pos.c].revealed) board[pos.r][pos.c].flagged = !board[pos.r][pos.c].flagged;
+        } else {
+          reveal(pos.r, pos.c);
         }
       };
-      const onContextMenu = (e) => e.preventDefault();
 
-      canvas.addEventListener('mousedown', onMouseDown);
+      const onContextMenu = (e) => {
+        e.preventDefault();
+        if (gameOver) return;
+        const pos = getCellCoords(e.clientX, e.clientY);
+        if (pos && !board[pos.r][pos.c].revealed) {
+          board[pos.r][pos.c].flagged = !board[pos.r][pos.c].flagged;
+        }
+      };
+
+      canvas.addEventListener('click', onClick);
       canvas.addEventListener('contextmenu', onContextMenu);
+
       cleanupCurrentGame = () => {
-        canvas.removeEventListener('mousedown', onMouseDown);
+        canvas.removeEventListener('click', onClick);
         canvas.removeEventListener('contextmenu', onContextMenu);
       };
 
       function loop() {
-        const w = canvas.width;
-        const h = canvas.height;
-        const colors = getThemeColors();
-        const { cellSize, startX, startY } = getLayout();
-
+        const W = canvas.width;
+        const H = canvas.height;
         ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillRect(0, 0, W, H);
+
+        const cellSize = Math.min(Math.floor((W - 40) / cols), Math.floor((H - 40) / rows), 38);
+        const startX = (W - cellSize * cols) / 2;
+        const startY = (H - cellSize * rows) / 2;
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
-            const cell = grid[r][c];
-            const x = startX + c * cellSize + 2;
-            const y = startY + r * cellSize + 2;
-            const size = cellSize - 4;
+            const cell = board[r][c];
+            const x = startX + c * cellSize;
+            const y = startY + r * cellSize;
 
-            if (!cell.revealed) {
-              ctx.fillStyle = '#1e1e26';
-              ctx.beginPath(); ctx.roundRect(x, y, size, size, 6); ctx.fill();
-              if (cell.flagged) {
+            ctx.fillStyle = cell.revealed ? '#141418' : '#22222b';
+            ctx.beginPath();
+            ctx.roundRect(x + 2, y + 2, cellSize - 4, cellSize - 4, 5);
+            ctx.fill();
+
+            if (cell.revealed) {
+              if (cell.mine) {
                 ctx.fillStyle = colors.accent;
-                ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size * 0.24, 0, Math.PI * 2); ctx.fill();
-              }
-            } else if (cell.mine) {
-              ctx.fillStyle = colors.accent;
-              ctx.beginPath(); ctx.roundRect(x, y, size, size, 6); ctx.fill();
-              ctx.fillStyle = '#ffffff';
-              ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size * 0.26, 0, Math.PI * 2); ctx.fill();
-            } else {
-              ctx.fillStyle = '#121216';
-              ctx.beginPath(); ctx.roundRect(x, y, size, size, 6); ctx.fill();
-              if (cell.count > 0) {
+                ctx.beginPath();
+                ctx.arc(x + cellSize / 2, y + cellSize / 2, cellSize * 0.25, 0, Math.PI * 2);
+                ctx.fill();
+              } else if (cell.count > 0) {
                 ctx.fillStyle = cell.count === 1 ? colors.light : '#ffffff';
-                ctx.font = `800 ${Math.floor(size * 0.48)}px JetBrains Mono, monospace`;
+                ctx.font = '800 14px JetBrains Mono, monospace';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(cell.count.toString(), x + size / 2, y + size / 2);
+                ctx.fillText(cell.count.toString(), x + cellSize / 2, y + cellSize / 2);
               }
+            } else if (cell.flagged) {
+              ctx.fillStyle = colors.accent;
+              ctx.font = '800 14px JetBrains Mono, monospace';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText('⚑', x + cellSize / 2, y + cellSize / 2);
             }
           }
         }
 
         if (gameOver) {
-          ctx.fillStyle = 'rgba(0,0,0,0.72)';
-          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = 'rgba(9,9,11,0.8)';
+          ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#ffffff';
-          ctx.font = '900 30px Inter, sans-serif';
+          ctx.font = '900 26px Inter, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText(won ? 'GRID CLEARED!' : 'MINE DETONATED!', w / 2, h / 2 - 12);
+          ctx.fillText(won ? 'GRID CLEARED!' : 'MINE DETONATED!', W / 2, H / 2 - 10);
           ctx.fillStyle = colors.light;
-          ctx.font = '600 14px JetBrains Mono, monospace';
-          ctx.fillText('Click Anywhere to Play Again', w / 2, h / 2 + 20);
+          ctx.font = '600 13px JetBrains Mono, monospace';
+          ctx.fillText('Click Restart above to play again', W / 2, H / 2 + 18);
         }
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
 
     // -------------------------------------------------------------------------
-    // 8. BLIZZ HACKER TYPER ENGINE
+    // 8. BLIZZ CORE CLICKER ENGINE
     // -------------------------------------------------------------------------
-    function runHackerTyper(canvas, ctx) {
-      const sourceCode = `/* BLIZZ.GG KERNEL EXPLOIT MODULE v4.9.2 - ROOT OVERRIDE */
-#include <linux/kernel.h>
-#include <linux/module.h>
-#include <linux/cred.h>
-#include <asm/uaccess.h>
+    // 8. BLIZZ CORE CLICKER ENGINE (UPGRADED)
+    // -------------------------------------------------------------------------
+    function runCoreClicker(canvas, ctx) {
+      const colors = getThemeColors();
+      let energy = 0;
+      let totalGenerated = 0;
+      let prestigeMult = 1;
+      let prestigeCount = 0;
+      let combo = 1.0;
+      let comboTimer = 0;
+      let corePulse = 0;
+      let rotation = 0;
+      let popups = [];
+      let sparks = [];
+      let lastAutoTick = performance.now();
 
-struct mainframe_node {
-    uint64_t addr_base;
-    uint32_t cipher_key[8];
-    volatile int lock_status;
-    char hostname[32];
-};
+      const upgrades = [
+        { id: 'click', name: 'Overcharge Click', baseCost: 15, count: 0, power: 1, type: 'click', desc: '+1 Base Click' },
+        { id: 'crit', name: 'Crit Capacitor', baseCost: 75, count: 0, power: 0.06, type: 'crit', desc: '+6% Crit Chance' },
+        { id: 'drone', name: 'Nano Drone', baseCost: 50, count: 0, power: 2, type: 'auto', desc: '+2 E/sec' },
+        { id: 'coil', name: 'Plasma Coil', baseCost: 240, count: 0, power: 12, type: 'auto', desc: '+12 E/sec' },
+        { id: 'fusion', name: 'Fusion Array', baseCost: 1100, count: 0, power: 55, type: 'auto', desc: '+55 E/sec' },
+        { id: 'singularity', name: 'Dark Reactor', baseCost: 4800, count: 0, power: 240, type: 'auto', desc: '+240 E/sec' }
+      ];
 
-static inline void bypass_aes_firewall(struct mainframe_node *node) {
-    unsigned long flags;
-    local_irq_save(flags);
-    for (int i = 0; i < 8; i++) {
-        node->cipher_key[i] ^= (0xDEADBEEF << (i % 4));
-        asm volatile("nop; mfence;" ::: "memory");
+      function getCost(upg) {
+        return Math.floor(upg.baseCost * Math.pow(1.36, upg.count));
+      }
+
+      function getClickPower() {
+        return (1 + upgrades[0].count * upgrades[0].power) * prestigeMult;
+      }
+
+      function getCritChance() {
+        return Math.min(0.75, 0.05 + upgrades[1].count * upgrades[1].power);
+      }
+
+      function getAutoPerSec() {
+        return upgrades
+          .filter(u => u.type === 'auto')
+          .reduce((sum, u) => sum + u.count * u.power, 0) * prestigeMult;
+      }
+
+      function getPrestigeCost() {
+        return Math.floor(15000 * Math.pow(3.2, prestigeCount));
+      }
+
+      function spawnSparks(x, y, count, isCrit) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.5 + Math.random() * (isCrit ? 5.5 : 3.5);
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 24 + Math.random() * 12,
+            color: isCrit ? '#ffffff' : colors.light
+          });
+        }
+      }
+
+      function triggerCoreClick(x, y) {
+        combo = Math.min(5.0, +(combo + 0.15).toFixed(2));
+        comboTimer = 95;
+
+        const isCrit = Math.random() < getCritChance();
+        const critMult = isCrit ? 3 : 1;
+        const gain = Math.max(1, Math.round(getClickPower() * combo * critMult));
+
+        energy += gain;
+        totalGenerated += gain;
+        corePulse = isCrit ? 1.5 : 1.0;
+        updateScoreUI(Math.floor(totalGenerated));
+
+        const cx = x || canvas.width * 0.3;
+        const cy = y || canvas.height * 0.54;
+        spawnSparks(cx, cy, isCrit ? 14 : 6, isCrit);
+
+        popups.push({
+          x: cx + (Math.random() - 0.5) * 24,
+          y: cy - 10,
+          text: isCrit ? `CRIT +${gain.toLocaleString()}!` : `+${gain.toLocaleString()}`,
+          color: isCrit ? colors.light : '#ffffff',
+          scale: isCrit ? 1.25 : 1,
+          life: 36
+        });
+      }
+
+      function getUpgradeRects() {
+        const W = canvas.width;
+        const H = canvas.height;
+        const panelX = W * 0.58;
+        const panelW = W * 0.38;
+        const topOffset = 42;
+        const bottomSpace = 58;
+        const cardH = Math.max(34, Math.min(48, (H - topOffset - bottomSpace) / upgrades.length - 6));
+        return upgrades.map((upg, idx) => ({
+          upg,
+          x: panelX,
+          y: topOffset + idx * (cardH + 6),
+          w: panelW,
+          h: cardH
+        }));
+      }
+
+      function getPrestigeRect() {
+        const W = canvas.width;
+        const H = canvas.height;
+        return {
+          x: W * 0.58,
+          y: H - 46,
+          w: W * 0.38,
+          h: 34
+        };
+      }
+
+      const onPointer = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+
+        const coreX = canvas.width * 0.29;
+        const coreY = canvas.height * 0.55;
+        const coreR = Math.min(canvas.width * 0.15, canvas.height * 0.25, 76);
+
+        if (Math.hypot(px - coreX, py - coreY) <= coreR + 18) {
+          triggerCoreClick(px, py);
+          return;
+        }
+
+        for (const item of getUpgradeRects()) {
+          if (px >= item.x && px <= item.x + item.w && py >= item.y && py <= item.y + item.h) {
+            const cost = getCost(item.upg);
+            if (energy >= cost) {
+              energy -= cost;
+              item.upg.count++;
+              popups.push({ x: px, y: py, text: 'UPGRADED!', color: colors.light, scale: 1, life: 28 });
+            }
+            return;
+          }
+        }
+
+        const pRect = getPrestigeRect();
+        if (px >= pRect.x && px <= pRect.x + pRect.w && py >= pRect.y && py <= pRect.y + pRect.h) {
+          const pCost = getPrestigeCost();
+          if (energy >= pCost) {
+            energy = 0;
+            prestigeCount++;
+            prestigeMult = +(prestigeMult + 0.5).toFixed(1);
+            upgrades.forEach(u => u.count = 0);
+            spawnSparks(coreX, coreY, 26, true);
+            popups.push({ x: coreX, y: coreY - 20, text: `PRESTIGE x${prestigeMult}!`, color: colors.light, scale: 1.3, life: 45 });
+          }
+        }
+      };
+
+      const onKey = (e) => {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          triggerCoreClick(canvas.width * 0.29, canvas.height * 0.48);
+        }
+      };
+
+      canvas.addEventListener('pointerdown', onPointer);
+      window.addEventListener('keydown', onKey);
+
+      cleanupCurrentGame = () => {
+        canvas.removeEventListener('pointerdown', onPointer);
+        window.removeEventListener('keydown', onKey);
+      };
+
+      function loop(ts) {
+        const W = canvas.width;
+        const H = canvas.height;
+
+        if (ts - lastAutoTick >= 200) {
+          const dt = (ts - lastAutoTick) / 1000;
+          lastAutoTick = ts;
+          const autoGain = getAutoPerSec() * dt;
+          if (autoGain > 0) {
+            energy += autoGain;
+            totalGenerated += autoGain;
+            updateScoreUI(Math.floor(totalGenerated));
+          }
+        }
+
+        if (comboTimer > 0) {
+          comboTimer--;
+        } else if (combo > 1.0) {
+          combo = Math.max(1.0, +(combo - 0.03).toFixed(2));
+        }
+
+        corePulse = Math.max(0, corePulse - 0.08);
+        rotation += 0.015 + (combo - 1) * 0.012;
+
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, W, H);
+
+        // Energy HUD
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 21px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${Math.floor(energy).toLocaleString()} ENERGY`, 22, 34);
+
+        ctx.fillStyle = colors.light;
+        ctx.font = '600 11px JetBrains Mono, monospace';
+        ctx.fillText(
+          `+${Math.round(getClickPower())}/click • +${Math.round(getAutoPerSec())}/sec • x${prestigeMult} Mult`,
+          22,
+          53
+        );
+
+        // Combo Meter Bar
+        const barW = Math.min(200, W * 0.36);
+        ctx.fillStyle = '#181820';
+        ctx.beginPath();
+        ctx.roundRect(22, 64, barW, 8, 4);
+        ctx.fill();
+
+        ctx.fillStyle = combo >= 4 ? '#ffffff' : colors.accent;
+        ctx.beginPath();
+        ctx.roundRect(22, 64, barW * ((combo - 1) / 4), 8, 4);
+        ctx.fill();
+
+        ctx.fillStyle = '#a1a1aa';
+        ctx.font = '700 10px JetBrains Mono, monospace';
+        ctx.fillText(`COMBO: x${combo.toFixed(1)} | CRIT: ${Math.round(getCritChance() * 100)}%`, 22, 86);
+
+        // Core Reactor
+        const coreX = W * 0.29;
+        const coreY = H * 0.56;
+        const baseR = Math.min(W * 0.15, H * 0.24, 74);
+        const r = baseR + corePulse * 10;
+
+        // Outer Orbit Ring
+        ctx.save();
+        ctx.translate(coreX, coreY);
+        ctx.rotate(rotation);
+        ctx.strokeStyle = colors.accent;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([14, 10]);
+        ctx.beginPath();
+        ctx.arc(0, 0, r + 16, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Inner Counter-Rotating Ring
+        ctx.save();
+        ctx.translate(coreX, coreY);
+        ctx.rotate(-rotation * 1.4);
+        ctx.strokeStyle = colors.light;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([6, 8]);
+        ctx.beginPath();
+        ctx.arc(0, 0, r + 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Core Sphere
+        ctx.fillStyle = colors.accent;
+        ctx.beginPath();
+        ctx.arc(coreX, coreY, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('CLICK CORE', coreX, coreY);
+
+        // Sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life--;
+          ctx.fillStyle = s.color;
+          ctx.globalAlpha = Math.max(0, s.life / 32);
+          ctx.fillRect(s.x - 2, s.y - 2, 4, 4);
+          ctx.globalAlpha = 1;
+          if (s.life <= 0) sparks.splice(i, 1);
+        }
+
+        // Shop Title
+        ctx.fillStyle = '#71717a';
+        ctx.font = '800 11px JetBrains Mono, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('REACTOR UPGRADES', W * 0.58, 30);
+
+        // Upgrade Shop Cards
+        for (const item of getUpgradeRects()) {
+          const cost = getCost(item.upg);
+          const canBuy = energy >= cost;
+          ctx.fillStyle = canBuy ? '#181820' : '#111115';
+          ctx.strokeStyle = canBuy ? colors.accent : 'rgba(255,255,255,0.08)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(item.x, item.y, item.w, item.h, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = canBuy ? '#ffffff' : '#71717a';
+          ctx.font = '700 11px Inter, sans-serif';
+          ctx.fillText(`${item.upg.name} (${item.upg.count})`, item.x + 10, item.y + item.h * 0.44);
+
+          ctx.fillStyle = canBuy ? colors.light : '#52525b';
+          ctx.font = '600 10px JetBrains Mono, monospace';
+          ctx.fillText(`${cost.toLocaleString()} E • ${item.upg.desc}`, item.x + 10, item.y + item.h * 0.82);
+        }
+
+        // Prestige Button
+        const pRect = getPrestigeRect();
+        const pCost = getPrestigeCost();
+        const canPrestige = energy >= pCost;
+        ctx.fillStyle = canPrestige ? colors.accent : '#141418';
+        ctx.strokeStyle = canPrestige ? '#ffffff' : 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(pRect.x, pRect.y, pRect.w, pRect.h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = canPrestige ? '#ffffff' : '#71717a';
+        ctx.font = '800 11px JetBrains Mono, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(
+          `PRESTIGE (+0.5x) • ${pCost.toLocaleString()} E`,
+          pRect.x + pRect.w / 2,
+          pRect.y + pRect.h / 2
+        );
+
+        // Floating Click Popups
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const p = popups[i];
+          p.y -= 1.25;
+          p.life--;
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.life / 36);
+          ctx.font = `900 ${Math.round(13 * p.scale)}px JetBrains Mono, monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText(p.text, p.x, p.y);
+          ctx.globalAlpha = 1;
+          if (p.life <= 0) popups.splice(i, 1);
+        }
+
+        animationFrameId = requestAnimationFrame(loop);
+      }
+      animationFrameId = requestAnimationFrame(loop);
     }
-    node->lock_status = 0x00;
-    local_irq_restore(flags);
+
+    // -------------------------------------------------------------------------
+    // 9. CYBER CODE TYPER ENGINE
+    // -------------------------------------------------------------------------
+    function runCodeTyper(canvas, ctx) {
+      const colors = getThemeColors();
+      const sourceCode = `// BLIZZ.GG QUANTUM KERNEL v4.2
+const stream = new TelemetryBus({ latency: 0, encryption: "AES-GCM-256" });
+
+async function syncNodes(clusterMap) {
+  for (const node of clusterMap.activeRelays) {
+    const packet = await node.handshake({ token: 0x9F4A2C, mode: "TURBO" });
+    if (packet.verified) {
+      console.log(\`[LINK_OK] Relay \${node.id} synchronized at 60Hz\`);
+    }
+  }
+  return { status: "OPTIMAL", throughput: "99.98 Gbps" };
 }
 
-int inject_payload_buffer(void __user *target_ptr, size_t len) {
-    uint8_t shellcode[] = {
-        0x48, 0x31, 0xc0, 0x48, 0x89, 0xc2, 0x48, 0x89,
-        0xc6, 0x48, 0x8d, 0x3d, 0x04, 0x00, 0x00, 0x00,
-        0x0f, 0x05, 0x2f, 0x62, 0x69, 0x6e, 0x2f, 0x73, 0x68
-    };
-    if (!target_ptr || len < sizeof(shellcode)) {
-        return -EFAULT;
+class NeuralRenderer {
+  constructor(viewport) {
+    this.buffer = new Float32Array(1024);
+    this.active = true;
+  }
+  pulse(delta) {
+    for (let i = 0; i < this.buffer.length; i++) {
+      this.buffer[i] = Math.sin(delta * 0.005 + i) * 1.414;
     }
-    printk(KERN_INFO "[BLIZZ-NET] Escalating privileges on ring-0...\\n");
-    if (copy_to_user(target_ptr, shellcode, sizeof(shellcode))) {
-        return -EACCES;
-    }
-    return 0;
+  }
 }
 
-void decrypt_satellite_uplink(const char *relay_ip, int port) {
-    int sock_fd = establish_raw_socket(relay_ip, port);
-    uint64_t token = fetch_handshake_entropy(sock_fd);
-    while ((token & 0xFFFF) != 0xBEEF) {
-        token = rotate_left_64(token, 13) ^ 0x9E3779B97F4A7C15ULL;
-    }
-    transmit_override_packet(sock_fd, token, "OVERRIDE_ALL_SECTORS");
-}
+syncNodes({ activeRelays: [{ id: "ALPHA-01", handshake: async () => ({ verified: true }) }] });
 `;
       let cursorIndex = 0;
       let keystrokes = 0;
-      let bannerState = null; // null | 'granted' | 'denied'
-      let bannerTimer = 0;
+      let burstBannerTimer = 0;
 
-      const advanceCode = (chunkSize = 4) => {
-        if (bannerState) {
-          bannerState = null;
-          return;
-        }
-        cursorIndex += chunkSize;
+      function advanceStream(chars = 4) {
+        cursorIndex += chars;
         keystrokes++;
         updateScoreUI(keystrokes);
-
-        // Automatically trigger ACCESS GRANTED every 85 keystrokes for authentic feel
-        if (keystrokes > 0 && keystrokes % 85 === 0) {
-          bannerState = 'granted';
-          bannerTimer = 140;
+        if (keystrokes % 35 === 0) {
+          burstBannerTimer = 55;
         }
-      };
+      }
 
-      const onKeyDown = (e) => {
+      const onKey = (e) => {
         if (e.key === 'Escape') return;
-        if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code)) {
-          e.preventDefault();
-        }
-        if (e.key === '1' || e.key === 'Enter') {
-          bannerState = 'granted';
-          bannerTimer = 140;
-          return;
-        }
-        if (e.key === '2' || e.key === 'Backspace') {
-          bannerState = 'denied';
-          bannerTimer = 140;
-          return;
-        }
-        advanceCode(Math.floor(Math.random() * 4) + 3);
+        e.preventDefault();
+        advanceStream(3 + Math.floor(Math.random() * 4));
       };
 
-      const onPointerDown = () => {
-        advanceCode(6);
+      const onPointer = () => {
+        advanceStream(5);
       };
 
-      window.addEventListener('keydown', onKeyDown);
-      canvas.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('keydown', onKey);
+      canvas.addEventListener('pointerdown', onPointer);
+
       cleanupCurrentGame = () => {
-        window.removeEventListener('keydown', onKeyDown);
-        canvas.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('keydown', onKey);
+        canvas.removeEventListener('pointerdown', onPointer);
       };
 
-      function loop() {
-        const w = canvas.width;
-        const h = canvas.height;
-        const colors = getThemeColors();
+      function loop(ts) {
+        const W = canvas.width;
+        const H = canvas.height;
 
-        ctx.fillStyle = '#070709';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#07080a';
+        ctx.fillRect(0, 0, W, H);
 
-        // Subtle scanlines
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.015)';
-        for (let y = 0; y < h; y += 4) {
-          ctx.fillRect(0, y, w, 1);
-        }
-
-        // Top Terminal Header Bar
-        ctx.fillStyle = '#111116';
-        ctx.fillRect(0, 0, w, 34);
-        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
-        ctx.beginPath();
-        ctx.moveTo(0, 34);
-        ctx.lineTo(w, 34);
-        ctx.stroke();
-
-        ctx.fillStyle = colors.light;
-        ctx.font = '700 12px JetBrains Mono, monospace';
+        // Top Terminal Status Bar
+        ctx.fillStyle = '#121318';
+        ctx.fillRect(0, 0, W, 34);
+        ctx.fillStyle = colors.accent;
+        ctx.font = '800 11px JetBrains Mono, monospace';
         ctx.textAlign = 'left';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(`root@blizz-mainframe:~# ./breach_kernel --keys=${keystrokes}`, 16, 17);
+        ctx.fillText(`● TERMINAL STREAM ACTIVE • KEYSTROKES: ${keystrokes}`, 16, 21);
 
-        // Build repeated code string up to cursorIndex
-        const fullRepeats = Math.floor(cursorIndex / sourceCode.length);
-        const remainder = cursorIndex % sourceCode.length;
-        let visibleText = '';
-        if (fullRepeats > 0) {
-          visibleText = sourceCode.slice(-1500) + '\n' + sourceCode.slice(0, remainder);
-        } else {
-          visibleText = sourceCode.slice(0, remainder);
+        // Build repeating code text up to cursorIndex
+        let fullText = '';
+        while (fullText.length < cursorIndex + 10) {
+          fullText += sourceCode + '\n';
         }
+        const visibleText = fullText.slice(0, cursorIndex);
+        const lines = visibleText.split('\n');
+        const lineHeight = 20;
+        const maxVisibleLines = Math.max(5, Math.floor((H - 64) / lineHeight));
+        const displayedLines = lines.slice(-maxVisibleLines);
+
+        ctx.font = '600 13px JetBrains Mono, monospace';
+        displayedLines.forEach((line, idx) => {
+          const y = 58 + idx * lineHeight;
+          const isLast = idx === displayedLines.length - 1;
+          const cursorBlink = Math.floor(ts / 400) % 2 === 0 ? '█' : '';
+          ctx.fillStyle = line.trim().startsWith('//') ? '#71717a' : colors.light;
+          ctx.fillText(isLast ? line + cursorBlink : line, 20, y);
+        });
 
         if (cursorIndex === 0) {
-          ctx.fillStyle = 'rgba(255,255,255,0.45)';
-          ctx.font = '600 15px JetBrains Mono, monospace';
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '700 14px JetBrains Mono, monospace';
           ctx.textAlign = 'center';
-          ctx.fillText('START TYPING ON YOUR KEYBOARD TO HACK THE MAINFRAME...', w / 2, h / 2);
-        } else {
-          const fontSize = Math.max(12, Math.min(15, Math.floor(w / 58)));
-          const lineHeight = fontSize + 6;
-          ctx.font = `500 ${fontSize}px JetBrains Mono, monospace`;
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'top';
-
-          // Wrap lines to fit canvas width
-          const maxChars = Math.max(25, Math.floor((w - 36) / (fontSize * 0.6)));
-          const rawLines = visibleText.split('\n');
-          const wrappedLines = [];
-          for (const raw of rawLines) {
-            if (raw.length <= maxChars) {
-              wrappedLines.push(raw);
-            } else {
-              for (let i = 0; i < raw.length; i += maxChars) {
-                wrappedLines.push(raw.slice(i, i + maxChars));
-              }
-            }
-          }
-
-          const maxVisibleLines = Math.floor((h - 54) / lineHeight);
-          const displayLines = wrappedLines.slice(-maxVisibleLines);
-
-          displayLines.forEach((line, idx) => {
-            const y = 44 + idx * lineHeight;
-            if (line.trim().startsWith('/*') || line.trim().startsWith('#')) {
-              ctx.fillStyle = colors.light;
-            } else if (line.includes('void') || line.includes('int ') || line.includes('struct') || line.includes('return')) {
-              ctx.fillStyle = '#e4e4e7';
-            } else {
-              ctx.fillStyle = colors.accent;
-            }
-            ctx.fillText(line, 18, y);
-
-            // Blinking block cursor on the last line
-            if (idx === displayLines.length - 1 && Math.floor(performance.now() / 400) % 2 === 0) {
-              const textWidth = ctx.measureText(line).width;
-              ctx.fillStyle = '#ffffff';
-              ctx.fillRect(18 + textWidth + 3, y + 1, fontSize * 0.55, fontSize);
-            }
-          });
+          ctx.fillText('START TYPING ANY KEYS ON YOUR KEYBOARD...', W / 2, H / 2);
         }
 
-        // ACCESS GRANTED / DENIED Overlay Popup
-        if (bannerState) {
-          if (bannerTimer > 0) bannerTimer--;
-          else bannerState = null;
-
-          const boxW = Math.min(380, w - 40);
-          const boxH = 96;
-          const bx = (w - boxW) / 2;
-          const by = (h - boxH) / 2;
-
-          ctx.fillStyle = 'rgba(9, 9, 11, 0.94)';
+        if (burstBannerTimer > 0) {
+          burstBannerTimer--;
+          ctx.fillStyle = colors.accent;
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          const bw = 240;
+          const bh = 38;
           ctx.beginPath();
-          ctx.roundRect(bx, by, boxW, boxH, 12);
+          ctx.roundRect(W / 2 - bw / 2, H / 2 - bh / 2, bw, bh, 8);
           ctx.fill();
-
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = bannerState === 'granted' ? '#22c55e' : colors.accent;
           ctx.stroke();
 
-          ctx.fillStyle = bannerState === 'granted' ? '#4ade80' : colors.light;
-          ctx.font = '900 26px JetBrains Mono, monospace';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 13px JetBrains Mono, monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(bannerState === 'granted' ? 'ACCESS GRANTED' : 'ACCESS DENIED', w / 2, by + 38);
-
-          ctx.fillStyle = '#a1a1aa';
-          ctx.font = '500 11px JetBrains Mono, monospace';
-          ctx.fillText('Press any key to continue', w / 2, by + 68);
+          ctx.fillText('DATA STREAM VERIFIED', W / 2, H / 2);
+          ctx.textBaseline = 'alphabetic';
         }
 
         animationFrameId = requestAnimationFrame(loop);
       }
-      loop();
+      animationFrameId = requestAnimationFrame(loop);
     }
   </script>
 </body>
