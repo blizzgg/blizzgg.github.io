@@ -2490,11 +2490,22 @@
         ctx.arc(coreX, coreY, r, 0, Math.PI * 2);
         ctx.fill();
 
+        // Lightning Bolt Vector Icon (matching the game banner/preview)
+        ctx.save();
+        ctx.translate(coreX, coreY);
+        const iconScale = r / 26;
+        ctx.scale(iconScale, iconScale);
         ctx.fillStyle = '#ffffff';
-        ctx.font = '900 13px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('CLICK CORE', coreX, coreY);
+        ctx.beginPath();
+        ctx.moveTo(3, -14.5);
+        ctx.lineTo(-11, 2.5);
+        ctx.lineTo(0, 2.5);
+        ctx.lineTo(-2, 15.5);
+        ctx.lineTo(12, -1.5);
+        ctx.lineTo(1, -1.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
 
         // Sparks
         for (let i = sparks.length - 1; i >= 0; i--) {
